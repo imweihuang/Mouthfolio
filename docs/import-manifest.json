@@ -139,6 +139,14 @@
       "mode": "unchanged",
       "source_sha256": "41ce560cb0827bc904f909b1d8cc79e40ecbddadd225bfa912745670670de078",
       "license": "MIT"
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/app-icon.svg",
+      "source_revision": "0c13bee8a1105a1180699aec93644e94cac78d28",
+      "destination": "public/brand/mouthfolio-mark.svg",
+      "mode": "unchanged",
+      "source_sha256": "53de5402a8c36751a55d139106777e84a8e056a259d52d678c09e395ea612ee2",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
     }
   ],
   "excluded": [

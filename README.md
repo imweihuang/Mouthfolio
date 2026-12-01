@@ -57,6 +57,15 @@ No environment file, account, backend, provider or
 credential is needed to run the demo. It includes an original edition, a later correction,
 a missing metric, and unavailable/revoked examples. Its fonts are local.
 
+## Desktop commentary preview
+
+Run `MOUTHFOLIO_DESKTOP_PREVIEW=1 npm run dev` and open
+[the desktop preview](http://127.0.0.1:3210/preview/commentary). The local preview
+pairs two selected public BTC posts by DonAlt with their original attached charts.
+It reads the public X post cards on request. The original-source links remain
+available if a post or chart cannot load. Select a date to share or revisit it.
+Production builds do not serve this preview.
+
 ## Contributing
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). After setup, run:
