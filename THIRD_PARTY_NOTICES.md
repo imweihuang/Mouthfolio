@@ -25,7 +25,7 @@ full notice in `public/fonts/SourceSerif4-OFL.txt`. It is not relicensed as MIT.
 The source asset records the Google Fonts v14 weight-400 cut, Google Fonts commit
 `bf51302780b3fa944f0e8e957fee5a5830065583`, and Adobe upstream
 `b3980ade53bb3d023a0006076d05349236b309b1`. The import manifest records exact bytes.
-Other text uses system fonts. The Mouthfolio emblem in `public/brand/mouthfolio-mark.svg` identifies the product in the local commentary preview. The brand owner supplied the artwork. The code license grants no trademark rights. Original post text and chart images belong to their respective rights holders and are loaded from X for local review.
+Other text uses system fonts. The Mouthfolio emblem in `public/brand/mouthfolio-mark.svg` identifies the product in the local commentary preview. Light, dark and blue emblem, lockup and tile variants are available in `public/brand/variants/`. The brand owner supplied the artwork. The code license grants no trademark rights. Original post text and chart images belong to their respective rights holders and are loaded from X for local review.
 
 ## Dependencies
 

@@ -44,12 +44,17 @@ export function CommentarySpread({ posts }: { posts: PreviewPost[] }) {
       <header className="mf-title"><h1>DonAlt on Bitcoin</h1><p>Two posts from the same commentator, with the charts he shared.</p></header>
       <section aria-label="Selected BTC commentary" className="mf-spread">
         <article id="mf-reader" className="mf-reader" aria-label="Selected post" tabIndex={-1} aria-live="polite" aria-atomic="true">
-          <div className="mf-dateline"><span>Selected post</span><span>{latest ? "02" : "01"} / 02</span></div>
           <div className="mf-person"><h2>DonAlt</h2><a href="https://x.com/DonAlt" target="_blank" rel="noreferrer">@DonAlt</a></div>
           <time dateTime={selected.published}>{day.format(date)} · {clock.format(date)} UTC</time>
+          <div className="mf-dateline"><span>From the original post</span><span>{latest ? "02" : "01"} / 02</span></div>
           {selected.excerpt ? <blockquote>“{selected.excerpt}”</blockquote> : <p className="mf-unavailable">X couldn’t load this excerpt. The original link is below.</p>}
           <a className="mf-original" href={selected.url} target="_blank" rel="noreferrer">Read original post on X <span aria-hidden="true">↗</span></a>
-          <div className="mf-step"><a href={`?post=${other.id}`} onClick={selectPost}>{latest ? "← Earlier BTC post by DonAlt" : "Later BTC post by DonAlt →"}</a><span>{day.format(new Date(other.published))}</span></div>
+          <div className="mf-step">
+            <a href={`?post=${other.id}`} onClick={selectPost}>
+              <span>{latest ? "← Earlier BTC post by DonAlt" : "Later BTC post by DonAlt"}</span>
+              <span className="mf-step-date">· <time dateTime={other.published}>{day.format(new Date(other.published))}</time>{latest ? "" : " →"}</span>
+            </a>
+          </div>
         </article>
         <PostChart key={selected.id} post={selected} />
       </section>
