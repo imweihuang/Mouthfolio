@@ -24,7 +24,7 @@ function PostChart({ post }: { post: PreviewPost }) {
   </figure>;
 }
 
-export function CommentarySpread({ posts }: { posts: PreviewPost[] }) {
+export function CommentarySpread({ posts, showIntroduction }: { posts: PreviewPost[]; showIntroduction: boolean }) {
   const search = useSearchParams();
   const selected = posts.find(post => post.id === search.get("post")) ?? posts[posts.length - 1];
   const date = new Date(selected.published);
@@ -41,7 +41,15 @@ export function CommentarySpread({ posts }: { posts: PreviewPost[] }) {
     <header className="mf-mast"><Link href="/" prefetch={false}><BrandLogo /></Link>
       <nav aria-label="Page navigation"><a href="#mf-history">Post history <span aria-hidden="true">↓</span></a></nav></header>
     <main className="mf-main">
-      <header className="mf-title"><h1>DonAlt on Bitcoin</h1><p>Two posts from the same commentator, with the charts he shared.</p></header>
+      <header className="mf-title">
+        {showIntroduction ? <>
+          <h1>Make sense of market chatter</h1>
+          <p>We’re building a searchable history of market views. Start with an asset to compare what people said over time, or start with a person to explore their views across assets.</p>
+        </> : <>
+          <h1>DonAlt on Bitcoin</h1>
+          <p>Two posts from the same commentator, with the charts he shared.</p>
+        </>}
+      </header>
       <section aria-label="Selected BTC commentary" className="mf-spread">
         <article id="mf-reader" className="mf-reader" aria-label="Selected post" tabIndex={-1} aria-live="polite" aria-atomic="true">
           <div className="mf-person"><h2>DonAlt</h2><a href="https://x.com/DonAlt" target="_blank" rel="noreferrer">@DonAlt</a></div>

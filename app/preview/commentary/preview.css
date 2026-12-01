@@ -15,7 +15,7 @@
 .mf-main { padding: 0; }
 .mf-title { padding: 31px 0 25px; }
 .mf-title h1 { margin: 0 0 5px; font: 400 clamp(42px, 4.3vw, 65px)/1.04 var(--font-serif); letter-spacing: -.052em; }
-.mf-title p { margin: 0; color: var(--v2-light-muted); font-size: 16px; }
+.mf-title p { max-width: 76ch; margin: 0; color: var(--v2-light-muted); font-size: 16px; }
 .mf-spread {
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   grid-template-areas: "chart reader"; border-block: 2px solid var(--v2-light-text); border-bottom-width: 1px;
