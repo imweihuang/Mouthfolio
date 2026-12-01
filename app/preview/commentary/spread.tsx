@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "../../components/brand-logo";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type MouseEvent } from "react";
@@ -7,7 +8,6 @@ import type { PreviewPost } from "./posts";
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" });
-const assetPath = (process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/brand/mouthfolio-mark.svg";
 
 function PostChart({ post }: { post: PreviewPost }) {
   const [failed, setFailed] = useState(false);
@@ -38,7 +38,7 @@ export function CommentarySpread({ posts }: { posts: PreviewPost[] }) {
   }
   return <div className="mf-edition">
     <a href="#mf-reader" className="skip-link">Skip to selected post</a>
-    <header className="mf-mast"><Link href="/" className="mf-brand" prefetch={false}><img src={assetPath} width="29" height="29" alt="" />Mouthfolio</Link>
+    <header className="mf-mast"><Link href="/" prefetch={false}><BrandLogo /></Link>
       <nav aria-label="Page navigation"><a href="#mf-history">Post history <span aria-hidden="true">↓</span></a></nav></header>
     <main className="mf-main">
       <header className="mf-title"><h1>DonAlt on Bitcoin</h1><p>Two posts from the same commentator, with the charts he shared.</p></header>
@@ -68,6 +68,6 @@ export function CommentarySpread({ posts }: { posts: PreviewPost[] }) {
           </a></li>)}</ol>
       </section>
     </main>
-    <footer className="mf-footer"><span>Mouthfolio</span><a href="https://github.com/imweihuang/Mouthfolio">Open-source client ↗</a></footer>
+    <footer className="mf-footer"><BrandLogo width={124} /><a href="https://github.com/imweihuang/Mouthfolio">Open-source client ↗</a></footer>
   </div>;
 }

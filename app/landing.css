@@ -1,8 +1,7 @@
 .landing { max-width: 1440px; margin: 0 auto; }
 .landing-header,.landing-footer { margin: 0 6%; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
 .landing-header { min-height: 108px; border-bottom: 1px solid var(--v2-light-line); }
-.landing-brand { font: var(--weight-regular) 30px/1.2 var(--font-serif); text-decoration: none; letter-spacing: -.9px; }
-.landing-brand-dot { color: var(--filing-blue-ink-light); }
+.landing-brand { display: inline-flex; align-items: center; }
 .landing-header nav,.landing-footer nav { display: flex; gap: 28px; flex-wrap: wrap; }
 .landing-header nav a,.landing-footer nav a { text-decoration: none; font-size: var(--text-sm); }
 .landing-header nav a:hover,.landing-footer nav a:hover { text-decoration: underline; }
@@ -24,7 +23,6 @@
 .landing-section-heading > p { max-width: 48ch; color: var(--v2-light-muted); font-size: var(--text-sm); margin: 0 0 2px; line-height: 1.6; }
 .landing-preview { margin: 0; border: 1px solid var(--v2-light-line); border-radius: var(--radius-v2-control); overflow: hidden; }
 .preview-bar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 16px 24px; border-bottom: 1px solid var(--v2-light-line); background: var(--v2-light-bg1); }
-.preview-bar > span:first-child { font-family: var(--font-serif); font-size: 18px; }
 .preview-bar > span:last-child { color: var(--v2-light-muted); font-size: 12px; align-self: center; }
 .preview-workspace { display: grid; grid-template-columns: 185px minmax(0,1fr) minmax(220px,.65fr); }
 .preview-navigation { padding: 28px 20px; background: var(--v2-light-bg1); border-right: 1px solid var(--v2-light-line); font-size: var(--text-sm); }
@@ -50,7 +48,6 @@
 .landing-reading p:not(.landing-kicker) { color: var(--v2-light-text-body); max-width: 66ch; line-height: 1.7; }
 .landing-reading a { display: inline-block; margin-top: 8px; font-size: var(--text-sm); }
 .landing-footer { padding: 36px 0 42px; align-items: flex-start; }
-.landing-footer .landing-brand { font-size: 24px; color: var(--v2-light-text); }
 .landing-footer p { font-size: 12px; margin: 10px 0 0; }
 .landing-footer nav { gap: 12px 24px; padding-top: 5px; justify-content: flex-end; }
 @media (max-width: 900px) {
@@ -63,7 +60,7 @@
   .landing-footer { flex-direction: column; }.landing-footer nav { justify-content: flex-start; }
 }
 @media (max-width: 540px) {
-  .landing-header { min-height: 86px; gap: 14px; }.landing-header nav { gap: 14px; }.landing-brand { font-size: 26px; }.landing-header nav a { font-size: 12px; }
+  .landing-header { min-height: 86px; gap: 14px; }.landing-header nav { gap: 14px; }.landing-header .mouthfolio-logo { width: 128px; }.landing-header nav a { font-size: 12px; }
   .landing-hero { padding: 48px 0 36px; }.landing-kicker { font-size: 12px; margin-bottom: 22px; }
   .landing-hero h1 { font-size: clamp(32px,7.8vw,42px); letter-spacing: -1.1px; line-height: 1.15; }.landing-intro { font-size: 16px; }
   .landing-actions { gap: 10px; flex-direction: column; align-items: flex-start; }.landing-primary { font-size: var(--text-sm); }

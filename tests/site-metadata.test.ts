@@ -8,6 +8,7 @@ test("metadata keeps indexing disabled with or without a configured public origi
     assert.equal(unconfigured.metadataBase, undefined);
     assert.equal(unconfigured.openGraph?.images, undefined);
     for (const metadata of [unconfigured, siteMetadata("https://example.com", basePath)]) {
+      assert.deepEqual(metadata.icons, { icon: { url: `${basePath}/brand/favicon.svg`, type: "image/svg+xml", sizes: "any" } });
       assert.deepEqual(metadata.robots, { index: false, follow: false });
       assert.equal(metadata.alternates, undefined, "No misleading global canonical on research pages");
     }

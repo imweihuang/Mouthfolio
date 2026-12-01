@@ -11,7 +11,6 @@
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .mf-mast { height: 72px; border-bottom: 1px solid var(--v2-light-line); }
-.mf-brand { display: inline-flex; align-items: center; gap: 9px; font: 26px/1 var(--font-serif); letter-spacing: -.05em; text-decoration: none; }
 .mf-mast nav a, .mf-chart figcaption a, .mf-footer a { font-size: 14px; text-decoration: none; }
 .mf-main { padding: 0; }
 .mf-title { padding: 31px 0 25px; }
@@ -53,7 +52,6 @@
 .mf-state { font-size: 12px; }
 .mf-history li a:not([aria-current]) .mf-state { text-decoration: underline; }
 .mf-footer { border-top: 1px solid var(--v2-light-line); padding: 18px 0 26px; color: var(--v2-light-muted); }
-.mf-footer>span { font: 20px/1.2 var(--font-serif); }
 @media (max-width: 780px) {
   .mf-edition { padding: 0 20px; }
   .mf-spread { grid-template-columns: minmax(0,1fr); grid-template-areas: "reader" "chart"; gap: 25px; }

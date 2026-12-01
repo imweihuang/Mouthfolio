@@ -267,6 +267,14 @@
       "mode": "unchanged",
       "source_sha256": "ee8ea61f6f70e1121b51c44391d70bbb7f450e9ff8024fc7d161e3e4a8a71d48",
       "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/favicon.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/favicon.svg",
+      "mode": "unchanged",
+      "source_sha256": "c133410e5ae286686edd4fd60622f6215c13d480d7d9c859303552a893f78d90",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
     }
   ],
   "excluded": [

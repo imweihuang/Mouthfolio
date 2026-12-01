@@ -4,6 +4,7 @@
 html { color-scheme: light; scroll-padding-top: calc(var(--unit) * 6); }
 body { margin: 0; background: var(--v2-light-bg0); color: var(--v2-light-text); font: var(--weight-regular) var(--text-base)/var(--leading-body) var(--font-sans); }
 a { color: inherit; text-underline-offset: calc(var(--unit) * .75); }
+.mouthfolio-logo { max-width: 100%; height: auto; vertical-align: middle; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--v2-light-focus); outline-offset: var(--unit); }
 .skip-link { position: absolute; z-index: 5; left: calc(var(--unit) * 4); top: -100px; padding: calc(var(--unit) * 3); background: var(--v2-light-bg0); }

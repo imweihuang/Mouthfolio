@@ -8,6 +8,7 @@ import { formatAmount } from "../lib/contract";
 import { readServiceResearch } from "../lib/server-research";
 import { companySectionUrl, companyUrl, journeyUrl, latestUrl } from "../lib/navigation";
 import type { CompanySection, JourneyContext } from "../lib/navigation";
+import { BrandLogo } from "./components/brand-logo";
 import type { MouthfolioResearch } from "../lib/contract";
 import { CommentaryFeed } from "./components/commentary-feed";
 import { CompanyOrientation } from "./components/company-orientation";
@@ -71,7 +72,7 @@ export async function ResearchPage({ searchParams, companyId = process.env.MOUTH
       <a className="skip-link" href="#research">Skip to research</a>
       <div className="workspace">
         <nav className="sidebar" aria-label="Research navigation">
-          <ResearchLink href={companyUrl(context)} className="brand">Mouthfolio<span className="brand-by">Powered by ASOF Data</span></ResearchLink>
+          <ResearchLink href={companyUrl(context)} className="brand"><BrandLogo width={136} /><span className="brand-by">Powered by ASOF Data</span></ResearchLink>
           <ResearchLink className="sidebar-home" href="/" prefetch={false}>Home <span aria-hidden="true">↗</span></ResearchLink>
           <div className="sidebar-cutoff"><p>Evidence through<br/><time dateTime={asOf} title={asOf}>{dateLabel(asOf)} UTC</time></p><ResearchLink href={latestUrl(path, context)}>Latest evidence <span aria-hidden="true">↗</span></ResearchLink></div>
           <p className="nav-label">Company</p><ResearchLink className="nav-company" prefetch={false} href={companyUrl(context)}>{companyName}</ResearchLink>
