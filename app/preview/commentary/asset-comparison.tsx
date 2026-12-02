@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { DailyClose, ExamplePrices } from "./asset-example";
 import { examples, formatDay, type Asset, type ExampleView } from "./illustrative-views";
 import { PlotLines } from "./price-chart";
@@ -24,6 +24,21 @@ function DailyPlot({ asset, bars, views, selected, onSelect }: {
   asset: Asset; bars: DailyClose[] | null; views: ExampleView[]; selected: ExampleView; onSelect: (view: ExampleView) => void;
 }) {
   const { feed, unit } = examples[asset];
+  const [hovered, setHovered] = useState<ExampleView | null>(null);
+  const [focused, setFocused] = useState<ExampleView | null>(null);
+  const revealed = hovered ?? focused;
+  useEffect(() => {
+    if (!revealed) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setHovered(null);
+        setFocused(null);
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [revealed]);
+
   return <figure className="mf-price-figure" aria-label={asset + " historical prices with fictional views"}>
     <figcaption><strong>{asset} <span className="mf-currency">/ {unit}</span></strong><span>{feed}</span></figcaption>
     {bars ? <>
@@ -31,11 +46,20 @@ function DailyPlot({ asset, bars, views, selected, onSelect }: {
         const i = bars.findIndex(b => b.date === view.date);
         if (i === -1) return null;
         const caption = [view.name, view.stance, formatDay(view.date), bars[i].close.toLocaleString("en-US", { maximumFractionDigits: 3 }) + " " + unit].join(" · ");
-        return <button key={view.date} type="button" aria-label={caption} title={caption} aria-pressed={selected.date === view.date}
-          className="mf-view-mark" data-stance={view.stance}
+        return <button key={view.date} type="button" aria-label={caption} aria-pressed={selected.date === view.date}
+          className="mf-view-mark" data-reveal={revealed === view || undefined}
+          onPointerEnter={event => { if (event.pointerType !== "touch") setHovered(view); }}
+          onPointerLeave={() => setHovered(null)}
+          onPointerDown={event => {
+            if (event.pointerType === "mouse") { setFocused(null); return; }
+            event.currentTarget.focus({ preventScroll: true });
+            setFocused(view);
+          }}
+          onFocus={event => { if (event.currentTarget.matches(":focus-visible")) { setHovered(null); setFocused(view); } }}
+          onBlur={() => setFocused(null)}
           style={{ left: x(i) + "%", top: y(bars[i].close) + "%" }} onClick={() => onSelect(view)}>
           <StanceMarker stance={view.stance} />
-          <span className="mf-mark-label" aria-hidden="true"><VoiceLabel name={view.name} />{asset === "BTC" && <> · {view.stance}</>}</span>
+          <span className="mf-mark-label" data-voice={view.name} aria-hidden="true"><span>{view.name}</span></span>
         </button>;
       })}</PlotLines>
       <div className="mf-price-range"><span>{formatDay(bars[0].date)}</span><span>{formatDay(bars[bars.length - 1].date)}</span></div>
