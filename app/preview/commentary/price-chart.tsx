@@ -8,6 +8,28 @@ const rangeDay = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "shor
 const price = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 type Marker = { post: PreviewPost; date: string; left: number; top: number; close: string };
 
+export function PlotLines({ closes, children }: {
+  closes: number[]; children: (x: (i: number) => number, y: (price: number) => number) => ReactNode;
+}) {
+  const min = Math.min(...closes), max = Math.max(...closes);
+  const target = Math.max((max - min) / 4, 0.01);
+  const scale = 10 ** Math.floor(Math.log10(target));
+  const step = ([1, 2, 2.5, 5, 10].find(n => n * scale >= target) ?? 10) * scale;
+  const floor = Math.floor(min / step) * step;
+  const ceiling = Math.max(floor + step, Math.ceil(max / step) * step);
+  const x = (i: number) => i * 100 / (closes.length - 1);
+  const y = (v: number) => (ceiling - v) * 100 / (ceiling - floor);
+  const ticks = Array.from({ length: Math.round((ceiling - floor) / step) + 1 }, (_, i) => ceiling - i * step);
+  const points = closes.map((v, i) => x(i).toFixed(2) + "," + y(v).toFixed(2)).join(" ");
+  return <div className="mf-price-plot">
+      {ticks.map(v => <div key={v} className="mf-price-grid" style={{ top: y(v) + "%" }} aria-hidden="true"><span>{price.format(v)}</span></div>)}
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <polyline points={points} vectorEffect="non-scaling-stroke" />
+      </svg>
+      {children(x, y)}
+    </div>;
+}
+
 export function BitcoinPlot({ posts, history, label, children }: {
   posts: PreviewPost[]; history: BitcoinHistory | null; label: string; children: (marker: Marker) => ReactNode;
 }) {
@@ -16,26 +38,12 @@ export function BitcoinPlot({ posts, history, label, children }: {
     <p className="mf-price-empty">Hourly BTC prices are unavailable. The dated posts are still accessible.</p>
   </figure>;
   const { closes, firstClose } = history;
-  const min = Math.min(...closes), max = Math.max(...closes);
-  const step = [500, 1000, 2500, 5000, 10000].find(value => (max - min) / value <= 4) ?? 25000;
-  const floor = Math.floor(min / step) * step;
-  const ceiling = Math.max(floor + step, Math.ceil(max / step) * step);
-  const x = (i: number) => i * 100 / (closes.length - 1);
-  const y = (v: number) => (ceiling - v) * 100 / (ceiling - floor);
-  const ticks = Array.from({ length: (ceiling - floor) / step + 1 }, (_, i) => ceiling - i * step);
-  const points = closes.map((v, i) => x(i).toFixed(2) + "," + y(v).toFixed(2)).join(" ");
   return <figure className="mf-price-figure" aria-label={label}>
     <figcaption><strong>Bitcoin price and posts</strong><span>Binance spot · BTC/USDT · 1h</span></figcaption>
-    <div className="mf-price-plot">
-      {ticks.map(v => <div key={v} className="mf-price-grid" style={{ top: y(v) + "%" }} aria-hidden="true"><span>{price.format(v)}</span></div>)}
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <polyline points={points} vectorEffect="non-scaling-stroke" />
-      </svg>
-      {posts.map(post => {
+    <PlotLines closes={closes}>{(x, y) => posts.map(post => {
         const i = closeIndexAtPost(history, post.published);
         return i === null ? null : children({ post, date: markerDay.format(new Date(post.published)), left: x(i), top: y(closes[i]), close: price.format(closes[i]) });
-      })}
-    </div>
+      })}</PlotLines>
     <div className="mf-price-range"><span>{rangeDay.format(firstClose)}</span><span>{rangeDay.format(firstClose + (closes.length - 1) * hour)} · UTC</span></div>
   </figure>;
 }

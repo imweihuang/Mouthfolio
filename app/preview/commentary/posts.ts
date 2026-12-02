@@ -4,6 +4,7 @@ const sources = [
   { ...donAlt, id: "2049322327075336413", opening: "Decent reaction" },
   { ...donAlt, id: "2061563696409911384", opening: "Could see us dip" },
 ];
+export const latestPreviewPostId = sources[sources.length - 1].id;
 const comparisonSource = {
   handle: "PeterLBrandt", accountId: "247857712", id: "2061782035690385779", opening: "A move back above",
 };
