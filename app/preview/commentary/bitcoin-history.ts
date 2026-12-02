@@ -1,11 +1,11 @@
 // Fixed historical window around the two selected public posts, in UTC.
-const start = Date.parse("2026-04-27T00:00:00Z");
-const end = Date.parse("2026-06-04T00:00:00Z");
+const personStart = Date.parse("2026-04-27T00:00:00Z");
+const personEnd = Date.parse("2026-06-04T00:00:00Z");
 export const hour = 3_600_000;
 
 export type BitcoinHistory = { firstClose: number; closes: number[] };
 
-export async function readBitcoinHistory(): Promise<BitcoinHistory | null> {
+export async function readBitcoinHistory(start = personStart, end = personEnd): Promise<BitcoinHistory | null> {
   const url = new URL("https://data-api.binance.vision/api/v3/klines");
   url.search = new URLSearchParams({
     symbol: "BTCUSDT", interval: "1h", startTime: String(start),

@@ -40,3 +40,7 @@ The Next.js version stays aligned with the selected client. Its PostCSS dependen
 is overridden to 8.5.32 to include current advisory fixes; build and browser checks
 verify that combination. Ajv is pinned to 8.20.0. Preserve these patches when
 refreshing the lockfile rather than copying an older dependency graph unchanged.
+
+## Desktop preview illustration
+
+`public/editorial/two-perspectives.webp` is an original AI-generated editorial illustration created for Mouthfolio with OpenAI ImageGen in December 2026. Two original contour profiles look toward a shared blue shape. The web asset uses black, white and Mouthfolio blue (#0052FF). The price charts on the page are rendered separately from market data.

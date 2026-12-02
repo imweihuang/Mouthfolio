@@ -275,6 +275,16 @@
       "mode": "unchanged",
       "source_sha256": "c133410e5ae286686edd4fd60622f6215c13d480d7d9c859303552a893f78d90",
       "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_repository": "Mouthfolio original artwork",
+      "source_path": "public/editorial/two-perspectives.webp",
+      "source_revision": "9f7063ce99c7fdd4c14eace59400e28c2fcd2a0e",
+      "source_revision_kind": "Git blob of the original web asset",
+      "destination": "public/editorial/two-perspectives.webp",
+      "mode": "unchanged",
+      "source_sha256": "8ed5b018618167d026b5d479f575476d60d8c9aa848f3469ce985fb118dee8f5",
+      "license": "Original generated editorial artwork for use in Mouthfolio; see THIRD_PARTY_NOTICES.md."
     }
   ],
   "excluded": [

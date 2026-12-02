@@ -1,8 +1,9 @@
 import { desktopPreviewEnabled } from "../../../lib/desktop-preview";
 import { notFound } from "next/navigation";
 import { readBitcoinHistory } from "./bitcoin-history";
+import { readAssetExample } from "./asset-example";
 import { CommentaryHome } from "./home";
-import { readPreviewPosts, readComparisonPost, isPreviewPostId } from "./posts";
+import { readPreviewPosts, isPreviewPostId } from "./posts";
 import { CommentarySpread } from "./spread";
 import "./preview.css";
 
@@ -21,10 +22,11 @@ export default async function CommentaryPreview({ searchParams }: PageProps) {
   if (!desktopPreviewEnabled()) notFound();
   const { post } = await searchParams;
   const reader = isPreviewPostId(post);
-  const [posts, history, comparison] = await Promise.all([
-    readPreviewPosts(), readBitcoinHistory(), reader ? null : readComparisonPost(),
+  const personPosts = readPreviewPosts();
+  const [posts, history, asset] = await Promise.all([
+    personPosts, readBitcoinHistory(), reader ? null : readAssetExample(personPosts),
   ]);
-  return comparison
-    ? <CommentaryHome posts={posts} history={history} comparison={comparison} />
+  return asset
+    ? <CommentaryHome posts={posts} history={history} asset={asset} />
     : <CommentarySpread posts={posts} history={history} />;
 }

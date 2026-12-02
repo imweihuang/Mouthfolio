@@ -2,29 +2,16 @@ import Link from "next/link";
 import { BrandLogo } from "../../components/brand-logo";
 import type { BitcoinHistory } from "./bitcoin-history";
 import type { PreviewPost } from "./posts";
+import { AssetComparison } from "./asset-comparison";
+import type { readAssetExample } from "./asset-example";
 import { PriceChart } from "./price-chart";
 import "./home.css";
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC", hourCycle: "h23" });
 const readerUrl = (post: PreviewPost) => ({ pathname: "/preview/commentary", query: { post: post.id } });
 
-function SourceQuote({ name, post, highlightCondition = false }: { name: string; post: PreviewPost; highlightCondition?: boolean }) {
-  const date = new Date(post.published);
-  const excerpt = post.excerpt;
-  const conditionEnd = highlightCondition ? (excerpt?.indexOf(" would change") ?? -1) : -1;
-  return <article className="mf-source-quote">
-    <h3>{name}</h3>
-    <time dateTime={post.published}>{day.format(date)} · {clock.format(date)} UTC</time>
-    {excerpt ? <blockquote>“{conditionEnd > 0
-      ? <><mark>{excerpt.slice(0, conditionEnd)}</mark>{excerpt.slice(conditionEnd)}</>
-      : excerpt}”</blockquote> : <p className="mf-unavailable">Excerpt unavailable.</p>}
-    <a href={post.url} target="_blank" rel="noreferrer" aria-label={`Read ${name}’s original post from ${day.format(date)} on X`}>Original post <span aria-hidden="true">↗</span></a>
-  </article>;
-}
-
-export function CommentaryHome({ posts, history, comparison }: {
-  posts: PreviewPost[]; history: BitcoinHistory | null; comparison: PreviewPost;
+export function CommentaryHome({ posts, history, asset }: {
+  posts: PreviewPost[]; history: BitcoinHistory | null; asset: Awaited<ReturnType<typeof readAssetExample>>;
 }) {
   const first = posts[0];
   const latest = posts[posts.length - 1];
@@ -39,21 +26,19 @@ export function CommentaryHome({ posts, history, comparison }: {
         <div className="mf-hero-copy">
           <h1>Make sense of <span>market chatter</span></h1>
           <p>See what people are watching in the assets you follow, where their views diverge, and what could change their minds.</p>
-          <Link className="mf-home-cta" href={readerUrl(latest)} prefetch={false}>Explore the Bitcoin example <span aria-hidden="true">→</span></Link>
+          {asset.dashboard
+            ? <a className="mf-home-cta" href={asset.dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">→</span></a>
+            : <Link className="mf-home-cta" href={readerUrl(latest)} prefetch={false}>Read DonAlt on Bitcoin <span aria-hidden="true">→</span></Link>}
         </div>
-        <section className="mf-comparison" id="by-asset" aria-labelledby="asset-title">
-          <p className="mf-chapter-label">By asset</p>
-          <h2 id="asset-title">Two views on Bitcoin</h2>
-          <div className="mf-card-pair">
-            <SourceQuote name="DonAlt" post={latest} />
-            <div className="mf-card-peek" aria-hidden="true"><span>Peter Brandt · {day.format(new Date(comparison.published))}</span></div>
-            <details className="mf-compare-disclosure">
-              <summary><span className="mf-compare-open">Compare views</span><span className="mf-compare-close">Close comparison</span></summary>
-              <SourceQuote name="Peter Brandt" post={comparison} highlightCondition />
-            </details>
-          </div>
-        </section>
+        <img className="mf-hero-art" src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/two-perspectives.webp"}
+          alt="" width={1400} height={700} fetchPriority="high" />
       </div>
+      <section className="mf-asset-section" id="by-asset" aria-labelledby="asset-title">
+        <p className="mf-chapter-label">By asset</p>
+        <h2 id="asset-title">What are people watching in Bitcoin?</h2>
+        <p className="mf-asset-intro">Select a marker to read what each person said at that point in the market.</p>
+        <AssetComparison readings={asset.readings} history={asset.history} initialId={asset.initialId} />
+      </section>
 
       <section className="mf-chapter mf-person-chapter" id="by-person" aria-labelledby="person-title">
         <div className="mf-chapter-intro">
@@ -75,11 +60,6 @@ export function CommentaryHome({ posts, history, comparison }: {
         </div>
       </section>
 
-      <section className="mf-vision" aria-labelledby="vision-title">
-        <h2 id="vision-title">A searchable history of market views.</h2>
-        <div><p>That’s what we’re building. When someone posts a new take on an asset you follow, the earlier one should be easy to find.</p>
-          <Link href={readerUrl(latest)} prefetch={false}>Read DonAlt on Bitcoin <span aria-hidden="true">→</span></Link></div>
-      </section>
     </main>
     <footer className="mf-footer"><BrandLogo width={112} /><a href="https://github.com/imweihuang/Mouthfolio">Open-source client ↗</a></footer>
   </div>;

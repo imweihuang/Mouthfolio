@@ -28,7 +28,7 @@ type XCard = {
   photos?: { url?: string }[];
 };
 
-async function readPost({ id, opening, handle, accountId }: typeof sources[number]): Promise<PreviewPost> {
+export async function readPost({ id, opening, handle, accountId }: typeof sources[number]): Promise<PreviewPost> {
   const url = `https://x.com/${handle}/status/${id}`;
   const published = new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString();
   const fallback = { id, url, published, excerpt: null, chart: null };
