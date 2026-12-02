@@ -21,7 +21,7 @@
 .mf-sample-title h2 { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.1; }
 .mf-sample-title > span, .mf-chapter-label, .mf-chronology time, .mf-source-quote time { color: var(--v2-light-muted); font: var(--text-sm)/1.45 var(--font-mono); }
 .mf-home-sample .mf-price-figure { margin: 19px 0 15px; }
-.mf-home-sample .mf-price-plot { height: clamp(126px, 10vw, 165px); margin-top: 76px; }
+.mf-home-sample .mf-price-plot { height: clamp(126px, 10vw, 165px); margin-top: 96px; }
 .mf-home .mf-price-callout { display: block; top: 0; width: 20px; transform: translateX(-50%); }
 .mf-home .mf-price-callout::before { position: absolute; z-index: 1; bottom: 0; left: 50%; transform: translate(-50%, 50%); }
 .mf-home .mf-price-callout::after { content: ""; position: absolute; left: 50%; top: -5px; bottom: 0; border-left: 1px dashed var(--v2-light-line-strong); }
