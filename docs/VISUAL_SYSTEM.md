@@ -1,0 +1,16 @@
+# Mouthfolio visual system
+
+## Post history
+
+A post history is an ordered list of dates and titles or excerpts. The whole row selects a post. Use this pattern for the homepage’s By voice example and the full reader’s Post history.
+
+| State | Appearance | Behavior |
+| --- | --- | --- |
+| At rest | White, square-edged row with a thin gray horizontal divider. The date uses muted monospaced type and the title uses regular sans serif. | The date and title share one click target at least 46 px tall. |
+| Hover | A faint gray fill extends across the row. | Moving the pointer leaves the displayed post in place. |
+| Selected | A 2 px blue underline sits under the date. The title gains semibold weight. | One row identifies the displayed post. Its underline and weight remain visible during hover and keyboard focus. |
+| Keyboard focus | A 2 px blue outline sits inside the entire row. | Tab moves focus independently of selection. Enter activates a link or button. Space also activates a button. |
+
+Align the dates in one column and let long titles wrap in the next. Use the action blue (`--commentary-action`), divider (`--v2-light-line`), hover surface (`--v2-light-bg1`) and semibold weight (`--weight-medium`) from the client palette.
+
+Use a native button with `aria-pressed` for an in-place choice. Use a link with a shareable URL and `aria-current="true"` for the current post in the reader. Both use the shared `.mf-post-row` rules in [the commentary stylesheet](../app/preview/commentary/preview.css).

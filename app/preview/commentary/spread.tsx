@@ -71,11 +71,10 @@ export function CommentarySpread({ posts, history }: { posts: PreviewPost[]; his
       </section>
       <section id="mf-history" className="mf-history" aria-labelledby="mf-history-title">
         <div className="mf-history-heading"><h2 id="mf-history-title">Post history</h2><span>Two selected posts · BTC</span></div>
-        <ol>{posts.slice().reverse().map(post => <li key={post.id}>
-          <a href={`?post=${post.id}`} onClick={selectPost} aria-current={post.id === selected.id ? "true" : undefined}>
+        <ol className="mf-post-history">{posts.slice().reverse().map(post => <li key={post.id}>
+          <a className="mf-post-row" href={`?post=${post.id}`} onClick={selectPost} aria-current={post.id === selected.id ? "true" : undefined}>
             <time dateTime={post.published}>{day.format(new Date(post.published))}</time>
             <span>{post.excerpt ? post.excerpt.split(/\s+/).slice(0, 8).join(" ") + "…" : "View dated post"}</span>
-            <span className="mf-state">{post.id === selected.id ? "Selected" : "Read post →"}</span>
           </a></li>)}</ol>
       </section>
     </main>

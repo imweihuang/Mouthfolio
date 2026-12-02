@@ -70,6 +70,8 @@ The black closing section contains the early-access email form. The hero link fo
 
 ## Contributing
 
+The [Mouthfolio visual system](docs/VISUAL_SYSTEM.md) describes the shared post-history rows and their interaction states.
+
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). After setup, run:
 
 ```sh

@@ -75,9 +75,11 @@ function VoiceSection({ bars, readerId }: { bars: DailyClose[] | null; readerId:
     <div className="mf-chapter-intro"><p id="by-person" className="mf-chapter-label">By voice · Fictional example</p>
       <h2 id="voice-title">Maya on Bitcoin.</h2>
       <p>What changed between her first take and her follow-up? Read each view alongside Bitcoin’s price that day.</p>
-      <div className="mf-person-history">{views.map(view => <button type="button" key={view.date}
-        aria-pressed={selected.date === view.date} onClick={() => setSelected(view)}>
-        <time dateTime={view.date}>{formatDay(view.date)}</time><span>{view.heading}</span></button>)}</div>
+      <ol className="mf-post-history mf-person-history" aria-label="Maya’s Bitcoin posts">{views.map(view => <li key={view.date}>
+        <button type="button" className="mf-post-row" aria-pressed={selected.date === view.date} onClick={() => setSelected(view)}>
+          <time dateTime={view.date}>{formatDay(view.date)}</time><span>{view.heading}</span>
+        </button>
+      </li>)}</ol>
       <Link className="mf-sourced-example" href={{ pathname: "/preview/commentary", query: { post: readerId } }} prefetch={false}>Read DonAlt’s original Bitcoin posts <span aria-hidden="true">→</span></Link>
     </div>
     <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} />
