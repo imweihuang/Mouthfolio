@@ -25,11 +25,12 @@
 .mf-asset-plot { align-self: start; min-width: 0; }
 .mf-asset-plot .mf-price-plot { height: clamp(135px, 12vw, 188px); margin-top: 20px; }
 .mf-stance-symbol {
-  display: block; flex: none; color: var(--v2-light-muted); fill: currentColor;
-  stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round;
+  display: block; flex: none; color: var(--commentary-bullish); fill: currentColor;
+  stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round;
 }
-.mf-stance-symbol[data-voice="Maya"] { color: var(--commentary-action); }
-.mf-stance-symbol[data-voice="Ellis"] { color: var(--v2-light-text); fill: var(--v2-light-bg0); }
+.mf-stance-symbol[data-stance="Bearish"] { color: var(--commentary-bearish); }
+.mf-stance-symbol[data-voice="Ellis"] { fill: var(--v2-light-bg0); stroke-width: 1.75; }
+.mf-marker-halo { fill: var(--v2-light-bg0); stroke: var(--v2-light-bg0); stroke-width: 4.25; }
 .mf-view-mark {
   position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center;
   width: 32px; height: 32px; min-height: 32px; padding: 0; border: 0; border-radius: 0; background: transparent;
@@ -40,18 +41,23 @@
   position: absolute; bottom: calc(50% + 10px); left: 50%; transform: translateX(-50%); padding: 1px 3px;
   background: var(--v2-light-bg0); font: var(--text-sm)/1.2 var(--font-sans); white-space: nowrap; pointer-events: none;
 }
+.mf-history-sample .mf-view-mark[data-stance="Bearish"] .mf-mark-label {
+  left: calc(50% + 10px); bottom: 50%; transform: translateY(50%);
+}
 .mf-view-mark[aria-pressed="true"] .mf-mark-label { font-weight: var(--weight-medium); text-decoration: underline; text-underline-offset: 3px; }
 .mf-view-mark:hover .mf-mark-label { background: var(--v2-light-bg1); }
-.mf-view-mark:focus-visible { outline: 2px solid var(--v2-light-focus); outline-offset: 1px; }
-.mf-stance-key { display: flex; gap: 16px; margin: 14px 0; color: var(--v2-light-muted); font-size: var(--text-sm); }
+.mf-view-mark:focus-visible { outline: 2px solid var(--commentary-action); outline-offset: 2px; }
+.mf-stance-key { display: flex; flex-wrap: wrap; gap: 5px 14px; align-items: baseline; margin: 14px 0; color: var(--v2-light-muted); font-size: var(--text-sm); }
+.mf-voice-key { padding-inline-start: 14px; border-inline-start: 1px solid var(--v2-light-line); }
 .mf-view-byline, .mf-stance-key > span { display: inline-flex; align-items: center; gap: 5px; }
 .mf-view-byline { color: var(--v2-light-text-body); font-size: var(--text-sm); }
 .mf-view-byline strong { color: var(--v2-light-text); }
 .mf-view-byline svg, .mf-stance-key svg { width: 13px; height: 13px; }
 @media (forced-colors: active) {
   .mf-stance-symbol { forced-color-adjust: none; }
-  .mf-stance-symbol, .mf-stance-symbol[data-voice] { color: CanvasText; }
+  .mf-stance-symbol[data-stance] { color: CanvasText; }
   .mf-stance-symbol[data-voice="Ellis"] { fill: Canvas; }
+  .mf-marker-halo { stroke: Canvas; fill: Canvas; }
 }
 .mf-asset-reader { border-left: 1px solid var(--v2-light-line); padding-left: clamp(18px, 2.2vw, 34px); }
 .mf-asset-reader article + article { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--v2-light-line); }
@@ -130,6 +136,7 @@
 .mf-access :focus-visible { outline: 2px solid var(--v2-light-bg0); outline-offset: 3px; }
 .mf-access [role="status"]:not(:empty) { margin-top: 10px; }
 @media (max-width: 520px) {
+  .mf-voice-key { flex-basis: 100%; padding: 0; border: 0; }
   .mf-asset-plot .mf-view-mark[data-stance="Bullish"] .mf-mark-label { left: auto; right: 50%; transform: none; }
   .mf-access-fields { flex-direction: column; }
 }

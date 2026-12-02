@@ -17,8 +17,8 @@ Use a native button with `aria-pressed` for an in-place choice. Use a link with 
 
 ## Landing-page chart markers
 
-An upward triangle marks a bullish view and a downward triangle marks a bearish view. The triangle sits at the historical close for the fictional post’s date. Assign a direction only when the illustrative quote clearly expresses one.
+An upward forest-green arrowhead (`--commentary-bullish`, `#24734E`) marks a bullish view. Its downward brick-red counterpart (`--commentary-bearish`, `#AB423F`) marks a bearish view. The “Stated outlook” key describes the meaning of these colors. Assign a direction only when the illustrative quote clearly expresses one.
 
-Maya uses a solid brand-blue triangle on both charts. Ellis uses an outlined ink triangle with a white center. On the multi-voice chart, each point carries the speaker’s name. On Maya’s own chart, each point names her stance. Repeat the symbol, name and stance beside the quote so the reader can match it to the chart in color or grayscale.
+Center the same notched arrowhead on the historical close for the post’s date. Rotate it half a turn for a bearish view. The paper-colored edge separates the mark from the price line. Maya uses a solid fill on both charts. Ellis uses a colored outline and a paper center. On the multi-voice chart, label each point with the speaker’s name. On Maya’s own chart, label it with her stance. Repeat the symbol, name and stance beside the quote for grayscale and color-blind readers.
 
-The selected point’s label is semibold and underlined. Keyboard focus outlines the button. Each button announces the voice, stance, date and closing price.
+The selected point’s label is semibold and underlined. Keyboard focus adds a separate 2 px action-blue outline. The mark keeps its size, position and voice treatment during selection. Each button announces the voice, stance, date and closing price.
