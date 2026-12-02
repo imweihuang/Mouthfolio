@@ -5,8 +5,8 @@ import type { PreviewPost } from "./posts";
 const markerDay = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const price = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 
-export function PriceChart({ posts, history, selectedId }: {
-  posts: PreviewPost[]; history: BitcoinHistory | null; selectedId?: string;
+export function PriceChart({ posts, history, selectedId, annotate = false }: {
+  posts: PreviewPost[]; history: BitcoinHistory | null; selectedId?: string; annotate?: boolean;
 }) {
   if (!history) return <figure className="mf-price-figure">
     <figcaption><strong>Bitcoin price and posts</strong></figcaption>
@@ -34,13 +34,15 @@ export function PriceChart({ posts, history, selectedId }: {
         const i = closeIndexAtPost(history, post.published);
         if (i === null) return null;
         const date = markerDay.format(new Date(post.published));
-        return <Link key={post.id} className="mf-price-marker" prefetch={false}
+        return <Link key={post.id} className={annotate ? "mf-price-marker mf-price-callout" : "mf-price-marker"} prefetch={false}
           href={{ pathname: "/preview/commentary", query: { post: post.id } }} scroll={false}
-          style={{ left: x(i) + "%", top: y(closes[i]) + "%" }}
+          style={annotate ? { left: x(i) + "%", height: y(closes[i]) + "%" } : { left: x(i) + "%", top: y(closes[i]) + "%" }}
           title={`${date} · preceding close ${price.format(closes[i])} USDT`}
           aria-current={selectedId === post.id ? "true" : undefined}
           aria-label={`Read DonAlt’s ${date} Bitcoin post, preceding hourly close ${price.format(closes[i])} USDT`}>
-          <span className={x(i) > 75 ? "mf-marker-end" : undefined}>{date}</span>
+          <span className={x(i) > 75 ? "mf-marker-end" : undefined}>{date}
+            {annotate && post.excerpt && <small>“{post.excerpt.split(/\s+/u).slice(0, 8).join(" ").replace(/[,;:].*$/, "")}…”</small>}
+          </span>
         </Link>;
       })}
     </div>

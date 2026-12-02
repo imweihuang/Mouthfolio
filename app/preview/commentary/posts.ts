@@ -1,10 +1,12 @@
 // The public client holds source references. X supplies the post and chart at preview time.
-const handle = "DonAlt";
-const accountId = "878219545785372673";
+const donAlt = { handle: "DonAlt", accountId: "878219545785372673" };
 const sources = [
-  { id: "2049322327075336413", opening: "Decent reaction" },
-  { id: "2061563696409911384", opening: "Could see us dip" },
-] as const;
+  { ...donAlt, id: "2049322327075336413", opening: "Decent reaction" },
+  { ...donAlt, id: "2061563696409911384", opening: "Could see us dip" },
+];
+const comparisonSource = {
+  handle: "PeterLBrandt", accountId: "247857712", id: "2061782035690385779", opening: "A move back above",
+};
 
 export function isPreviewPostId(value: unknown): boolean {
   return sources.some(source => source.id === value);
@@ -26,7 +28,7 @@ type XCard = {
   photos?: { url?: string }[];
 };
 
-async function readPost({ id, opening }: typeof sources[number]): Promise<PreviewPost> {
+async function readPost({ id, opening, handle, accountId }: typeof sources[number]): Promise<PreviewPost> {
   const url = `https://x.com/${handle}/status/${id}`;
   const published = new Date(Number((BigInt(id) >> 22n) + 1288834974657n)).toISOString();
   const fallback = { id, url, published, excerpt: null, chart: null };
@@ -40,7 +42,8 @@ async function readPost({ id, opening }: typeof sources[number]): Promise<Previe
     if (card.id_str !== id || card.user?.id_str !== accountId || card.user.screen_name !== handle ||
         !card.created_at || !card.text) return fallback;
     const paragraphs = card.text.replace(/https:\/\/t\.co\/\S+\s*$/u, "").trim().split(/\n\s*\n/u);
-    const paragraph = paragraphs.find(text => text.startsWith(opening));
+    const paragraph = paragraphs.find(text => text.startsWith(opening))
+      ?? paragraphs.flatMap(text => text.split(/\n/u)).find(line => line.startsWith(opening));
     const words = paragraph?.split(/\s+/u) ?? [];
     const excerpt = words.length > 25 ? words.slice(0, 24).join(" ") + "…" : paragraph;
     const photo = card.photos?.[0]?.url || "";
@@ -53,4 +56,9 @@ async function readPost({ id, opening }: typeof sources[number]): Promise<Previe
 
 export function readPreviewPosts(): Promise<PreviewPost[]> {
   return Promise.all(sources.map(readPost));
+}
+
+
+export function readComparisonPost(): Promise<PreviewPost> {
+  return readPost(comparisonSource);
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readPreviewPosts } from "../app/preview/commentary/posts.ts";
+import { readComparisonPost, readPreviewPosts, isPreviewPostId } from "../app/preview/commentary/posts.ts";
 
 test("an unavailable card and a mismatched author each keep only the permalink and date", async t => {
   let requests = 0;
@@ -21,4 +21,19 @@ test("an unavailable card and a mismatched author each keep only the permalink a
     assert.equal(new URL(post.url).pathname, "/DonAlt/status/" + post.id);
     assert.ok(Number.isFinite(Date.parse(post.published)));
   }
+});
+
+test("the second voice must match its own account and supply its own source line", async t => {
+  const id = "2061782035690385779";
+  const user = { id_str: "247857712", screen_name: "PeterLBrandt" };
+  t.mock.method(globalThis, "fetch", async () => Response.json({
+    id_str: id, user, created_at: "2026-06-02T12:08:38.000Z",
+    text: "Fictional first line.\nA move back above a fictional level would change this test.",
+  }));
+  const post = await readComparisonPost();
+  assert.equal(post.excerpt, "A move back above a fictional level would change this test.");
+  assert.equal(post.url, "https://x.com/PeterLBrandt/status/" + id);
+  assert.equal(isPreviewPostId(id), false);
+  user.id_str = "another-account";
+  assert.equal((await readComparisonPost()).excerpt, null);
 });

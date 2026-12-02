@@ -2,7 +2,7 @@ import { desktopPreviewEnabled } from "../../../lib/desktop-preview";
 import { notFound } from "next/navigation";
 import { readBitcoinHistory } from "./bitcoin-history";
 import { CommentaryHome } from "./home";
-import { readPreviewPosts, isPreviewPostId } from "./posts";
+import { readPreviewPosts, readComparisonPost, isPreviewPostId } from "./posts";
 import { CommentarySpread } from "./spread";
 import "./preview.css";
 
@@ -19,8 +19,12 @@ export async function generateMetadata({ searchParams }: PageProps) {
 
 export default async function CommentaryPreview({ searchParams }: PageProps) {
   if (!desktopPreviewEnabled()) notFound();
-  const [posts, history, params] = await Promise.all([readPreviewPosts(), readBitcoinHistory(), searchParams]);
-  return isPreviewPostId(params.post)
-    ? <CommentarySpread posts={posts} history={history} />
-    : <CommentaryHome posts={posts} history={history} />;
+  const { post } = await searchParams;
+  const reader = isPreviewPostId(post);
+  const [posts, history, comparison] = await Promise.all([
+    readPreviewPosts(), readBitcoinHistory(), reader ? null : readComparisonPost(),
+  ]);
+  return comparison
+    ? <CommentaryHome posts={posts} history={history} comparison={comparison} />
+    : <CommentarySpread posts={posts} history={history} />;
 }

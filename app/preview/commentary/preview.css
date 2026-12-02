@@ -61,48 +61,11 @@
   .mf-reader blockquote { max-width: 38ch; }
 }
 
-.mf-home-intro, .mf-questions, .mf-example { display: grid; column-gap: clamp(36px, 5vw, 80px); }
-.mf-home-intro {
-  grid-template-columns: 1.4fr 1fr;
-  align-items: end;
-  padding: clamp(48px, 5.4vw, 82px) 0 clamp(38px, 4vw, 64px);
+.mf-price-range, .mf-price-grid span {
+  color: var(--v2-light-muted);
+  font: 12px/1.4 var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
-.mf-home-intro h1 {
-  margin: 0;
-  font: var(--weight-regular) clamp(56px, 6.1vw, 92px)/.98 var(--font-serif);
-  letter-spacing: -.055em;
-}
-.mf-home-intro h1 span { display: block; }
-.mf-home-intro > p {
-  max-width: 39ch;
-  margin: 0 0 4px;
-  color: var(--v2-light-text-body);
-  font-size: clamp(18px, 1.45vw, 22px);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-.mf-questions {
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--v2-light-text);
-  padding: 24px 0 32px;
-}
-.mf-questions > div + div { border-left: 1px solid var(--v2-light-line); padding-left: clamp(20px, 3vw, 48px); }
-.mf-questions p { margin: 0 0 8px; color: var(--v2-light-muted); font: var(--text-sm)/1.4 var(--font-mono); }
-.mf-questions h2 { margin: 0; max-width: 29ch; font: var(--weight-regular) clamp(23px, 1.85vw, 29px)/1.2 var(--font-serif); letter-spacing: -.032em; text-wrap: pretty; }
-.mf-example {
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1.4fr);
-  align-items: center;
-  border-block: 1px solid var(--v2-light-line);
-  padding: 28px clamp(20px, 2.5vw, 38px) 30px;
-  background: var(--v2-light-bg1);
-}
-.mf-example h2 { margin: 0 0 15px; font: var(--weight-regular) clamp(26px, 2.2vw, 34px)/1.12 var(--font-serif); letter-spacing: -.04em; }
-.mf-example ol { padding: 0; margin: 0 0 17px; list-style: none; }
-.mf-example li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; margin: 7px 0; align-items: baseline; }
-.mf-example li time, .mf-price-range, .mf-price-grid span { color: var(--v2-light-muted); font: 12px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
-.mf-example li > span { font-size: var(--text-sm); line-height: 1.45; }
-.mf-compare { color: var(--commentary-action); font-weight: var(--weight-medium); }
-.mf-home .mf-footer { margin-top: 18px; border: 0; }
 .mf-price-figure { margin: 0; min-width: 0; }
 .mf-price-figure figcaption { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 16px; }
 .mf-price-figure figcaption strong { font-size: var(--text-base); font-weight: var(--weight-medium); }
@@ -117,7 +80,6 @@
 .mf-price-marker::before { content: ""; border: 2px solid var(--commentary-action); background: var(--v2-light-bg0); width: 8px; height: 8px; border-radius: 50%; }
 .mf-price-marker[aria-current]::before, .mf-price-marker:hover::before { background: var(--commentary-action); }
 .mf-price-marker span { position: absolute; left: 50%; bottom: calc(50% + 9px); font: var(--weight-medium) 12px/1.2 var(--font-sans); white-space: nowrap; background: var(--v2-light-bg0); padding: 1px 3px; }
-.mf-example .mf-price-marker span { background: var(--v2-light-bg1); }
 .mf-price-marker .mf-marker-end { left: auto; right: 50%; }
 .mf-price-marker:focus-visible span, .mf-price-marker:hover span { text-decoration: underline; }
 .mf-price-empty { margin: 16px 0; color: var(--v2-light-muted); }
@@ -130,12 +92,5 @@
 .mf-attachment .mf-chart { margin-top: 12px; }
 .mf-attachment h2 { font: var(--weight-medium) var(--text-base)/1.4 var(--font-sans); letter-spacing: 0; }
 @media (max-width: 780px) {
-  .mf-home-intro, .mf-questions, .mf-example { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-  .mf-home-intro { padding: 40px 0 30px; }
-  .mf-home-intro h1 { font-size: clamp(46px, 9.5vw, 65px); }
-  .mf-home-intro > p { font-size: var(--text-h3); }
-  .mf-questions > div + div { border: 0; padding: 0; }
-  .mf-example { padding: 22px 16px; }
-  .mf-example li { grid-template-columns: 1fr; gap: 1px; }
   .mf-attachment .mf-chart figcaption { flex-wrap: wrap; }
 }

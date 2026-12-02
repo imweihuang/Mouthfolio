@@ -60,9 +60,9 @@ a missing metric, and unavailable/revoked examples. Its fonts are local.
 ## Desktop commentary preview
 
 Run `MOUTHFOLIO_DESKTOP_PREVIEW=1 npm run dev` and open
-[the local homepage](http://127.0.0.1:3210/). The homepage introduces asset and commentator research. Its compact DonAlt example links to a full reader. Dated research links still open the research reader.
+[the local homepage](http://127.0.0.1:3210/). The homepage shows how to compare Bitcoin commentary across authors and follow one commentator over time. Its compact DonAlt example links to a full reader. Dated research links still open the research reader.
 
-The sample reads two public X post cards and Binance spot BTC/USDT hourly closes for a fixed historical window. Each dated chart marker uses the last completed hourly close before publication. Select a marker to open the corresponding post in the right-hand reader, where the original chart is available as an attachment. If a provider is unavailable, the original post links remain accessible. Production builds do not serve this preview.
+The homepage compares dated public X posts by DonAlt and Peter Brandt. The reader follows DonAlt’s two posts alongside Binance spot BTC/USDT hourly closes for a fixed historical window. Each dated chart marker uses the last completed hourly close before publication. Select a marker to open the corresponding post in the right-hand reader, where the original chart is available as an attachment. If a provider is unavailable, the original post links remain accessible. Production builds do not serve this preview.
 
 ## Contributing
 
