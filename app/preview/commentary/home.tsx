@@ -3,6 +3,7 @@ import { BrandLogo } from "../../components/brand-logo";
 import type { ExamplePrices } from "./asset-example";
 import { AssetComparison } from "./asset-comparison";
 import { EarlyAccessForm } from "./early-access-form";
+import { PrintedViews } from "./printed-views";
 import "./home.css";
 
 const benefits = [
@@ -25,13 +26,9 @@ export function CommentaryHome({ prices }: { prices: ExamplePrices }) {
         <div className="mf-hero-copy">
           <h1>Make sense of <span>market chatter</span></h1>
           <p>See what people are watching in the assets you follow, where their views diverge, and what could change their minds.</p>
-          <div className="mf-hero-actions">
-            <a className="mf-home-cta" href="#by-asset">Compare views <span aria-hidden="true">↓</span></a>
-            <a className="mf-access-link" href="#early-access">Join early access</a>
-          </div>
+          <a className="mf-home-cta" href="#early-access">Join early access</a>
         </div>
-        <img className="mf-hero-art" src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/chatter-to-clarity.webp"}
-          alt="" width={1400} height={700} fetchPriority="high" />
+        <PrintedViews />
       </div>
       <AssetComparison prices={prices} />
       <section className="mf-benefits" id="benefits" aria-labelledby="benefit-heading">
