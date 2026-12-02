@@ -34,7 +34,7 @@ export function CommentaryHome({ posts, history, comparison }: {
       <div className="mf-editorial-hero">
         <div className="mf-hero-copy">
           <h1>Make sense of <span>market chatter</span></h1>
-          <p>You remember the latest take. What did they say last time? Trace a person’s views over time, or compare what different people saw in the same asset.</p>
+          <p>See what people are watching in the assets you follow, where their views diverge, and what could change their minds.</p>
           <Link className="mf-home-cta" href={readerUrl(latest)} prefetch={false}>Explore the Bitcoin example <span aria-hidden="true">→</span></Link>
         </div>
         <div className="mf-home-sample">
@@ -61,8 +61,8 @@ export function CommentaryHome({ posts, history, comparison }: {
       <section className="mf-chapter mf-person-chapter" id="by-person" aria-labelledby="person-title">
         <div className="mf-chapter-intro">
           <p className="mf-chapter-label">By person</p>
-          <h2 id="person-title">What did DonAlt say last time?</h2>
-          <p>Read his April post, then his June follow-up. Both open alongside the price and the chart he shared at the time.</p>
+          <h2 id="person-title">See the record behind the latest call</h2>
+          <p>Read DonAlt’s April and June Bitcoin posts alongside what the market did next. Decide how much weight to give his latest view.</p>
         </div>
         <ol className="mf-chronology">{posts.map(post => <li key={post.id}>
           <div><time dateTime={post.published}>{day.format(new Date(post.published))}</time>
