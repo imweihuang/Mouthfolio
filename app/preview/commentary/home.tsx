@@ -3,6 +3,7 @@ import { BrandLogo } from "../../components/brand-logo";
 import type { ExamplePrices } from "./asset-example";
 import { AssetComparison } from "./asset-comparison";
 import { latestPreviewPostId } from "./posts";
+import { EarlyAccessForm } from "./early-access-form";
 import "./home.css";
 
 const benefits = [
@@ -25,21 +26,24 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
         <div className="mf-hero-copy">
           <h1>Make sense of <span>market chatter</span></h1>
           <p>See what people are watching in the assets you follow, where their views diverge, and what could change their minds.</p>
-          <a className="mf-home-cta" href="#by-asset">Compare views <span aria-hidden="true">↓</span></a>
+          <div className="mf-hero-actions">
+            <a className="mf-home-cta" href="#by-asset">Compare views <span aria-hidden="true">↓</span></a>
+            <a className="mf-access-link" href="#early-access">Join early access</a>
+          </div>
         </div>
         <img className="mf-hero-art" src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/chatter-to-clarity.webp"}
           alt="" width={1400} height={700} fetchPriority="high" />
       </div>
-      <AssetComparison prices={prices} />
+      <AssetComparison prices={prices} readerId={latestPreviewPostId} />
       <section className="mf-benefits" id="benefits" aria-labelledby="benefit-heading">
         <p className="mf-chapter-label">Benefits</p><h2 id="benefit-heading">Get more out of the people you follow.</h2>
         <div className="mf-benefit-list">{benefits.map(([title, copy]) => <article key={title}>
           <h3>{title}</h3><p>{copy}</p></article>)}</div>
       </section>
       <section className="mf-vision" aria-labelledby="vision-title">
-        <div><h2 id="vision-title">DonAlt on Bitcoin.</h2>
-          <p>Two original posts, with the price at the time.</p></div>
-        <Link className="mf-source-cta" href={{ pathname: "/preview/commentary", query: { post: latestPreviewPostId } }} prefetch={false}>Read the posts <span aria-hidden="true">→</span></Link>
+        <div><h2 id="vision-title">See how an investment idea evolves.</h2>
+          <p>We’re building Mouthfolio so you can follow the people making the case, the people challenging it, and the evidence that changes their minds.</p></div>
+        <EarlyAccessForm />
       </section>
     </main>
     <footer className="mf-footer"><BrandLogo width={112} />

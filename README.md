@@ -66,6 +66,8 @@ For SPY, set the server-only `MOUTHFOLIO_SPY_BARS` to a local JSON snapshot with
 
 The separate sourced reader opens DonAlt’s two real Bitcoin posts and shows the prior hourly close for each post. A local pilot can also link to its configured loopback dashboard through the server-only `MOUTHFOLIO_PILOT_EXAMPLE` setting. Production builds do not serve these preview routes.
 
+The black closing section contains the early-access email form. The hero link focuses the same field. To enable local submissions, point the server-only `MOUTHFOLIO_WAITLIST_ORIGIN` at a loopback HTTP instance of the waitlist service. The form submits the email and the source `mouthfolio_early_access` to `POST /api/waitlist/signups`. It confirms a request after that service acknowledges storage. New and repeat signups receive the same message. This preview uses a local list.
+
 ## Contributing
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). After setup, run:
