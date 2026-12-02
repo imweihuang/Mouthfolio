@@ -9,12 +9,16 @@ const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", y
 const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC", hourCycle: "h23" });
 const readerUrl = (post: PreviewPost) => ({ pathname: "/preview/commentary", query: { post: post.id } });
 
-function SourceQuote({ name, post }: { name: string; post: PreviewPost }) {
+function SourceQuote({ name, post, highlightCondition = false }: { name: string; post: PreviewPost; highlightCondition?: boolean }) {
   const date = new Date(post.published);
+  const excerpt = post.excerpt;
+  const conditionEnd = highlightCondition ? (excerpt?.indexOf(" would change") ?? -1) : -1;
   return <article className="mf-source-quote">
     <h3>{name}</h3>
     <time dateTime={post.published}>{day.format(date)} · {clock.format(date)} UTC</time>
-    {post.excerpt ? <blockquote>“{post.excerpt}”</blockquote> : <p>Excerpt unavailable.</p>}
+    {excerpt ? <blockquote>“{conditionEnd > 0
+      ? <><mark>{excerpt.slice(0, conditionEnd)}</mark>{excerpt.slice(conditionEnd)}</>
+      : excerpt}”</blockquote> : <p className="mf-unavailable">Excerpt unavailable.</p>}
     <a href={post.url} target="_blank" rel="noreferrer" aria-label={`Read ${name}’s original post from ${day.format(date)} on X`}>Original post <span aria-hidden="true">↗</span></a>
   </article>;
 }
@@ -37,41 +41,38 @@ export function CommentaryHome({ posts, history, comparison }: {
           <p>See what people are watching in the assets you follow, where their views diverge, and what could change their minds.</p>
           <Link className="mf-home-cta" href={readerUrl(latest)} prefetch={false}>Explore the Bitcoin example <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="mf-home-sample">
-          <div className="mf-sample-title"><h2>DonAlt on Bitcoin</h2><span>2 posts</span></div>
-          <PriceChart history={history} posts={posts} annotate />
-          <div className="mf-sample-bottom"><span>Each dot marks the last hourly close before a post.</span><Link href={readerUrl(latest)} prefetch={false}>Open reader <span aria-hidden="true">→</span></Link></div>
-        </div>
-      </div>
-
-      <section className="mf-chapter mf-asset-chapter" id="by-asset" aria-labelledby="asset-title">
-        <div className="mf-chapter-intro">
+        <section className="mf-comparison" id="by-asset" aria-labelledby="asset-title">
           <p className="mf-chapter-label">By asset</p>
-          <h2 id="asset-title">Two ways of reading Bitcoin.</h2>
-          <p>{latest.excerpt && comparison.excerpt
-            ? "In early June, DonAlt was watching for support. Peter Brandt set out what would change his view. Read their own words, a day apart."
-            : "Read the two original Bitcoin posts side by side, with the dates each person wrote them."}</p>
-        </div>
-        <div className="mf-voices">
-          <SourceQuote name="DonAlt" post={latest} />
-          <SourceQuote name="Peter Brandt" post={comparison} />
-        </div>
-      </section>
+          <h2 id="asset-title">Two views on Bitcoin</h2>
+          <div className="mf-card-pair">
+            <SourceQuote name="DonAlt" post={latest} />
+            <div className="mf-card-peek" aria-hidden="true"><span>Peter Brandt · {day.format(new Date(comparison.published))}</span></div>
+            <details className="mf-compare-disclosure">
+              <summary><span className="mf-compare-open">Compare views</span><span className="mf-compare-close">Close comparison</span></summary>
+              <SourceQuote name="Peter Brandt" post={comparison} highlightCondition />
+            </details>
+          </div>
+        </section>
+      </div>
 
       <section className="mf-chapter mf-person-chapter" id="by-person" aria-labelledby="person-title">
         <div className="mf-chapter-intro">
           <p className="mf-chapter-label">By person</p>
           <h2 id="person-title">See the record behind the latest call</h2>
           <p>Read DonAlt’s April and June Bitcoin posts alongside what the market did next. Decide how much weight to give his latest view.</p>
+          <ol className="mf-chronology">{posts.map(post => <li key={post.id}>
+            <div><time dateTime={post.published}>{day.format(new Date(post.published))}</time>
+              <p>{post.excerpt
+                ? (post.id === first.id ? "He described a bounce from support and weighed the resistance ahead." : "He considered a dip back toward $60k and said a deeper fall would surprise him.")
+                : "Open the original post to read his words."}</p>
+            </div>
+            <Link href={readerUrl(post)} prefetch={false} aria-label={`Read DonAlt’s ${day.format(new Date(post.published))} Bitcoin post`}>Read post <span aria-hidden="true">→</span></Link>
+          </li>)}</ol>
         </div>
-        <ol className="mf-chronology">{posts.map(post => <li key={post.id}>
-          <div><time dateTime={post.published}>{day.format(new Date(post.published))}</time>
-            <p>{post.excerpt
-              ? (post.id === first.id ? "He described a bounce from support and weighed the resistance ahead." : "He considered a dip back toward $60k and said a deeper fall would surprise him.")
-              : "Open the original post to read his words."}</p>
-          </div>
-          <Link href={readerUrl(post)} prefetch={false} aria-label={`Read DonAlt’s ${day.format(new Date(post.published))} Bitcoin post`}>Read post <span aria-hidden="true">→</span></Link>
-        </li>)}</ol>
+        <div className="mf-history-sample">
+          <PriceChart history={history} posts={posts} annotate />
+          <div className="mf-sample-bottom"><span>Each dot marks the last hourly close before a post.</span><Link href={readerUrl(latest)} prefetch={false}>Open reader <span aria-hidden="true">→</span></Link></div>
+        </div>
       </section>
 
       <section className="mf-vision" aria-labelledby="vision-title">
