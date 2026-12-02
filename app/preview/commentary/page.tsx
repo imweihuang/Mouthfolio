@@ -1,15 +1,26 @@
 import { desktopPreviewEnabled } from "../../../lib/desktop-preview";
 import { notFound } from "next/navigation";
+import { readBitcoinHistory } from "./bitcoin-history";
+import { CommentaryHome } from "./home";
+import { readPreviewPosts, isPreviewPostId } from "./posts";
 import { CommentarySpread } from "./spread";
-import { readPreviewPosts } from "./posts";
 import "./preview.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "DonAlt on Bitcoin · Mouthfolio", robots: { index: false, follow: false } };
+type PageProps = { searchParams: Promise<{ post?: string | string[] }> };
 
-export default async function CommentaryPreview({ searchParams }: { searchParams: Promise<{ post?: string | string[] }> }) {
+export async function generateMetadata({ searchParams }: PageProps) {
+  const { post } = await searchParams;
+  return {
+    title: isPreviewPostId(post) ? "DonAlt on Bitcoin · Mouthfolio" : "Make sense of market chatter · Mouthfolio",
+    robots: { index: false, follow: false },
+  };
+}
+
+export default async function CommentaryPreview({ searchParams }: PageProps) {
   if (!desktopPreviewEnabled()) notFound();
-  const [posts, params] = await Promise.all([readPreviewPosts(), searchParams]);
-  const isPostLink = posts.some(post => post.id === params.post);
-  return <CommentarySpread posts={posts} showIntroduction={!isPostLink} />;
+  const [posts, history, params] = await Promise.all([readPreviewPosts(), readBitcoinHistory(), searchParams]);
+  return isPreviewPostId(params.post)
+    ? <CommentarySpread posts={posts} history={history} />
+    : <CommentaryHome posts={posts} history={history} />;
 }

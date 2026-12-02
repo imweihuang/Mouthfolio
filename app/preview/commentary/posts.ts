@@ -6,6 +6,10 @@ const sources = [
   { id: "2061563696409911384", opening: "Could see us dip" },
 ] as const;
 
+export function isPreviewPostId(value: unknown): boolean {
+  return sources.some(source => source.id === value);
+}
+
 export type PreviewPost = {
   id: string;
   url: string;

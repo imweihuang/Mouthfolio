@@ -4,6 +4,8 @@ import { BrandLogo } from "../../components/brand-logo";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type MouseEvent } from "react";
+import { PriceChart } from "./price-chart";
+import type { BitcoinHistory } from "./bitcoin-history";
 import type { PreviewPost } from "./posts";
 
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
@@ -24,7 +26,7 @@ function PostChart({ post }: { post: PreviewPost }) {
   </figure>;
 }
 
-export function CommentarySpread({ posts, showIntroduction }: { posts: PreviewPost[]; showIntroduction: boolean }) {
+export function CommentarySpread({ posts, history }: { posts: PreviewPost[]; history: BitcoinHistory | null }) {
   const search = useSearchParams();
   const selected = posts.find(post => post.id === search.get("post")) ?? posts[posts.length - 1];
   const date = new Date(selected.published);
@@ -42,13 +44,8 @@ export function CommentarySpread({ posts, showIntroduction }: { posts: PreviewPo
       <nav aria-label="Page navigation"><a href="#mf-history">Post history <span aria-hidden="true">↓</span></a></nav></header>
     <main className="mf-main">
       <header className="mf-title">
-        {showIntroduction ? <>
-          <h1>Make sense of market chatter</h1>
-          <p>We’re building a searchable history of market views. Start with an asset to compare what people said over time, or start with a person to explore their views across assets.</p>
-        </> : <>
-          <h1>DonAlt on Bitcoin</h1>
-          <p>Two posts from the same commentator, with the charts he shared.</p>
-        </>}
+        <h1>DonAlt on Bitcoin</h1>
+        <p>Two posts, their original charts, and Bitcoin’s price when DonAlt wrote them.</p>
       </header>
       <section aria-label="Selected BTC commentary" className="mf-spread">
         <article id="mf-reader" className="mf-reader" aria-label="Selected post" tabIndex={-1} aria-live="polite" aria-atomic="true">
@@ -57,6 +54,10 @@ export function CommentarySpread({ posts, showIntroduction }: { posts: PreviewPo
           <div className="mf-dateline"><span>From the original post</span><span>{latest ? "02" : "01"} / 02</span></div>
           {selected.excerpt ? <blockquote>“{selected.excerpt}”</blockquote> : <p className="mf-unavailable">X couldn’t load this excerpt. The original link is below.</p>}
           <a className="mf-original" href={selected.url} target="_blank" rel="noreferrer">Read original post on X <span aria-hidden="true">↗</span></a>
+          <details key={selected.id} className="mf-attachment">
+            <summary>View DonAlt’s attached chart</summary>
+            <PostChart post={selected} />
+          </details>
           <div className="mf-step">
             <a href={`?post=${other.id}`} onClick={selectPost}>
               <span>{latest ? "← Earlier BTC post by DonAlt" : "Later BTC post by DonAlt"}</span>
@@ -64,7 +65,9 @@ export function CommentarySpread({ posts, showIntroduction }: { posts: PreviewPo
             </a>
           </div>
         </article>
-        <PostChart key={selected.id} post={selected} />
+        <div className="mf-reader-chart"><PriceChart history={history} posts={posts} selectedId={selected.id} />
+          <p className="mf-chart-note">Each marker opens a post and shows the last completed hourly close before publication.</p>
+        </div>
       </section>
       <section id="mf-history" className="mf-history" aria-labelledby="mf-history-title">
         <div className="mf-history-heading"><h2 id="mf-history-title">Post history</h2><span>Two selected posts · BTC</span></div>
