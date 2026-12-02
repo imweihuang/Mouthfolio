@@ -1,25 +1,25 @@
 export type Asset = "SPY" | "BTC";
-export type ExampleView = { name: "Maya" | "Ellis"; date: string; heading: string; quote: string };
+export type ExampleView = { name: "Maya" | "Ellis"; stance: "Bullish" | "Bearish"; date: string; heading: string; quote: string };
 
 export const examples: Record<Asset, { feed: string; unit: string; views: ExampleView[] }> = {
   SPY: {
     feed: "Alpaca · IEX · daily closes", unit: "USD",
     views: [
-      { name: "Maya", date: "2025-04-08", heading: "I want to see what buyers do next",
-        quote: "I’m watching the next rally. If buyers give it all back, I’ll expect another low this month." },
-      { name: "Ellis", date: "2025-04-22", heading: "I think the April low is in",
-        quote: "I think the April 8 close will hold through month-end. A close below $510 would change my mind." },
-      { name: "Maya", date: "2025-04-24", heading: "I expect one more low",
+      { name: "Maya", stance: "Bullish", date: "2025-04-08", heading: "I expect a rebound from here",
+        quote: "I think SPY rebounds from today’s close. If buyers give that rally back, I’ll start looking for another low." },
+      { name: "Ellis", stance: "Bullish", date: "2025-04-22", heading: "I think the April low is in",
+        quote: "I expect SPY to climb from here and the April 8 low to hold through month-end. A close below $510 would change my mind." },
+      { name: "Maya", stance: "Bearish", date: "2025-04-24", heading: "I expect one more low",
         quote: "I think SPY will close below its April 8 low before May. I’d drop that call after three closes in a row above $550." },
     ],
   },
   BTC: {
     feed: "Binance spot · UTC daily closes", unit: "USDT",
     views: [
-      { name: "Maya", date: "2025-04-08", heading: "Looking for buyers on weak days",
-        quote: "A sharp bounce alone wouldn’t convince me. I want to see buyers return when the first burst of buying fades." },
-      { name: "Maya", date: "2025-04-25", heading: "Watching who supports the move",
-        quote: "I’m more open to the rally now. Steady spot buying on a down day would give me more confidence." },
+      { name: "Maya", stance: "Bearish", date: "2025-04-08", heading: "Looking for buyers on weak days",
+        quote: "I expect this Bitcoin bounce to fade. I’d change my mind if buyers kept showing up on down days." },
+      { name: "Maya", stance: "Bullish", date: "2025-04-25", heading: "Watching who supports the move",
+        quote: "I now think Bitcoin’s rally has further to go. If buyers step aside on the next down day, I’ll rethink that." },
     ],
   },
 };

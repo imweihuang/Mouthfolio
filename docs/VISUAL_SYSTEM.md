@@ -14,3 +14,11 @@ A post history is an ordered list of dates and titles or excerpts. The whole row
 Align the dates in one column and let long titles wrap in the next. Use the action blue (`--commentary-action`), divider (`--v2-light-line`), hover surface (`--v2-light-bg1`) and semibold weight (`--weight-medium`) from the client palette.
 
 Use a native button with `aria-pressed` for an in-place choice. Use a link with a shareable URL and `aria-current="true"` for the current post in the reader. Both use the shared `.mf-post-row` rules in [the commentary stylesheet](../app/preview/commentary/preview.css).
+
+## Landing-page chart markers
+
+An upward triangle marks a bullish view and a downward triangle marks a bearish view. The triangle sits at the historical close for the fictional post’s date. Assign a direction only when the illustrative quote clearly expresses one.
+
+Maya uses a solid brand-blue triangle on both charts. Ellis uses an outlined ink triangle with a white center. On the multi-voice chart, each point carries the speaker’s name. On Maya’s own chart, each point names her stance. Repeat the symbol, name and stance beside the quote so the reader can match it to the chart in color or grayscale.
+
+The selected point’s label is semibold and underlined. Keyboard focus outlines the button. Each button announces the voice, stance, date and closing price.

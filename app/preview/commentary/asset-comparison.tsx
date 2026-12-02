@@ -5,6 +5,12 @@ import type { DailyClose, ExamplePrices } from "./asset-example";
 import { examples, formatDay, type Asset, type ExampleView } from "./illustrative-views";
 import { PlotLines } from "./price-chart";
 
+function StanceTriangle({ name, stance }: { name?: ExampleView["name"]; stance: ExampleView["stance"] }) {
+  return <svg className="mf-stance-symbol" data-voice={name} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    <path d={stance === "Bullish" ? "M8 2.5 14.5 13.5h-13Z" : "M8 13.5 1.5 2.5h13Z"} />
+  </svg>;
+}
+
 function DailyPlot({ asset, bars, views, selected, onSelect }: {
   asset: Asset; bars: DailyClose[] | null; views: ExampleView[]; selected: ExampleView; onSelect: (view: ExampleView) => void;
 }) {
@@ -15,21 +21,26 @@ function DailyPlot({ asset, bars, views, selected, onSelect }: {
       <PlotLines closes={bars.map(bar => bar.close)}>{(x, y) => views.map(view => {
         const i = bars.findIndex(b => b.date === view.date);
         if (i === -1) return null;
-        const caption = view.name + " · " + formatDay(view.date) + " · " + bars[i].close.toLocaleString("en-US", { maximumFractionDigits: 3 }) + " " + unit;
+        const caption = [view.name, view.stance, formatDay(view.date), bars[i].close.toLocaleString("en-US", { maximumFractionDigits: 3 }) + " " + unit].join(" · ");
         return <button key={view.date} type="button" aria-label={caption} title={caption} aria-pressed={selected.date === view.date}
-          className={"mf-view-mark " + (view.name === "Maya" ? "mf-voice-primary" : "")}
+          className="mf-view-mark" data-stance={view.stance}
           style={{ left: x(i) + "%", top: y(bars[i].close) + "%" }} onClick={() => onSelect(view)}>
-          <span aria-hidden="true">{view.name === "Maya" ? "●" : "◆"}</span>
+          <StanceTriangle name={view.name} stance={view.stance} />
+          <span className="mf-mark-label" aria-hidden="true">{asset === "SPY" ? view.name : view.stance}</span>
         </button>;
       })}</PlotLines>
       <div className="mf-price-range"><span>{formatDay(bars[0].date)}</span><span>{formatDay(bars[bars.length - 1].date)}</span></div>
+      {asset === "SPY" && <div className="mf-stance-key">
+        <span><StanceTriangle stance="Bullish" /> Bullish</span><span><StanceTriangle stance="Bearish" /> Bearish</span>
+      </div>}
     </> : <p className="mf-price-empty">Historical {asset} prices are unavailable for this example.</p>}
   </figure>;
 }
 
 function Reading({ view }: { view: ExampleView }) {
-  return <article className={view.name === "Maya" ? "mf-voice-primary" : ""}>
-    <header><strong className="mf-voice-key">{view.name}</strong><time dateTime={view.date}>{formatDay(view.date)}</time></header>
+  return <article>
+    <header><span className="mf-view-byline"><StanceTriangle name={view.name} stance={view.stance} /><strong>{view.name}</strong> · {view.stance}</span>
+      <time dateTime={view.date}>{formatDay(view.date)}</time></header>
     <h3>{view.heading}</h3><blockquote>“{view.quote}”</blockquote>
   </article>;
 }
@@ -60,8 +71,6 @@ function AssetSection({ bars }: { bars: DailyClose[] | null }) {
     <p className="mf-asset-intro">SPDR S&amp;P 500 ETF Trust · Historical prices with fictional voices and commentary.</p>
     <div className="mf-asset-grid"><div className="mf-asset-plot">
       <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={choose} />
-      <p className="mf-asset-key"><span className="mf-voice-key mf-voice-primary">Maya</span>
-        <span className="mf-voice-key">Ellis</span><span>Select a marker to read a view.</span></p>
       <PriceData asset="SPY" bars={bars} />
     </div><div className="mf-asset-reader" aria-live="polite"><Reading view={maya} /><Reading view={ellis} /></div></div>
   </section>;
@@ -82,7 +91,8 @@ function VoiceSection({ bars, dashboard }: { bars: DailyClose[] | null; dashboar
       {dashboard && <a className="mf-dashboard-link" href={dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">→</span></a>}
     </div>
     <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} />
-      <div className="mf-person-excerpt" aria-live="polite"><time dateTime={selected.date}>Maya · {formatDay(selected.date)}</time>
+      <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><StanceTriangle name={selected.name} stance={selected.stance} />
+        <strong>{selected.name}</strong> · {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time></div>
         <blockquote>“{selected.quote}”</blockquote></div>
       <PriceData asset="BTC" bars={bars} />
     </div>
