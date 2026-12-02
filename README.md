@@ -60,7 +60,7 @@ a missing metric, and unavailable/revoked examples. Its fonts are local.
 ## Desktop commentary preview
 
 Run `MOUTHFOLIO_DESKTOP_PREVIEW=1 npm run dev` and open
-[the local homepage](http://127.0.0.1:3210/). The comparison opens on U.S. stocks (SPY) and also covers Bitcoin. Maya, Ellis and their dated commentary are fictional. Both plots use historical prices for April 2025. The Bitcoin plot samples the last Binance BTC/USDT hourly close of each UTC day. Each example marker refers to the end of the indicated session or UTC day.
+[the local homepage](http://127.0.0.1:3210/). By asset compares two views of U.S. stocks on the SPY chart. By voice follows Maya’s two Bitcoin views on a separate BTC chart. Maya, Ellis and their dated commentary are fictional. Both plots use historical prices for April 2025. The Bitcoin plot samples the last Binance BTC/USDT hourly close of each UTC day. Each example marker refers to the end of the indicated session or UTC day.
 
 For SPY, set the server-only `MOUTHFOLIO_SPY_BARS` to a local JSON snapshot with `symbol: "SPY"`, `source: "Alpaca"`, `feed: "iex"`, `timeframe: "1Day"`, `currency: "USD"` and a `bars` list of `{date, close}` pairs covering every April 2025 trading session in order. Use provider-supplied closes. Keep this file outside the repository. Missing or incomplete history displays an unavailable state while the example commentary remains readable.
 

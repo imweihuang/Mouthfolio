@@ -16,7 +16,9 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
     <a href="#mf-home-main" className="skip-link">Skip to content</a>
     <header className="mf-mast">
       <Link href="/" prefetch={false}><BrandLogo /></Link>
-      <nav aria-label="Page navigation"><a href="#by-asset">By asset</a><a href="#by-person">By person</a><a href="#benefits">Benefits</a></nav>
+      <a className="mf-x-profile" href="https://x.com/Mouthfolio" aria-label="Mouthfolio on X" title="@Mouthfolio on X">
+        <img src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/brand/x-logo.svg"} alt="" width={18} height={18} />
+      </a>
     </header>
     <main className="mf-main" id="mf-home-main">
       <div className="mf-editorial-hero">
@@ -35,13 +37,14 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
           <h3>{title}</h3><p>{copy}</p></article>)}</div>
       </section>
       <section className="mf-vision" aria-labelledby="vision-title">
-        <div><p className="mf-chapter-label">From the original posts</p>
-          <h2 id="vision-title">What did DonAlt actually say about Bitcoin?</h2></div>
-        <div><p>Read two dated posts beside the price at the time. Step back to the earlier one and see how his thinking changed.</p>
-          <Link className="mf-source-cta" href={{ pathname: "/preview/commentary", query: { post: latestPreviewPostId } }} prefetch={false}>Explore the real Bitcoin example <span aria-hidden="true">→</span></Link>
-          {dashboard && <a className="mf-dashboard-link" href={dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">↗</span></a>}</div>
+        <div><h2 id="vision-title">DonAlt on Bitcoin.</h2>
+          <p>Two original posts, with the price at the time.</p></div>
+        <Link className="mf-source-cta" href={{ pathname: "/preview/commentary", query: { post: latestPreviewPostId } }} prefetch={false}>Read the posts <span aria-hidden="true">→</span></Link>
       </section>
     </main>
-    <footer className="mf-footer"><BrandLogo width={112} /><a href="https://github.com/imweihuang/Mouthfolio">Open-source client ↗</a></footer>
+    <footer className="mf-footer"><BrandLogo width={112} />
+      <div>{dashboard && <a href={dashboard}>Bitcoin dashboard ↗</a>}
+        <a href="https://github.com/imweihuang/Mouthfolio">Open-source client ↗</a></div>
+    </footer>
   </div>;
 }

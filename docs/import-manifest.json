@@ -285,6 +285,16 @@
       "mode": "unchanged",
       "source_sha256": "f3978c4aa5f0229c5aa577d541c442281f4d4b1db00f161cffd966051fc305bc",
       "license": "Original generated editorial artwork for use in Mouthfolio; see THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "source_repository": "X official brand toolkit",
+      "source_path": "logo.svg",
+      "source_revision": "3bb3c110d1f6fc7c759ea7fafa18c4d7e21f380c",
+      "source_revision_kind": "X logo archive content identifier",
+      "destination": "public/brand/x-logo.svg",
+      "mode": "unchanged",
+      "source_sha256": "dd46f96b6f47fcd33683b79ddfaf3daca1d4f8aeba3c0f2bde1584c69cc699d4",
+      "license": "X trademark and brand guidelines; see THIRD_PARTY_NOTICES.md."
     }
   ],
   "excluded": [
