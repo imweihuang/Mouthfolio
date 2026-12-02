@@ -84,8 +84,7 @@ export function DailyPricePlot({ asset, bars, children }: {
           aria-label={asset + " daily closing price"} aria-valuemin={1} aria-valuemax={bars.length}
           aria-valuenow={(index ?? last) + 1} aria-valuetext={formatDay(current.date) + ", " + formatClose(current.close) + " " + examples[asset].unit} />
         {inspecting && <div className="mf-crosshair" aria-hidden="true">
-          <span className="mf-crosshair-vertical" style={{ left }} />
-          <span className="mf-crosshair-horizontal" style={{ top }} />
+          <span className="mf-crosshair-vertical" style={{ left, top }} />
           <span className="mf-crosshair-point" style={{ left, top }} />
           <span className="mf-crosshair-price" style={{ top }}>{formatClose(current.close)}</span>
           <time className="mf-crosshair-date" dateTime={current.date}

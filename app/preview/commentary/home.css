@@ -31,9 +31,7 @@
 .mf-price-scrubber { cursor: crosshair; }
 .mf-price-scrubber:focus-visible { outline: 2px solid var(--commentary-action); outline-offset: 3px; }
 .mf-crosshair { pointer-events: none; font: 11px/1.5 var(--font-mono); font-variant-numeric: tabular-nums; }
-.mf-crosshair-vertical, .mf-crosshair-horizontal { position: absolute; border-color: var(--v2-light-muted); opacity: .65; }
-.mf-crosshair-vertical { inset-block: 0; border-left-style: dashed; border-left-width: 1px; }
-.mf-crosshair-horizontal { inset-inline: 0; border-top-style: dashed; border-top-width: 1px; }
+.mf-crosshair-vertical { position: absolute; bottom: -15px; border-left: 1px solid var(--v2-light-muted); opacity: .28; }
 .mf-crosshair-point { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; width: 5px; height: 5px; border: 1px solid var(--v2-light-text); border-radius: 50%; background: var(--v2-light-bg0); }
 .mf-crosshair-price, .mf-crosshair-date { position: absolute; padding: 1px 5px; white-space: nowrap; text-align: center; background: var(--v2-light-text); color: var(--v2-light-bg0); }
 .mf-crosshair-price { left: calc(100% + 2px); transform: translateY(-50%); }
