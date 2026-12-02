@@ -20,25 +20,19 @@ function VoiceLabel({ name }: { name: ExampleView["name"] }) {
   return <span className="mf-voice-label" data-voice={name}>{name}</span>;
 }
 
-function DailyPlot({ asset, bars, views, selected, onSelect }: {
+type Voice = ExampleView["name"];
+type VoiceHighlight = {
+  activeVoice: Voice | null;
+  setHovered: (voice: Voice | null) => void;
+  setFocused: (voice: Voice | null) => void;
+};
+
+function DailyPlot({ asset, bars, views, selected, onSelect, highlight }: {
+  highlight: VoiceHighlight;
   asset: Asset; bars: DailyClose[] | null; views: ExampleView[]; selected: ExampleView; onSelect: (view: ExampleView) => void;
 }) {
   const { feed, unit } = examples[asset];
-  const [hovered, setHovered] = useState<ExampleView | null>(null);
-  const [focused, setFocused] = useState<ExampleView | null>(null);
-  const revealed = hovered ?? focused;
-  useEffect(() => {
-    if (!revealed) return;
-    function dismiss(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setHovered(null);
-        setFocused(null);
-      }
-    }
-    document.addEventListener("keydown", dismiss);
-    return () => document.removeEventListener("keydown", dismiss);
-  }, [revealed]);
-
+  const { activeVoice, setHovered, setFocused } = highlight;
   return <figure className="mf-price-figure" aria-label={asset + " historical prices with fictional views"}>
     <figcaption><strong>{asset} <span className="mf-currency">/ {unit}</span></strong><span>{feed}</span></figcaption>
     {bars ? <>
@@ -47,15 +41,15 @@ function DailyPlot({ asset, bars, views, selected, onSelect }: {
         if (i === -1) return null;
         const caption = [view.name, view.stance, formatDay(view.date), bars[i].close.toLocaleString("en-US", { maximumFractionDigits: 3 }) + " " + unit].join(" · ");
         return <button key={view.date} type="button" aria-label={caption} aria-pressed={selected.date === view.date}
-          className="mf-view-mark" data-reveal={revealed === view || undefined}
-          onPointerEnter={event => { if (event.pointerType !== "touch") setHovered(view); }}
+          className="mf-view-mark" data-stance={view.stance} data-reveal={activeVoice === view.name || undefined}
+          onPointerEnter={event => { if (event.pointerType !== "touch") setHovered(view.name); }}
           onPointerLeave={() => setHovered(null)}
           onPointerDown={event => {
             if (event.pointerType === "mouse") { setFocused(null); return; }
             event.currentTarget.focus({ preventScroll: true });
-            setFocused(view);
+            setFocused(view.name);
           }}
-          onFocus={event => { if (event.currentTarget.matches(":focus-visible")) { setHovered(null); setFocused(view); } }}
+          onFocus={event => { if (event.currentTarget.matches(":focus-visible")) { setHovered(null); setFocused(view.name); } }}
           onBlur={() => setFocused(null)}
           style={{ left: x(i) + "%", top: y(bars[i].close) + "%" }} onClick={() => onSelect(view)}>
           <StanceMarker stance={view.stance} />
@@ -90,7 +84,7 @@ function PriceData({ asset, bars }: { asset: Asset; bars: DailyClose[] | null })
   </details>;
 }
 
-function AssetSection({ bars }: { bars: DailyClose[] | null }) {
+function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highlight: VoiceHighlight }) {
   const { views } = examples.SPY;
   const ellis = views.find(view => view.name === "Ellis")!;
   const latest = views[views.length - 1];
@@ -105,13 +99,13 @@ function AssetSection({ bars }: { bars: DailyClose[] | null }) {
     <h2 id="asset-title">Has the S&amp;P 500 found its April low?</h2>
     <p className="mf-asset-intro">SPDR S&amp;P 500 ETF Trust · Historical prices with fictional voices and commentary.</p>
     <div className="mf-asset-grid"><div className="mf-asset-plot">
-      <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={choose} />
+      <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={choose} highlight={highlight} />
       <PriceData asset="SPY" bars={bars} />
     </div><div className="mf-asset-reader" aria-live="polite"><Reading view={maya} /><Reading view={ellis} /></div></div>
   </section>;
 }
 
-function VoiceSection({ bars, dashboard }: { bars: DailyClose[] | null; dashboard: string | null }) {
+function VoiceSection({ bars, dashboard, highlight }: { bars: DailyClose[] | null; dashboard: string | null; highlight: VoiceHighlight }) {
   const { views } = examples.BTC;
   const [selected, setSelected] = useState(views[views.length - 1]);
   return <section className="mf-chapter" id="by-voice" aria-labelledby="voice-title">
@@ -125,7 +119,7 @@ function VoiceSection({ bars, dashboard }: { bars: DailyClose[] | null; dashboar
       </li>)}</ol>
       {dashboard && <a className="mf-dashboard-link" href={dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">→</span></a>}
     </div>
-    <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} />
+    <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} highlight={highlight} />
       <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><strong><VoiceLabel name={selected.name} /></strong> ·
         <StanceMarker stance={selected.stance} /> {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time></div>
         <blockquote>“{selected.quote}”</blockquote></div>
@@ -135,5 +129,24 @@ function VoiceSection({ bars, dashboard }: { bars: DailyClose[] | null; dashboar
 }
 
 export function AssetComparison({ prices, dashboard }: { prices: ExamplePrices; dashboard: string | null }) {
-  return <><AssetSection bars={prices.SPY} /><VoiceSection bars={prices.BTC} dashboard={dashboard} /></>;
+  const [hovered, setHovered] = useState<Voice | null>(null);
+  const [focused, setFocused] = useState<Voice | null>(null);
+  const activeVoice = hovered ?? focused;
+  useEffect(() => {
+    if (!activeVoice) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setHovered(null);
+        setFocused(null);
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [activeVoice]);
+
+  const highlight = { activeVoice, setHovered, setFocused };
+  return <>
+    <AssetSection bars={prices.SPY} highlight={highlight} />
+    <VoiceSection bars={prices.BTC} dashboard={dashboard} highlight={highlight} />
+  </>;
 }
