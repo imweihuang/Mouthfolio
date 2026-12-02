@@ -2,7 +2,6 @@ import Link from "next/link";
 import { BrandLogo } from "../../components/brand-logo";
 import type { ExamplePrices } from "./asset-example";
 import { AssetComparison } from "./asset-comparison";
-import { latestPreviewPostId } from "./posts";
 import { EarlyAccessForm } from "./early-access-form";
 import "./home.css";
 
@@ -34,7 +33,7 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
         <img className="mf-hero-art" src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/chatter-to-clarity.webp"}
           alt="" width={1400} height={700} fetchPriority="high" />
       </div>
-      <AssetComparison prices={prices} readerId={latestPreviewPostId} />
+      <AssetComparison prices={prices} dashboard={dashboard} />
       <section className="mf-benefits" id="benefits" aria-labelledby="benefit-heading">
         <h2 id="benefit-heading">Get more out of the people you follow.</h2>
         <div className="mf-benefit-list">{benefits.map(([title, copy]) => <article key={title}>
@@ -47,8 +46,7 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
       </section>
     </main>
     <footer className="mf-footer"><BrandLogo width={112} />
-      <div>{dashboard && <a href={dashboard}>Bitcoin dashboard ↗</a>}
-        <a href="https://github.com/imweihuang/Mouthfolio">GitHub ↗</a></div>
+      <a href="https://github.com/imweihuang/Mouthfolio">GitHub ↗</a>
     </footer>
   </div>;
 }

@@ -99,15 +99,14 @@
 .mf-x-profile img { display: block; filter: invert(1); }
 .mf-history-sample .mf-data-note { margin-top: 14px; }
 .mf-home .mf-footer { flex-wrap: wrap; }
-.mf-home .mf-footer > div { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 @media (max-width: 780px) {
   .mf-benefit-list { grid-template-columns: 1fr; }
   .mf-home .mf-vision { grid-template-columns: minmax(0, 1fr); }
 }
 
 .mf-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
-.mf-access-link, .mf-sourced-example { font-weight: var(--weight-medium); text-underline-offset: 4px; }
-.mf-sourced-example { display: inline-block; margin-top: 18px; color: var(--commentary-action); }
+.mf-access-link, .mf-dashboard-link { font-weight: var(--weight-medium); text-underline-offset: 4px; }
+.mf-dashboard-link { display: inline-block; margin-top: 18px; color: var(--commentary-action); }
 .mf-home .mf-vision h2 { max-width: 17ch; }
 .mf-access { width: 100%; max-width: 440px; }
 .mf-access label { display: block; margin-bottom: 7px; font-size: var(--text-sm); }

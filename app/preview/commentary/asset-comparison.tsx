@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import type { DailyClose, ExamplePrices } from "./asset-example";
 import { examples, formatDay, type Asset, type ExampleView } from "./illustrative-views";
@@ -57,7 +56,7 @@ function AssetSection({ bars }: { bars: DailyClose[] | null }) {
   }
   return <section className="mf-asset-section" id="by-asset" aria-labelledby="asset-title" tabIndex={-1}>
     <p className="mf-chapter-label">By asset · U.S. stocks</p>
-    <h2 id="asset-title">What would make the S&amp;P 500 rebound last?</h2>
+    <h2 id="asset-title">Has the S&amp;P 500 found its April low?</h2>
     <p className="mf-asset-intro">SPDR S&amp;P 500 ETF Trust · Historical prices with fictional voices and commentary.</p>
     <div className="mf-asset-grid"><div className="mf-asset-plot">
       <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={choose} />
@@ -68,7 +67,7 @@ function AssetSection({ bars }: { bars: DailyClose[] | null }) {
   </section>;
 }
 
-function VoiceSection({ bars, readerId }: { bars: DailyClose[] | null; readerId: string }) {
+function VoiceSection({ bars, dashboard }: { bars: DailyClose[] | null; dashboard: string | null }) {
   const { views } = examples.BTC;
   const [selected, setSelected] = useState(views[views.length - 1]);
   return <section className="mf-chapter" id="by-voice" aria-labelledby="voice-title">
@@ -80,7 +79,7 @@ function VoiceSection({ bars, readerId }: { bars: DailyClose[] | null; readerId:
           <time dateTime={view.date}>{formatDay(view.date)}</time><span>{view.heading}</span>
         </button>
       </li>)}</ol>
-      <Link className="mf-sourced-example" href={{ pathname: "/preview/commentary", query: { post: readerId } }} prefetch={false}>Read DonAlt’s original Bitcoin posts <span aria-hidden="true">→</span></Link>
+      {dashboard && <a className="mf-dashboard-link" href={dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">→</span></a>}
     </div>
     <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} />
       <div className="mf-person-excerpt" aria-live="polite"><time dateTime={selected.date}>Maya · {formatDay(selected.date)}</time>
@@ -90,6 +89,6 @@ function VoiceSection({ bars, readerId }: { bars: DailyClose[] | null; readerId:
   </section>;
 }
 
-export function AssetComparison({ prices, readerId }: { prices: ExamplePrices; readerId: string }) {
-  return <><AssetSection bars={prices.SPY} /><VoiceSection bars={prices.BTC} readerId={readerId} /></>;
+export function AssetComparison({ prices, dashboard }: { prices: ExamplePrices; dashboard: string | null }) {
+  return <><AssetSection bars={prices.SPY} /><VoiceSection bars={prices.BTC} dashboard={dashboard} /></>;
 }

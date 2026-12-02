@@ -5,12 +5,12 @@ export const examples: Record<Asset, { feed: string; unit: string; views: Exampl
   SPY: {
     feed: "Alpaca · IEX · daily closes", unit: "USD",
     views: [
-      { name: "Maya", date: "2025-04-08", heading: "Waiting for more stocks to join",
-        quote: "I’d want to see smaller companies start climbing alongside the biggest names before I trust a rebound." },
-      { name: "Ellis", date: "2025-04-10", heading: "Watching the next pullback",
-        quote: "For me the test is what happens on the next weak day. If buyers come back above the April low, the recovery has room." },
-      { name: "Maya", date: "2025-04-24", heading: "A stronger index still needs breadth",
-        quote: "The bounce gets my attention. I’d change my view if the equal-weight index kept pace for more than a few sessions." },
+      { name: "Maya", date: "2025-04-08", heading: "I want to see what buyers do next",
+        quote: "I’m watching the next rally. If buyers give it all back, I’ll expect another low this month." },
+      { name: "Ellis", date: "2025-04-22", heading: "I think the April low is in",
+        quote: "I think the April 8 close will hold through month-end. A close below $510 would change my mind." },
+      { name: "Maya", date: "2025-04-24", heading: "I expect one more low",
+        quote: "I think SPY will close below its April 8 low before May. I’d drop that call after three closes in a row above $550." },
     ],
   },
   BTC: {
