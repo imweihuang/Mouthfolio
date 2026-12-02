@@ -30,7 +30,7 @@ export function CommentaryHome({ posts, history, asset }: {
             ? <a className="mf-home-cta" href={asset.dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">→</span></a>
             : <Link className="mf-home-cta" href={readerUrl(latest)} prefetch={false}>Read DonAlt on Bitcoin <span aria-hidden="true">→</span></Link>}
         </div>
-        <img className="mf-hero-art" src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/two-perspectives.webp"}
+        <img className="mf-hero-art" src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/chatter-to-clarity.webp"}
           alt="" width={1400} height={700} fetchPriority="high" />
       </div>
       <section className="mf-asset-section" id="by-asset" aria-labelledby="asset-title">

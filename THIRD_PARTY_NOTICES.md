@@ -43,4 +43,4 @@ refreshing the lockfile rather than copying an older dependency graph unchanged.
 
 ## Desktop preview illustration
 
-`public/editorial/two-perspectives.webp` is an original AI-generated editorial illustration created for Mouthfolio with OpenAI ImageGen in December 2026. Two original contour profiles look toward a shared blue shape. The web asset uses black, white and Mouthfolio blue (#0052FF). The price charts on the page are rendered separately from market data.
+`public/editorial/chatter-to-clarity.webp` is an original AI-generated editorial illustration created for Mouthfolio with OpenAI ImageGen in December 2026. Loose notes gather into the distinct leaves of a single open folio. The graphite texture and neutral grayscale palette draw on ASOF’s earlier editorial illustrations. The price charts on the page are rendered separately from market data.
