@@ -61,6 +61,13 @@ function DailyPlot({ asset, bars, views, selected, onSelect, highlight }: {
         <span><StanceMarker stance="Bullish" /> Bullish</span><span><StanceMarker stance="Bearish" /> Bearish</span>
         <span className="mf-voice-key">Voices <VoiceLabel name="Maya" /><VoiceLabel name="Ellis" /></span>
       </div>}
+      <div className="mf-sr-only">
+        <table>
+          <caption>{asset} daily closing prices · April 2025</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Close ({unit})</th></tr></thead>
+          <tbody>{bars.map(bar => <tr key={bar.date}><td>{formatDay(bar.date)}</td><td>{formatClose(bar.close)}</td></tr>)}</tbody>
+        </table>
+      </div>
     </> : <p className="mf-price-empty">Historical {asset} prices are unavailable for this example.</p>}
   </figure>;
 }
@@ -73,16 +80,6 @@ function Reading({ view, selected }: { view: ExampleView; selected: boolean }) {
   </article>;
 }
 
-function PriceData({ asset, bars }: { asset: Asset; bars: DailyClose[] | null }) {
-  if (!bars) return null;
-  return <details className="mf-data-note"><summary>Price data</summary>
-    <p>{asset === "SPY" ? "Daily closing trades on IEX, in U.S. dollars." : "Last hourly close of each UTC day on Binance, in USDT."} Fictional views are placed at the close of the date shown.</p>
-    <table><caption>{asset} · April 2025</caption><thead><tr><th scope="col">Date</th><th scope="col">Close ({examples[asset].unit})</th></tr></thead>
-      <tbody>{bars.map(bar => <tr key={bar.date}><td>{formatDay(bar.date)}</td><td>{formatClose(bar.close)}</td></tr>)}</tbody>
-    </table>
-  </details>;
-}
-
 function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highlight: VoiceHighlight }) {
   const { views } = examples.SPY;
   const [active, setActive] = useState(views[views.length - 1]);
@@ -92,7 +89,6 @@ function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
     <p className="mf-asset-intro">Two fictional voices disagree on the SPDR S&amp;P 500 ETF Trust. Compare their views alongside historical closing prices.</p>
     <div className="mf-asset-grid"><div className="mf-asset-plot">
       <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={setActive} highlight={highlight} />
-      <PriceData asset="SPY" bars={bars} />
     </div><div className="mf-asset-reader">{views.slice().reverse().map(view =>
       <Reading key={view.date} view={view} selected={view.date === active.date} />
     )}</div></div>
@@ -116,7 +112,6 @@ function VoiceSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
       <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><strong><VoiceLabel name={selected.name} /></strong> ·
         <StanceMarker stance={selected.stance} /> {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time></div>
         <blockquote>“{selected.quote}”</blockquote></div>
-      <PriceData asset="BTC" bars={bars} />
     </div>
   </section>;
 }

@@ -27,6 +27,9 @@
 .mf-daily-series .mf-price-plot, .mf-daily-series .mf-price-range { margin-inline-end: 74px; }
 .mf-daily-series .mf-price-range { margin-top: 22px; }
 .mf-daily-series[data-inspecting] .mf-price-range { visibility: hidden; }
+.mf-sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 .mf-price-scrubber, .mf-crosshair { position: absolute; inset: 0; }
 .mf-price-scrubber { cursor: crosshair; }
 .mf-price-scrubber:focus-visible { outline: 2px solid var(--commentary-action); outline-offset: 3px; }
@@ -141,12 +144,6 @@
   .mf-history-sample .mf-price-plot { margin-top: 33px; }
 }
 .mf-currency, .mf-person-excerpt time { color: var(--v2-light-muted); font: var(--text-sm)/1.4 var(--font-mono); }
-.mf-data-note { font-size: var(--text-sm); color: var(--v2-light-muted); }
-.mf-data-note summary { width: fit-content; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.mf-data-note table { border-collapse: collapse; width: min(100%, 420px); font-variant-numeric: tabular-nums; }
-.mf-data-note caption, .mf-data-note th, .mf-data-note td { padding: 4px 0; text-align: left; }
-.mf-data-note td, .mf-data-note th { border-bottom: 1px solid var(--v2-light-line); }
-.mf-data-note :is(th, td):last-child { text-align: right; }
 .mf-person-history { margin: 22px 0 0; }
 .mf-person-excerpt { border-top: 1px solid var(--v2-light-line); padding-top: 12px; }
 .mf-person-excerpt blockquote { margin: 6px 0 0; max-width: 60ch; font: var(--weight-regular) 19px/1.35 var(--font-serif); }
@@ -161,7 +158,6 @@
 .mf-vision p { margin-top: 10px; color: var(--v2-light-bg1); }
 .mf-x-profile { display: inline-grid; width: 44px; height: 44px; place-items: center; color: inherit; }
 .mf-x-profile img { display: block; filter: invert(1); }
-.mf-history-sample .mf-data-note { margin-top: 14px; }
 .mf-home .mf-footer { flex-wrap: wrap; }
 @media (max-width: 780px) {
   .mf-benefit-list { grid-template-columns: 1fr; }
