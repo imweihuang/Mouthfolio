@@ -43,11 +43,12 @@
   position: absolute; inset: 2px auto auto 50%; transform: translateX(-50%); width: 14px; height: 14px;
 }
 .mf-view-mark[data-stance="Bearish"] .mf-stance-symbol { top: auto; bottom: 2px; }
-.mf-view-mark[aria-pressed="true"]::after {
+.mf-view-mark::after {
   content: ""; position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
   box-sizing: border-box; width: 5px; height: 5px; border: 1px solid var(--v2-light-text);
-  border-radius: 50%; background: var(--v2-light-bg0); pointer-events: none;
+  border-radius: 50%; background: var(--v2-light-bg0);
 }
+.mf-view-mark[aria-pressed="true"]::after { width: 7px; height: 7px; border-width: 2px; }
 .mf-view-mark[data-stance="Bearish"]::after { top: 100%; }
 .mf-mark-label {
   position: absolute; top: 17px; left: 50%; transform: translateX(-50%);
@@ -85,7 +86,7 @@
     width: 5px; height: 5px; border-radius: 50%; background: Canvas;
   }
   .mf-view-mark[data-stance="Bearish"] .mf-mark-label[data-voice="Ellis"]::after { top: auto; bottom: 1px; }
-  .mf-view-mark[aria-pressed="true"]::after { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
+  .mf-view-mark::after { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
   .mf-marker-halo { stroke: Canvas; fill: Canvas; }
 }
 .mf-asset-reader { border-left: 1px solid var(--v2-light-line); padding-left: clamp(18px, 2.2vw, 34px); }
