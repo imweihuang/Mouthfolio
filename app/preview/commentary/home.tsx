@@ -36,7 +36,7 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
       </div>
       <AssetComparison prices={prices} readerId={latestPreviewPostId} />
       <section className="mf-benefits" id="benefits" aria-labelledby="benefit-heading">
-        <p className="mf-chapter-label">Benefits</p><h2 id="benefit-heading">Get more out of the people you follow.</h2>
+        <h2 id="benefit-heading">Get more out of the people you follow.</h2>
         <div className="mf-benefit-list">{benefits.map(([title, copy]) => <article key={title}>
           <h3>{title}</h3><p>{copy}</p></article>)}</div>
       </section>
@@ -48,7 +48,7 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
     </main>
     <footer className="mf-footer"><BrandLogo width={112} />
       <div>{dashboard && <a href={dashboard}>Bitcoin dashboard ↗</a>}
-        <a href="https://github.com/imweihuang/Mouthfolio">Open-source client ↗</a></div>
+        <a href="https://github.com/imweihuang/Mouthfolio">GitHub ↗</a></div>
     </footer>
   </div>;
 }

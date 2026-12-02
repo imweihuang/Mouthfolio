@@ -119,7 +119,6 @@
 .mf-access-fields button { border: 0; background: var(--commentary-action); color: var(--v2-light-bg0); cursor: pointer; font-weight: var(--weight-medium); white-space: nowrap; }
 .mf-access-fields button:disabled { cursor: wait; }
 .mf-access :focus-visible { outline: 2px solid var(--v2-light-bg0); outline-offset: 3px; }
-.mf-vision .mf-access-note { margin: 9px 0 0; color: var(--v2-light-line); font-size: var(--text-sm); }
 .mf-access [role="status"]:not(:empty) { margin-top: 10px; }
 @media (max-width: 520px) {
   .mf-access-fields { flex-direction: column; }
