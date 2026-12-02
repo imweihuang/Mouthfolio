@@ -5,8 +5,6 @@ export const examples: Record<Asset, { feed: string; unit: string; views: Exampl
   SPY: {
     feed: "Alpaca · IEX · daily closes", unit: "USD",
     views: [
-      { name: "Maya", stance: "Bullish", date: "2025-04-08", heading: "I expect a rebound from here",
-        quote: "I think SPY rebounds from today’s close. If buyers give that rally back, I’ll start looking for another low." },
       { name: "Ellis", stance: "Bullish", date: "2025-04-22", heading: "I think the April low is in",
         quote: "I expect SPY to climb from here and the April 8 low to hold through month-end. A close below $510 would change my mind." },
       { name: "Maya", stance: "Bearish", date: "2025-04-24", heading: "I expect one more low",
@@ -18,6 +16,8 @@ export const examples: Record<Asset, { feed: string; unit: string; views: Exampl
     views: [
       { name: "Maya", stance: "Bearish", date: "2025-04-08", heading: "Looking for buyers on weak days",
         quote: "I expect this Bitcoin bounce to fade. I’d change my mind if buyers kept showing up on down days." },
+      { name: "Maya", stance: "Bullish", date: "2025-04-17", heading: "Turning bullish above $80,000",
+        quote: "I expected the bounce to fade. Bitcoin is holding above $80,000, so I lean higher from here. A close back below that level would change my mind." },
       { name: "Maya", stance: "Bullish", date: "2025-04-25", heading: "Watching who supports the move",
         quote: "I now think Bitcoin’s rally has further to go. If buyers step aside on the next down day, I’ll rethink that." },
     ],

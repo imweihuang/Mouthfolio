@@ -11,7 +11,7 @@ const benefits = [
   ["Put a call in context", "Read what the same person said before the market moved. Decide how much weight to give their latest view."],
 ];
 
-export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; dashboard: string | null }) {
+export function CommentaryHome({ prices }: { prices: ExamplePrices }) {
   return <div className="mf-edition mf-home">
     <a href="#mf-home-main" className="skip-link">Skip to content</a>
     <header className="mf-mast">
@@ -33,7 +33,7 @@ export function CommentaryHome({ prices, dashboard }: { prices: ExamplePrices; d
         <img className="mf-hero-art" src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/chatter-to-clarity.webp"}
           alt="" width={1400} height={700} fetchPriority="high" />
       </div>
-      <AssetComparison prices={prices} dashboard={dashboard} />
+      <AssetComparison prices={prices} />
       <section className="mf-benefits" id="benefits" aria-labelledby="benefit-heading">
         <h2 id="benefit-heading">Get more out of the people you follow.</h2>
         <div className="mf-benefit-list">{benefits.map(([title, copy]) => <article key={title}>

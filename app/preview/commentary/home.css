@@ -108,6 +108,7 @@
 .mf-asset-reader article + article { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--v2-light-line); }
 .mf-asset-reader header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .mf-asset-reader time { font-size: 11px; }
+.mf-asset-reader article[data-selected] time { text-decoration: underline var(--commentary-action) 2px; text-underline-offset: 4px; }
 .mf-asset-reader h3 { margin: 8px 0 4px; font: var(--weight-regular) clamp(19px, 1.65vw, 25px)/1.16 var(--font-serif); letter-spacing: -.035em; }
 .mf-asset-reader blockquote { margin: 0 0 5px; font-size: var(--text-base); line-height: 1.45; color: var(--v2-light-text-body); }
 .mf-asset-reader a { color: var(--commentary-action); font-size: 12px; }
@@ -168,8 +169,7 @@
 }
 
 .mf-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
-.mf-access-link, .mf-dashboard-link { font-weight: var(--weight-medium); text-underline-offset: 4px; }
-.mf-dashboard-link { display: inline-block; margin-top: 18px; color: var(--commentary-action); }
+.mf-access-link { font-weight: var(--weight-medium); text-underline-offset: 4px; }
 .mf-home .mf-vision h2 { max-width: 17ch; }
 .mf-access { width: 100%; max-width: 440px; }
 .mf-access label { display: block; margin-bottom: 7px; font-size: var(--text-sm); }

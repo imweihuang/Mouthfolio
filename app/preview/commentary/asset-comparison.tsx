@@ -65,8 +65,8 @@ function DailyPlot({ asset, bars, views, selected, onSelect, highlight }: {
   </figure>;
 }
 
-function Reading({ view }: { view: ExampleView }) {
-  return <article>
+function Reading({ view, selected }: { view: ExampleView; selected: boolean }) {
+  return <article data-selected={selected || undefined}>
     <header><span className="mf-view-byline"><strong><VoiceLabel name={view.name} /></strong> · <StanceMarker stance={view.stance} /> {view.stance}</span>
       <time dateTime={view.date}>{formatDay(view.date)}</time></header>
     <h3>{view.heading}</h3><blockquote>“{view.quote}”</blockquote>
@@ -85,38 +85,32 @@ function PriceData({ asset, bars }: { asset: Asset; bars: DailyClose[] | null })
 
 function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highlight: VoiceHighlight }) {
   const { views } = examples.SPY;
-  const ellis = views.find(view => view.name === "Ellis")!;
-  const latest = views[views.length - 1];
-  const [active, setActive] = useState(latest);
-  const [maya, setMaya] = useState(latest);
-  function choose(view: ExampleView) {
-    setActive(view);
-    if (view.name === "Maya") setMaya(view);
-  }
+  const [active, setActive] = useState(views[views.length - 1]);
   return <section className="mf-asset-section" id="by-asset" aria-labelledby="asset-title" tabIndex={-1}>
     <p className="mf-chapter-label">By asset · U.S. stocks</p>
     <h2 id="asset-title">Has the S&amp;P 500 found its April low?</h2>
-    <p className="mf-asset-intro">SPDR S&amp;P 500 ETF Trust · Historical prices with fictional voices and commentary.</p>
+    <p className="mf-asset-intro">Two fictional voices disagree on the SPDR S&amp;P 500 ETF Trust. Compare their views alongside historical closing prices.</p>
     <div className="mf-asset-grid"><div className="mf-asset-plot">
-      <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={choose} highlight={highlight} />
+      <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={setActive} highlight={highlight} />
       <PriceData asset="SPY" bars={bars} />
-    </div><div className="mf-asset-reader" aria-live="polite"><Reading view={maya} /><Reading view={ellis} /></div></div>
+    </div><div className="mf-asset-reader">{views.slice().reverse().map(view =>
+      <Reading key={view.date} view={view} selected={view.date === active.date} />
+    )}</div></div>
   </section>;
 }
 
-function VoiceSection({ bars, dashboard, highlight }: { bars: DailyClose[] | null; dashboard: string | null; highlight: VoiceHighlight }) {
+function VoiceSection({ bars, highlight }: { bars: DailyClose[] | null; highlight: VoiceHighlight }) {
   const { views } = examples.BTC;
   const [selected, setSelected] = useState(views[views.length - 1]);
   return <section className="mf-chapter" id="by-voice" aria-labelledby="voice-title">
     <div className="mf-chapter-intro"><p id="by-person" className="mf-chapter-label">By voice · Fictional example</p>
       <h2 id="voice-title">Maya on Bitcoin.</h2>
-      <p>What changed between her first take and her follow-up? Read each view alongside Bitcoin’s price that day.</p>
+      <p>Follow Maya’s change of mind across three April posts. Select a date to read her view alongside Bitcoin’s closing price.</p>
       <ol className="mf-post-history mf-person-history" aria-label="Maya’s Bitcoin posts">{views.map(view => <li key={view.date}>
         <button type="button" className="mf-post-row" aria-pressed={selected.date === view.date} onClick={() => setSelected(view)}>
           <time dateTime={view.date}>{formatDay(view.date)}</time><span>{view.heading}</span>
         </button>
       </li>)}</ol>
-      {dashboard && <a className="mf-dashboard-link" href={dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">→</span></a>}
     </div>
     <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} highlight={highlight} />
       <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><strong><VoiceLabel name={selected.name} /></strong> ·
@@ -127,7 +121,7 @@ function VoiceSection({ bars, dashboard, highlight }: { bars: DailyClose[] | nul
   </section>;
 }
 
-export function AssetComparison({ prices, dashboard }: { prices: ExamplePrices; dashboard: string | null }) {
+export function AssetComparison({ prices }: { prices: ExamplePrices }) {
   const [hovered, setHovered] = useState<Voice | null>(null);
   const [focused, setFocused] = useState<Voice | null>(null);
   const activeVoice = hovered ?? focused;
@@ -146,6 +140,6 @@ export function AssetComparison({ prices, dashboard }: { prices: ExamplePrices; 
   const highlight = { activeVoice, setHovered, setFocused };
   return <>
     <AssetSection bars={prices.SPY} highlight={highlight} />
-    <VoiceSection bars={prices.BTC} dashboard={dashboard} highlight={highlight} />
+    <VoiceSection bars={prices.BTC} highlight={highlight} />
   </>;
 }

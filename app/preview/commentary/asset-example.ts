@@ -28,17 +28,3 @@ export async function readExamplePrices(): Promise<ExamplePrices> {
     ? [{ date: new Date(bitcoin.firstClose + i * hour).toISOString().slice(0, 10), close }] : []) ?? null;
   return { SPY, BTC };
 }
-
-export async function readPilotDashboard(): Promise<string | null> {
-  const file = process.env.MOUTHFOLIO_PILOT_EXAMPLE;
-  if (process.env.NODE_ENV !== "development" || !file) return null;
-  try {
-    const config = JSON.parse(await readFile(file, "utf8"));
-    const url = new URL(config.dashboard);
-    const post = url.searchParams.get("post");
-    if (url.protocol !== "http:" || !["127.0.0.1", "localhost", "[::1]"].includes(url.hostname)
-        || url.username || url.password || url.searchParams.get("asset") !== "BTC" || !post
-        || !Array.isArray(config.posts) || !config.posts.some((p: { id: string }) => p?.id === post)) return null;
-    return url.href;
-  } catch { return null; }
-}
