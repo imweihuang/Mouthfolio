@@ -17,8 +17,8 @@ Use a native button with `aria-pressed` for an in-place choice. Use a link with 
 
 ## Landing-page chart markers
 
-An upward forest-green arrowhead (`--commentary-bullish`, `#24734E`) marks a bullish view. Its downward brick-red counterpart (`--commentary-bearish`, `#AB423F`) marks a bearish view. The “Stated outlook” key describes the meaning of these colors. Assign a direction only when the illustrative quote clearly expresses one.
+A solid, flat-based triangle marks a stated outlook. It points up in forest green (`--commentary-bullish`, `#24734E`) for a bullish view and down in brick red (`--commentary-bearish`, `#AB423F`) for a bearish view. Center it on the historical close for the post’s date. A paper-colored edge keeps it visible against the line. Assign a direction only when the illustrative quote clearly expresses one.
 
-Center the same notched arrowhead on the historical close for the post’s date. Rotate it half a turn for a bearish view. The paper-colored edge separates the mark from the price line. Maya uses a solid fill on both charts. Ellis uses a colored outline and a paper center. On the multi-voice chart, label each point with the speaker’s name. On Maya’s own chart, label it with her stance. Repeat the symbol, name and stance beside the quote for grayscale and color-blind readers.
+Place a 7 px dot immediately before the speaker’s name in the chart label, legend and quote byline. Maya uses brand blue (`#0052FF`) and Ellis uses ink (`#202020`) across both stances. The two-voice chart keys the triangles under “Stated outlook” and the dots under “Voices”. The single-voice chart also spells out each point’s stance. Keep the dot and triangle in one selectable chart control. The printed name identifies the voice in grayscale.
 
 The selected point’s label is semibold and underlined. Keyboard focus adds a separate 2 px action-blue outline. The mark keeps its size, position and voice treatment during selection. Each button announces the voice, stance, date and closing price.

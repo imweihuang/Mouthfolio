@@ -5,15 +5,19 @@ import type { DailyClose, ExamplePrices } from "./asset-example";
 import { examples, formatDay, type Asset, type ExampleView } from "./illustrative-views";
 import { PlotLines } from "./price-chart";
 
-const arrowhead = "M8 2 14 13.5 8 11.4 2 13.5Z";
+const triangle = "M8 2.5 14.5 13.5h-13Z";
 
-function StanceMarker({ name, stance }: { name?: ExampleView["name"]; stance: ExampleView["stance"] }) {
-  return <svg className="mf-stance-symbol" data-voice={name} data-stance={stance} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+function StanceMarker({ stance }: { stance: ExampleView["stance"] }) {
+  return <svg className="mf-stance-symbol" data-stance={stance} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
     <g transform={stance === "Bearish" ? "rotate(180 8 8)" : undefined}>
-      <path className="mf-marker-halo" d={arrowhead} />
-      <path d={arrowhead} />
+      <path className="mf-marker-halo" d={triangle} />
+      <path d={triangle} />
     </g>
   </svg>;
+}
+
+function VoiceLabel({ name }: { name: ExampleView["name"] }) {
+  return <span className="mf-voice-label" data-voice={name}>{name}</span>;
 }
 
 function DailyPlot({ asset, bars, views, selected, onSelect }: {
@@ -30,15 +34,15 @@ function DailyPlot({ asset, bars, views, selected, onSelect }: {
         return <button key={view.date} type="button" aria-label={caption} title={caption} aria-pressed={selected.date === view.date}
           className="mf-view-mark" data-stance={view.stance}
           style={{ left: x(i) + "%", top: y(bars[i].close) + "%" }} onClick={() => onSelect(view)}>
-          <StanceMarker name={view.name} stance={view.stance} />
-          <span className="mf-mark-label" aria-hidden="true">{asset === "SPY" ? view.name : view.stance}</span>
+          <StanceMarker stance={view.stance} />
+          <span className="mf-mark-label" aria-hidden="true"><VoiceLabel name={view.name} />{asset === "BTC" && <> · {view.stance}</>}</span>
         </button>;
       })}</PlotLines>
       <div className="mf-price-range"><span>{formatDay(bars[0].date)}</span><span>{formatDay(bars[bars.length - 1].date)}</span></div>
       {asset === "SPY" && <div className="mf-stance-key">
         <span>Stated outlook</span>
         <span><StanceMarker stance="Bullish" /> Bullish</span><span><StanceMarker stance="Bearish" /> Bearish</span>
-        <span className="mf-voice-key">Maya solid · Ellis outlined</span>
+        <span className="mf-voice-key">Voices <VoiceLabel name="Maya" /><VoiceLabel name="Ellis" /></span>
       </div>}
     </> : <p className="mf-price-empty">Historical {asset} prices are unavailable for this example.</p>}
   </figure>;
@@ -46,7 +50,7 @@ function DailyPlot({ asset, bars, views, selected, onSelect }: {
 
 function Reading({ view }: { view: ExampleView }) {
   return <article>
-    <header><span className="mf-view-byline"><StanceMarker name={view.name} stance={view.stance} /><strong>{view.name}</strong> · {view.stance}</span>
+    <header><span className="mf-view-byline"><strong><VoiceLabel name={view.name} /></strong> · <StanceMarker stance={view.stance} /> {view.stance}</span>
       <time dateTime={view.date}>{formatDay(view.date)}</time></header>
     <h3>{view.heading}</h3><blockquote>“{view.quote}”</blockquote>
   </article>;
@@ -98,8 +102,8 @@ function VoiceSection({ bars, dashboard }: { bars: DailyClose[] | null; dashboar
       {dashboard && <a className="mf-dashboard-link" href={dashboard}>Open the Bitcoin dashboard <span aria-hidden="true">→</span></a>}
     </div>
     <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} />
-      <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><StanceMarker name={selected.name} stance={selected.stance} />
-        <strong>{selected.name}</strong> · {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time></div>
+      <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><strong><VoiceLabel name={selected.name} /></strong> ·
+        <StanceMarker stance={selected.stance} /> {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time></div>
         <blockquote>“{selected.quote}”</blockquote></div>
       <PriceData asset="BTC" bars={bars} />
     </div>
