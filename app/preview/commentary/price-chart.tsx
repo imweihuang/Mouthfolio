@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import Link from "next/link";
 import { closeIndexAtPost, hour, type BitcoinHistory } from "./bitcoin-history";
 import type { PreviewPost } from "./posts";
@@ -8,8 +8,10 @@ const rangeDay = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "shor
 const price = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
 type Marker = { post: PreviewPost; date: string; left: number; top: number; close: string };
 
-export function PlotLines({ closes, children }: {
-  closes: number[]; children: (x: (i: number) => number, y: (price: number) => number) => ReactNode;
+export type PlotContents = (x: (i: number) => number, y: (price: number) => number) => ReactNode;
+
+export function PlotLines({ closes, children, plotProps, inspectedClose }: {
+  closes: number[]; children: PlotContents; plotProps?: HTMLAttributes<HTMLDivElement>; inspectedClose?: number;
 }) {
   const min = Math.min(...closes), max = Math.max(...closes);
   const target = Math.max((max - min) / 4, 0.01);
@@ -21,8 +23,8 @@ export function PlotLines({ closes, children }: {
   const y = (v: number) => (ceiling - v) * 100 / (ceiling - floor);
   const ticks = Array.from({ length: Math.round((ceiling - floor) / step) + 1 }, (_, i) => ceiling - i * step);
   const points = closes.map((v, i) => x(i).toFixed(2) + "," + y(v).toFixed(2)).join(" ");
-  return <div className="mf-price-plot">
-      {ticks.map(v => <div key={v} className="mf-price-grid" style={{ top: y(v) + "%" }} aria-hidden="true"><span>{price.format(v)}</span></div>)}
+  return <div {...plotProps} className="mf-price-plot">
+      {ticks.map(v => <div key={v} className="mf-price-grid" style={{ top: y(v) + "%" }} aria-hidden="true"><span hidden={inspectedClose !== undefined && Math.abs(y(v) - y(inspectedClose)) < 15}>{price.format(v)}</span></div>)}
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <polyline points={points} vectorEffect="non-scaling-stroke" />
       </svg>

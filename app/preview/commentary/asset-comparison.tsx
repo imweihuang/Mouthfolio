@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { DailyClose, ExamplePrices } from "./asset-example";
-import { examples, formatDay, type Asset, type ExampleView } from "./illustrative-views";
-import { PlotLines } from "./price-chart";
+import { examples, formatClose, formatDay, type Asset, type ExampleView } from "./illustrative-views";
+import { DailyPricePlot } from "./daily-price-plot";
 
 const triangle = "M8 2.5 14.5 13.5h-13Z";
 
@@ -36,12 +36,12 @@ function DailyPlot({ asset, bars, views, selected, onSelect, highlight }: {
   return <figure className="mf-price-figure" aria-label={asset + " historical prices with fictional views"}>
     <figcaption><strong>{asset} <span className="mf-currency">/ {unit}</span></strong><span>{feed}</span></figcaption>
     {bars ? <>
-      <PlotLines closes={bars.map(bar => bar.close)}>{(x, y) => views.map(view => {
+      <DailyPricePlot bars={bars} asset={asset}>{(x, y) => views.map(view => {
         const i = bars.findIndex(b => b.date === view.date);
         if (i === -1) return null;
         const caption = [view.name, view.stance, formatDay(view.date), bars[i].close.toLocaleString("en-US", { maximumFractionDigits: 3 }) + " " + unit].join(" · ");
         return <button key={view.date} type="button" aria-label={caption} aria-pressed={selected.date === view.date}
-          className="mf-view-mark" data-stance={view.stance} data-reveal={activeVoice === view.name || undefined}
+          className="mf-view-mark" data-bar-index={i} data-stance={view.stance} data-reveal={activeVoice === view.name || undefined}
           onPointerEnter={event => { if (event.pointerType !== "touch") setHovered(view.name); }}
           onPointerLeave={() => setHovered(null)}
           onPointerDown={event => {
@@ -55,8 +55,7 @@ function DailyPlot({ asset, bars, views, selected, onSelect, highlight }: {
           <StanceMarker stance={view.stance} />
           <span className="mf-mark-label" data-voice={view.name} aria-hidden="true"><span>{view.name}</span></span>
         </button>;
-      })}</PlotLines>
-      <div className="mf-price-range"><span>{formatDay(bars[0].date)}</span><span>{formatDay(bars[bars.length - 1].date)}</span></div>
+      })}</DailyPricePlot>
       {asset === "SPY" && <div className="mf-stance-key">
         <span>Stated outlook</span>
         <span><StanceMarker stance="Bullish" /> Bullish</span><span><StanceMarker stance="Bearish" /> Bearish</span>
@@ -79,7 +78,7 @@ function PriceData({ asset, bars }: { asset: Asset; bars: DailyClose[] | null })
   return <details className="mf-data-note"><summary>Price data</summary>
     <p>{asset === "SPY" ? "Daily closing trades on IEX, in U.S. dollars." : "Last hourly close of each UTC day on Binance, in USDT."} Fictional views are placed at the close of the date shown.</p>
     <table><caption>{asset} · April 2025</caption><thead><tr><th scope="col">Date</th><th scope="col">Close ({examples[asset].unit})</th></tr></thead>
-      <tbody>{bars.map(bar => <tr key={bar.date}><td>{formatDay(bar.date)}</td><td>{bar.close.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 3})}</td></tr>)}</tbody>
+      <tbody>{bars.map(bar => <tr key={bar.date}><td>{formatDay(bar.date)}</td><td>{formatClose(bar.close)}</td></tr>)}</tbody>
     </table>
   </details>;
 }

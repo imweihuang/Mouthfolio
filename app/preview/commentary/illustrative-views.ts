@@ -24,6 +24,8 @@ export const examples: Record<Asset, { feed: string; unit: string; views: Exampl
   },
 };
 
-export const formatDay = (date: string) => new Intl.DateTimeFormat("en-GB", {
+const dayFormatter = new Intl.DateTimeFormat("en-GB", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-}).format(new Date(date + "T00:00:00Z"));
+});
+export const formatDay = (date: string) => dayFormatter.format(new Date(date + "T00:00:00Z"));
+export const formatClose = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format;
