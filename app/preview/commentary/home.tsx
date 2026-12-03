@@ -7,9 +7,9 @@ import { PrintedViews } from "./printed-views";
 import "./home.css";
 
 const benefits = [
-  ["Find the disagreement", "Two people can see the same rally and draw different conclusions. Compare their reasons while the original question is still in view."],
-  ["Know what to watch next", "A price level, an earnings release, a shift in demand. See the conditions someone says would change their mind."],
-  ["Put a call in context", "Read what the same person said before the market moved. Decide how much weight to give their latest view."],
+  ["Find the disagreement", "Compare what two people see in the same rally and why they draw different conclusions."],
+  ["Know what to watch next", "Pick out the price, earnings result or shift in demand that would change a view."],
+  ["Put a call in context", "Read what someone said before the market moved, then weigh their latest call."],
 ];
 
 export function CommentaryHome({ prices }: { prices: ExamplePrices }) {

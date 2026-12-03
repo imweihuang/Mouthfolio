@@ -46,8 +46,8 @@ function Sheet({ side, voice, date, title, condition }: SheetProps) {
       </g>
       <path d="M15 25.5H184 M15 182H184" className="mf-print-edge" strokeWidth=".7" />
       <Engraving side={side} />
-      <text x="15" y="153" className="mf-print-title" fontSize="20">{title[0]}<tspan x="15" dy="22">{title[1]}</tspan></text>
-      <text x="18" y="196" className="mf-print-note" fontSize="9">{condition[0]}<tspan x="18" dy="11">{condition[1]}</tspan></text>
+      <text x="15" y="153" className="mf-print-title" fontSize="20">{title[0]}{" "}<tspan x="15" dy="22">{title[1]}</tspan></text>
+      <text x="18" y="196" className="mf-print-note" fontSize="9">{condition[0]}{" "}<tspan x="18" dy="11">{condition[1]}</tspan></text>
       {left && <path className="mf-pencil-bracket" d="M13 185.5 Q8.4 186.1 8.1 187.1 L7.4 208.7 Q8.2 210 13.1 209.3"
         fill="none" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />}
     </g>
@@ -74,7 +74,7 @@ export function PrintedViews() {
     <g transform="translate(83 107) rotate(13) scale(1.18 1)"><use href="#print-scrap" className="mf-print-scrap" /></g>
     <g transform="translate(77 207) rotate(-11) scale(.86 1)"><use href="#print-scrap" className="mf-print-scrap" /></g>
     <Sheet side="left" voice="ELLIS" date="22 APR" title={["I think the April", "low is in"]} condition={["A close below $510 would", "change my mind."]} />
-    <Sheet side="right" voice="MAYA" date="24 APR" title={["I expect one", "more low"]} condition={["Three closes in a row", "above $550."]} />
+    <Sheet side="right" voice="MAYA" date="24 APR" title={["I expect one", "more low"]} condition={["Three closes above $550 in a row", "would change my mind."]} />
     <text x="575" y="312" textAnchor="end" className="mf-print-caption" fontSize="11">Fictional views</text>
   </svg>;
 }

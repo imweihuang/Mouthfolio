@@ -15,11 +15,23 @@ Align the dates in one column and let long titles wrap in the next. Use the acti
 
 Use a native button with `aria-pressed` for an in-place choice. Use a link with a shareable URL and `aria-current="true"` for the current post in the reader. Both use the shared `.mf-post-row` rules in [the commentary stylesheet](../app/preview/commentary/preview.css).
 
+## Voice identity and market direction
+
+Use a borderless pastel circle for each voice. Keep the same fill on the chart, in the legend and beside the name. Use two voices by default and up to five in a dashboard comparison. Pair every color with a readable name and reveal the name on marker focus or hover. Bright blue is for brand and interactive states.
+
+| Voice color | Fill |
+| --- | --- |
+| Iris | `#B5A3D4` |
+| Ochre | `#E1B478` |
+| Sea glass | `#87BCB1` |
+| Dusty rose | `#C8879B` |
+| Powder blue | `#97BBD8` |
+
 ## Landing-page chart markers
 
 A solid, flat-based triangle marks a stated outlook. It points up in forest green (`--commentary-bullish`, `#24734E`) for a bullish view and down in brick red (`--commentary-bearish`, `#AB423F`) for a bearish view. Keep the horizontal position aligned with the post’s date. Place bullish triangles below the closing price and bearish triangles above it. Leave about 4 px between each tip and the line. Center a 5 px white circle with a 1 px ink outline on the plotted close for every post. Assign a direction only when the illustrative quote clearly expresses one.
 
-Place the 7 px voice dot on the flat side of its 14 px triangle. It sits below a bullish marker and above a bearish marker. Maya uses brand blue (`#0052FF`) and Ellis uses ink (`#202020`) across both stances. Keep the dot and triangle in one 32 px button. Repeat each voice’s name and dot in the legend and quote bylines.
+Place the 7 px voice dot on the flat side of its 14 px triangle. It sits below a bullish marker and above a bearish marker. Maya uses iris and Ellis uses ochre across both charts and both stances. Expanded labels use ink text on the pastel fill. Keep the dot and triangle in one 32 px button. Repeat each voice’s name and dot in the legend and quote bylines.
 
 Hover or keyboard focus reveals the same voice’s name at every matching marker across the landing charts. Labels expand outward from the flat edge in 150 ms. With reduced motion they open immediately. Other voices keep their dots. Moving away or pressing Escape dismisses the hover. A tap reveals that voice’s labels and selects only the tapped post. Each chart tracks its own selection. The selected post’s circle grows to 7 px with a 2 px outline. Its white center stays aligned with the same date and price. Keyboard focus adds a separate 2 px action-blue outline. Each button announces the voice, stance, date and closing price.
 

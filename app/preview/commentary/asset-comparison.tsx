@@ -72,11 +72,11 @@ function DailyPlot({ asset, bars, views, selected, onSelect, highlight }: {
   </figure>;
 }
 
-function Reading({ view, selected }: { view: ExampleView; selected: boolean }) {
+function Reading({ view, selected, onSelect }: { view: ExampleView; selected: boolean; onSelect: () => void }) {
   return <article data-selected={selected || undefined}>
     <header><span className="mf-view-byline"><strong><VoiceLabel name={view.name} /></strong> · <StanceMarker stance={view.stance} /> {view.stance}</span>
       <time dateTime={view.date}>{formatDay(view.date)}</time></header>
-    <h3>{view.heading}</h3><blockquote>“{view.quote}”</blockquote>
+    <h3><button type="button" className="mf-view-heading" aria-pressed={selected} onClick={onSelect}>{view.heading}</button></h3><blockquote>“{view.quote}”</blockquote>
   </article>;
 }
 
@@ -86,11 +86,11 @@ function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
   return <section className="mf-asset-section" id="by-asset" aria-labelledby="asset-title" tabIndex={-1}>
     <p className="mf-chapter-label">By asset · U.S. stocks</p>
     <h2 id="asset-title">Has the S&amp;P 500 found its April low?</h2>
-    <p className="mf-asset-intro">Two fictional voices disagree on the SPDR S&amp;P 500 ETF Trust. Compare their views alongside historical closing prices.</p>
+    <p className="mf-asset-intro">Two fictional voices read the same S&amp;P 500 fund differently. Prices are historical.</p>
     <div className="mf-asset-grid"><div className="mf-asset-plot">
       <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={setActive} highlight={highlight} />
     </div><div className="mf-asset-reader">{views.slice().reverse().map(view =>
-      <Reading key={view.date} view={view} selected={view.date === active.date} />
+      <Reading key={view.date} view={view} selected={view.date === active.date} onSelect={() => setActive(view)} />
     )}</div></div>
   </section>;
 }
@@ -98,19 +98,21 @@ function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
 function VoiceSection({ bars, highlight }: { bars: DailyClose[] | null; highlight: VoiceHighlight }) {
   const { views } = examples.BTC;
   const [selected, setSelected] = useState(views[views.length - 1]);
+  const selectedClose = bars?.find(bar => bar.date === selected.date)?.close;
   return <section className="mf-chapter" id="by-voice" aria-labelledby="voice-title">
     <div className="mf-chapter-intro"><p id="by-person" className="mf-chapter-label">By voice · Fictional example</p>
       <h2 id="voice-title">Maya on Bitcoin.</h2>
-      <p>Follow Maya’s change of mind across three April posts. Select a date to read her view alongside Bitcoin’s closing price.</p>
+      <p>Select a date to see how Maya’s Bitcoin view changed that April.</p>
       <ol className="mf-post-history mf-person-history" aria-label="Maya’s Bitcoin posts">{views.map(view => <li key={view.date}>
         <button type="button" className="mf-post-row" aria-pressed={selected.date === view.date} onClick={() => setSelected(view)}>
-          <time dateTime={view.date}>{formatDay(view.date)}</time><span>{view.heading}</span>
+          <time dateTime={view.date}>{formatDay(view.date)}</time><span className="mf-row-heading"><StanceMarker stance={view.stance} /><span className="mf-sr-only">{view.stance}. </span>{view.heading}</span>
         </button>
       </li>)}</ol>
     </div>
     <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} highlight={highlight} />
       <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><strong><VoiceLabel name={selected.name} /></strong> ·
-        <StanceMarker stance={selected.stance} /> {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time></div>
+        <StanceMarker stance={selected.stance} /> {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time>
+        {selectedClose !== undefined && <span className="mf-excerpt-close">· Close {formatClose(selectedClose)} {examples.BTC.unit}</span>}</div>
         <blockquote>“{selected.quote}”</blockquote></div>
     </div>
   </section>;
