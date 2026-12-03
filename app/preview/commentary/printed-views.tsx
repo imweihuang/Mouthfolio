@@ -40,6 +40,10 @@ function Sheet({ side, voice, date, title, condition }: SheetProps) {
   return <g transform={left ? "translate(156 68) rotate(-10 100 110)" : "translate(363 41) rotate(8 100 110)"}>
     <g className={`mf-print-sheet mf-print-${side}`}>
       <path d={paperOutline} transform="translate(1 4)" opacity=".14" filter="url(#print-shadow)" />
+      {left && <g>
+        <path d="M9 1V-17Q9-20 12-20H122L129-13V1Z" className="mf-print-paper mf-print-edge" strokeWidth=".8" />
+        <text x="17" y="-5" className="mf-print-caption" fontSize="13">Example views</text>
+      </g>}
       <path d={paperOutline} fill="url(#print-stock)" className="mf-print-edge" strokeWidth=".8" />
       <g className="mf-print-byline" fontSize="9">
         <text x="15" y="19">{voice}</text><text x="184" y="19" textAnchor="end">SPY / {date}</text>
@@ -75,6 +79,5 @@ export function PrintedViews() {
     <g transform="translate(77 207) rotate(-11) scale(.86 1)"><use href="#print-scrap" className="mf-print-scrap" /></g>
     <Sheet side="left" voice="ELLIS" date="22 APR" title={["I think the April", "low is in"]} condition={["A close below $510 would", "change my mind."]} />
     <Sheet side="right" voice="MAYA" date="24 APR" title={["I expect one", "more low"]} condition={["Three closes above $550 in a row", "would change my mind."]} />
-    <text x="575" y="312" textAnchor="end" className="mf-print-caption" fontSize="11">Fictional views</text>
   </svg>;
 }

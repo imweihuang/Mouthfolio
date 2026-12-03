@@ -86,7 +86,8 @@ function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
   return <section className="mf-asset-section" id="by-asset" aria-labelledby="asset-title" tabIndex={-1}>
     <p className="mf-chapter-label">By asset · U.S. stocks</p>
     <h2 id="asset-title">Has the S&amp;P 500 found its April low?</h2>
-    <p className="mf-asset-intro">Two fictional voices read the same S&amp;P 500 fund differently. Prices are historical.</p>
+    <p className="mf-asset-intro">Compare two views on the same market move, including what would change each person’s mind.</p>
+    <p className="mf-example-note">Prices are historical. The voices and commentary are fictional.</p>
     <div className="mf-asset-grid"><div className="mf-asset-plot">
       <DailyPlot asset="SPY" bars={bars} views={views} selected={active} onSelect={setActive} highlight={highlight} />
     </div><div className="mf-asset-reader">{views.slice().reverse().map(view =>
@@ -102,7 +103,7 @@ function VoiceSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
   return <section className="mf-chapter" id="by-voice" aria-labelledby="voice-title">
     <div className="mf-chapter-intro"><p id="by-person" className="mf-chapter-label">By voice · Fictional example</p>
       <h2 id="voice-title">Maya on Bitcoin.</h2>
-      <p>Select a date to see how Maya’s Bitcoin view changed that April.</p>
+      <p>Follow one voice through three Bitcoin calls. See what changed from April 8 to April 25.</p>
       <ol className="mf-post-history mf-person-history" aria-label="Maya’s Bitcoin posts">{views.map(view => <li key={view.date}>
         <button type="button" className="mf-post-row" aria-pressed={selected.date === view.date} onClick={() => setSelected(view)}>
           <time dateTime={view.date}>{formatDay(view.date)}</time><span className="mf-row-heading"><StanceMarker stance={view.stance} /><span className="mf-sr-only">{view.stance}. </span>{view.heading}</span>

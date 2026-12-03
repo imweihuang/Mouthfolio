@@ -20,7 +20,8 @@
 .mf-home .mf-asset-section { border-top: 0; border-bottom: 0; padding: clamp(26px, 2.5vw, 40px) 0 36px; }
 .mf-chapter-label, .mf-asset-reader time { color: var(--v2-light-muted); font: var(--text-sm)/1.4 var(--font-mono); }
 .mf-asset-section h2 { font-size: clamp(30px, 3vw, 46px); line-height: 1.1; text-wrap: balance; }
-.mf-asset-intro { margin: 8px 0 24px; color: var(--v2-light-text-body); font-size: var(--text-md); }
+.mf-example-note { margin: 6px 0 24px; color: var(--v2-light-muted); font-size: var(--text-sm); }
+.mf-asset-intro { margin: 8px 0 0; color: var(--v2-light-text-body); font-size: var(--text-md); }
 .mf-asset-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 60px); }
 .mf-asset-plot { align-self: start; min-width: 0; }
 .mf-asset-plot .mf-price-plot { height: clamp(135px, 12vw, 188px); margin-top: 20px; }
@@ -155,20 +156,22 @@
 .mf-person-history { margin: 22px 0 0; }
 .mf-person-excerpt { border-top: 1px solid var(--v2-light-line); padding-top: 12px; }
 .mf-person-excerpt blockquote { margin: 6px 0 0; max-width: 60ch; font: var(--weight-regular) 19px/1.35 var(--font-serif); }
-.mf-benefits { border-top: 1px solid var(--v2-light-text); padding: clamp(32px, 4vw, 60px) 0; }
+.mf-benefits { border-top: 1px solid var(--v2-light-line); padding: clamp(44px, 5vw, 76px) 0 clamp(56px, 6vw, 88px); }
 .mf-benefits h2, .mf-home .mf-vision h2 { margin: 0; font: var(--weight-regular) clamp(34px, 3.4vw, 52px)/1.05 var(--font-serif); letter-spacing: -.042em; text-wrap: balance; }
-.mf-benefit-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 4vw, 60px); margin-top: 26px; }
-.mf-benefit-list article { border-top: 1px solid var(--v2-light-line); padding: 17px 0 0; }
-.mf-benefit-list h3 { margin: 0 0 8px; font: var(--weight-regular) clamp(21px, 2vw, 28px)/1.15 var(--font-serif); letter-spacing: -.025em; }
+.mf-benefit-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 76px); margin-top: clamp(32px, 3.3vw, 48px); }
+.mf-benefit-print { display: block; width: clamp(88px, 7.8vw, 112px); height: auto; margin-bottom: 18px; color: var(--v2-light-text); }
+.mf-benefit-list h3 { margin: 0 0 10px; font: var(--weight-regular) clamp(21px, 2vw, 28px)/1.15 var(--font-serif); letter-spacing: -.025em; }
 .mf-benefit-list p, .mf-vision p { margin: 0; max-width: 45ch; line-height: 1.55; }
-.mf-benefit-list p { color: var(--v2-light-text-body); }
+.mf-benefit-list p { max-width: 36ch; color: var(--v2-light-text-body); text-wrap: pretty; }
 .mf-home .mf-vision { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(32px, 5vw, 80px); padding: clamp(32px, 4vw, 58px); background: var(--v2-light-text); color: var(--v2-light-bg0); }
 .mf-vision p { margin-top: 10px; color: var(--v2-light-bg1); }
 .mf-x-profile { display: inline-grid; width: 44px; height: 44px; place-items: center; color: inherit; }
 .mf-x-profile img { display: block; filter: invert(1); }
 .mf-home .mf-footer { flex-wrap: wrap; }
 @media (max-width: 780px) {
-  .mf-benefit-list { grid-template-columns: 1fr; }
+  .mf-benefit-list { grid-template-columns: 1fr; gap: 28px; }
+  .mf-benefit-list article { display: grid; grid-template-columns: clamp(58px, 14vw, 84px) 1fr; column-gap: clamp(16px, 4vw, 32px); }
+  .mf-benefit-print { grid-row: span 2; align-self: start; width: 100%; margin: 0; }
   .mf-home .mf-vision { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -194,8 +197,8 @@
 .mf-print-gray { stop-color: var(--v2-light-bg2); }
 .mf-print-byline { font-family: var(--font-mono); letter-spacing: .65px; }
 .mf-print-title { font-family: var(--font-serif); letter-spacing: -.6px; }
-.mf-print-note, .mf-print-caption { font-family: var(--font-sans); }
-.mf-print-caption { fill: var(--v2-light-muted); }
+.mf-print-note { font-family: var(--font-sans); }
+.mf-print-caption { font-family: var(--font-mono); fill: var(--v2-light-text-body); }
 .mf-pencil-bracket { stroke: var(--commentary-action); }
 
 @media (prefers-reduced-motion: no-preference) {
