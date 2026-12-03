@@ -295,6 +295,26 @@
       "mode": "unchanged",
       "source_sha256": "dd46f96b6f47fcd33683b79ddfaf3daca1d4f8aeba3c0f2bde1584c69cc699d4",
       "license": "X trademark and brand guidelines; see THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "source_repository": "Mouthfolio original artwork",
+      "source_path": "public/editorial/paper-aperture.mp4",
+      "source_revision": "0ffda2351448836346766032f133a1865c612839",
+      "source_revision_kind": "Git blob of the original web asset",
+      "destination": "public/editorial/paper-aperture.mp4",
+      "mode": "unchanged",
+      "source_sha256": "bc9563bc892cfb93e930cf16e04034193c4d03115ef5974d54b02d0696607919",
+      "license": "Original generated editorial artwork for use in Mouthfolio; see THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "source_repository": "Mouthfolio original artwork",
+      "source_path": "public/editorial/paper-aperture.jpg",
+      "source_revision": "2f099517d0ddbab1ac464ff3fcf3ecb12dae9a17",
+      "source_revision_kind": "Git blob of the original web asset",
+      "destination": "public/editorial/paper-aperture.jpg",
+      "mode": "unchanged",
+      "source_sha256": "69c0db1ac40e7baadb4bd59cc2ad7c5ac50b0f5fd1f7c47937f8707e899061a6",
+      "license": "Original generated editorial artwork for use in Mouthfolio; see THIRD_PARTY_NOTICES.md."
     }
   ],
   "excluded": [

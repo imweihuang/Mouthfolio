@@ -3,15 +3,16 @@ import { BrandLogo } from "../../components/brand-logo";
 import type { ExamplePrices } from "./asset-example";
 import { AssetComparison } from "./asset-comparison";
 import { EarlyAccessForm } from "./early-access-form";
-import { PrintedViews } from "./printed-views";
 import { DivergingLines, EarlierPages, WatchPoint } from "./benefit-prints";
 import "./home.css";
 
 const benefits = [
-  { title: "Find the disagreement", copy: "Compare what two people see in the same rally and why they draw different conclusions.", Print: DivergingLines },
+  { title: "Compare perspectives", copy: "Read different views alongside the same price chart. See what each person noticed.", Print: DivergingLines },
   { title: "Know what to watch next", copy: "Pick out the price, earnings result or shift in demand that would change a view.", Print: WatchPoint },
   { title: "Put a call in context", copy: "Read what someone said before the market moved, then weigh their latest call.", Print: EarlierPages },
 ];
+
+const aperture = (process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/editorial/paper-aperture";
 
 export function CommentaryHome({ prices }: { prices: ExamplePrices }) {
   return <div className="mf-edition mf-home">
@@ -26,10 +27,15 @@ export function CommentaryHome({ prices }: { prices: ExamplePrices }) {
       <div className="mf-editorial-hero">
         <div className="mf-hero-copy">
           <h1>Make sense of <span>market chatter</span></h1>
-          <p>See where people disagree on the assets you follow and how their views change as prices move.</p>
+          <p>See what people are watching in the assets you follow and how their views change over time.</p>
           <a className="mf-home-cta" href="#early-access">Join early access</a>
         </div>
-        <PrintedViews />
+        <div className="mf-aperture" aria-hidden="true">
+          <img src={aperture + ".jpg"} width={1728} height={576} alt="" fetchPriority="high" />
+          <video autoPlay muted playsInline preload="none" poster={aperture + ".jpg"} width={1728} height={576} tabIndex={-1}>
+            <source src={aperture + ".mp4"} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+          </video>
+        </div>
       </div>
       <AssetComparison prices={prices} />
       <section className="mf-benefits" id="benefits" aria-labelledby="benefit-heading">
@@ -41,8 +47,8 @@ export function CommentaryHome({ prices }: { prices: ExamplePrices }) {
         </article>)}</div>
       </section>
       <section className="mf-vision" aria-labelledby="vision-title">
-        <div><h2 id="vision-title">See how an investment idea evolves.</h2>
-          <p>We’re building Mouthfolio so you can follow the people making the case, the people challenging it, and the evidence that changes their minds.</p></div>
+        <div><h2 id="vision-title">Better decisions start with better context.</h2>
+          <p>Read the original post alongside the price at the time and other investors’ views. Then make up your own mind.</p></div>
         <EarlyAccessForm />
       </section>
     </main>
