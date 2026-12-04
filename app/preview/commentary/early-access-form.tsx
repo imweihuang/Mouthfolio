@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { joinEarlyAccess, type SignupState } from "./join-early-access";
 
 const notices: Record<SignupState, string> = {
@@ -14,18 +14,26 @@ const notices: Record<SignupState, string> = {
 export function EarlyAccessForm() {
   const [state, submit, pending] = useActionState(joinEarlyAccess, "idle");
   const [email, setEmail] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+  const confirmation = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    // Disabling or removing the submit button can leave keyboard focus on the page body.
+    if (pending || state === "idle" || document.activeElement !== document.body) return;
+    (state === "recorded" ? confirmation.current : field.current)?.focus({ preventScroll: true });
+  }, [pending, state]);
+
   return <div className="mf-access">
     {state !== "recorded" && <form action={submit} aria-label="Join Mouthfolio early access">
       <label htmlFor="early-access">Email address</label>
       <div className="mf-access-fields">
-        <input id="early-access" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254}
+        <input ref={field} id="early-access" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254}
           value={email} onChange={event => setEmail(event.target.value)} aria-invalid={state === "invalid" || undefined}
           aria-describedby="access-status" />
         <button disabled={pending} type="submit">{pending ? "Joining…" : "Join early access"}</button>
       </div>
     </form>}
     <div role="status" aria-live="polite" aria-atomic="true" id="access-status">
-      {state === "recorded" ? <p id="early-access" tabIndex={-1}>{notices.recorded}</p> : notices[state]}
+      {state === "recorded" ? <p ref={confirmation} id="early-access" tabIndex={-1}>{notices.recorded}</p> : notices[state]}
     </div>
   </div>;
 }

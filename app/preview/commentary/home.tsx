@@ -23,7 +23,7 @@ export function CommentaryHome({ prices }: { prices: ExamplePrices }) {
         <img src={(process.env.MOUTHFOLIO_BASE_PATH ?? "") + "/brand/x-logo.svg"} alt="" width={18} height={18} />
       </a>
     </header>
-    <main className="mf-main" id="mf-home-main">
+    <main className="mf-main" id="mf-home-main" tabIndex={-1}>
       <div className="mf-editorial-hero">
         <div className="mf-hero-copy">
           <h1>Make sense of <span>market chatter</span></h1>
