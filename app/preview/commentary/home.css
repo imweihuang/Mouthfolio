@@ -214,7 +214,10 @@
 .mf-print-paper { fill: var(--v2-light-bg0); }
 
 @media (min-width: 781px) {
-  .mf-home .mf-asset-section { padding-block-start: clamp(56px, 4.45vw, 64px); }
+  .mf-home .mf-mast { border-bottom: 0; }
+  .mf-home .mf-asset-section, .mf-home .mf-chapter, .mf-benefits {
+    padding-block: clamp(56px, 4.45vw, 64px);
+  }
   .mf-asset-grid { column-gap: clamp(48px, 5vw, 72px); }
   .mf-asset-reader { position: relative; align-self: start; }
   .mf-asset-reader::before {
@@ -225,12 +228,11 @@
     border-inline-start: 1px solid var(--v2-light-line);
   }
   .mf-stance-key, .mf-asset-reader article:last-child blockquote { margin-block-end: 0; }
-  .mf-home .mf-chapter { padding-block-end: clamp(60px, 5vw, 72px); }
   /* Size the excerpt to the tallest reading, including its byline when it wraps. */
   .mf-person-excerpt { display: grid; }
-  .mf-excerpt-reading { grid-area: 1 / 1; }
+  .mf-excerpt-reading { grid-area: 1 / 1; align-self: end; }
   .mf-excerpt-reading[aria-hidden="true"] { display: block; visibility: hidden; }
-  .mf-benefits { padding-block: clamp(60px, 5vw, 72px) clamp(80px, 6.8vw, 104px); }
+  .mf-benefits { padding-block-end: clamp(80px, 6.8vw, 104px); }
   .mf-home .mf-footer { border-top: 0; }
   .mf-benefit-list { column-gap: 48px; margin-top: clamp(44px, 3.7vw, 56px); }
   .mf-benefit-list article { text-align: center; }

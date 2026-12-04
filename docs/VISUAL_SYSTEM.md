@@ -1,5 +1,9 @@
 # Mouthfolio visual system
 
+## Desktop landing-page spacing
+
+The masthead opens directly into the hero artwork. Use one light horizontal rule between the two chart examples and another before Benefits. On either side of both rules, use the same responsive space, from 56 to 64 px. Align the bottom of each selected Bitcoin reading to the same edge so shorter quotes keep that space when visitors change dates. Chart gridlines and dividers between individual posts use their own tighter spacing.
+
 ## Post history
 
 A post history is an ordered list of dates and titles or excerpts. The whole row selects a post. Use this pattern for the homepage’s By voice example and the full reader’s Post history.
