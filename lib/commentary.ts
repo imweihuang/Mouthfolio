@@ -93,18 +93,24 @@ export function selectCommentary(
     voice?: string; kind?: CommentaryKind; order?: CommentaryOrder; scopedVoiceId?: string; companyName?: string;
   } = {},
 ): CommentaryGroup[] {
-  return groups.filter(group =>
+  const selected = groups.filter(group =>
     (!scopedVoiceId || group.voiceId === scopedVoiceId) &&
     (voice === "all" || group.voiceId === voice) &&
     (kind === "all" || (kind === "views" ? group.views.length > 0 : group.mentions.length > 0)),
-  ).sort((a, b) => {
-    if (order === "readable") {
-      const priority = Number(Boolean(commentaryReading(b, companyName))) - Number(Boolean(commentaryReading(a, companyName)));
-      if (priority) return priority;
+  );
+  if (selected.length < 2) return selected;
+  const ranked = selected.map(group => ({
+    group,
+    readable: order === "readable" && Boolean(commentaryReading(group, companyName)),
+    publishedAt: publicationInstant(group.publishedAt),
+  }));
+  ranked.sort((a, b) => {
+    if (a.readable !== b.readable) return a.readable ? -1 : 1;
+    if (a.publishedAt === b.publishedAt) {
+      return a.group.key < b.group.key ? -1 : a.group.key > b.group.key ? 1 : 0;
     }
-    const left = publicationInstant(a.publishedAt);
-    const right = publicationInstant(b.publishedAt);
-    if (left === right) return a.key < b.key ? -1 : a.key > b.key ? 1 : 0;
-    return (left < right ? -1 : 1) * (order === "oldest" ? 1 : -1);
+    const chronological = a.publishedAt < b.publishedAt ? -1 : 1;
+    return order === "oldest" ? chronological : -chronological;
   });
+  return ranked.map(row => row.group);
 }
