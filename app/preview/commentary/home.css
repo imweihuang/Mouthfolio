@@ -130,7 +130,6 @@
   .mf-view-mark::after { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
   .mf-marker-halo { stroke: Canvas; fill: Canvas; }
 }
-.mf-asset-reader { border-left: 1px solid var(--v2-light-line); padding-left: clamp(18px, 2.2vw, 34px); }
 .mf-asset-reader article + article { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--v2-light-line); }
 .mf-asset-reader header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .mf-asset-reader time { font-size: 11px; }
@@ -144,6 +143,7 @@
 .mf-person-history .mf-row-heading { display:inline-flex; align-items:center; gap:6px; }
 .mf-row-heading .mf-stance-symbol { width:11px; height:11px; flex:none; }
 .mf-person-excerpt .mf-view-byline { flex-wrap:wrap; }
+.mf-excerpt-reading[aria-hidden="true"] { display: none; }
 .mf-excerpt-close { color:var(--v2-light-muted); }
 .mf-history-sample { align-self: start; min-width: 0; }
 .mf-history-sample .mf-price-figure { margin: 0 0 15px; }
@@ -168,7 +168,6 @@
   .mf-aperture { position: relative; width: 100%; height: clamp(150px, 26vw, 200px); mask-image: none; }
   .mf-aperture img, .mf-aperture video { object-position: right center; }
   .mf-home .mf-chapter { padding-block: 32px; }
-  .mf-asset-reader { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 550px) {
   .mf-home .mf-mast .mouthfolio-logo { max-width: 105px; height: auto; }
@@ -215,7 +214,24 @@
 .mf-print-paper { fill: var(--v2-light-bg0); }
 
 @media (min-width: 781px) {
-  .mf-benefits { padding-block: clamp(80px, 6.8vw, 104px); }
+  .mf-home .mf-asset-section { padding-block-start: clamp(56px, 4.45vw, 64px); }
+  .mf-asset-grid { column-gap: clamp(48px, 5vw, 72px); }
+  .mf-asset-reader { position: relative; align-self: start; }
+  .mf-asset-reader::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: clamp(-36px, -2.5vw, -24px);
+    border-inline-start: 1px solid var(--v2-light-line);
+  }
+  .mf-stance-key, .mf-asset-reader article:last-child blockquote { margin-block-end: 0; }
+  .mf-home .mf-chapter { padding-block-end: clamp(60px, 5vw, 72px); }
+  /* Size the excerpt to the tallest reading, including its byline when it wraps. */
+  .mf-person-excerpt { display: grid; }
+  .mf-excerpt-reading { grid-area: 1 / 1; }
+  .mf-excerpt-reading[aria-hidden="true"] { display: block; visibility: hidden; }
+  .mf-benefits { padding-block: clamp(60px, 5vw, 72px) clamp(80px, 6.8vw, 104px); }
+  .mf-home .mf-footer { border-top: 0; }
   .mf-benefit-list { column-gap: 48px; margin-top: clamp(44px, 3.7vw, 56px); }
   .mf-benefit-list article { text-align: center; }
   .mf-benefit-print { margin: 0 auto 20px; }

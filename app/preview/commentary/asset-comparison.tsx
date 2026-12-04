@@ -99,7 +99,6 @@ function AssetSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
 function VoiceSection({ bars, highlight }: { bars: DailyClose[] | null; highlight: VoiceHighlight }) {
   const { views } = examples.BTC;
   const [selected, setSelected] = useState(views[views.length - 1]);
-  const selectedClose = bars?.find(bar => bar.date === selected.date)?.close;
   return <section className="mf-chapter" id="by-voice" aria-labelledby="voice-title">
     <div className="mf-chapter-intro"><p id="by-person" className="mf-chapter-label">By voice · Fictional example</p>
       <h2 id="voice-title">Maya on Bitcoin.</h2>
@@ -111,10 +110,18 @@ function VoiceSection({ bars, highlight }: { bars: DailyClose[] | null; highligh
       </li>)}</ol>
     </div>
     <div className="mf-history-sample"><DailyPlot asset="BTC" bars={bars} views={views} selected={selected} onSelect={setSelected} highlight={highlight} />
-      <div className="mf-person-excerpt" aria-live="polite"><div className="mf-view-byline"><strong><VoiceLabel name={selected.name} /></strong> ·
-        <StanceMarker stance={selected.stance} /> {selected.stance} · <time dateTime={selected.date}>{formatDay(selected.date)}</time>
-        {selectedClose !== undefined && <span className="mf-excerpt-close">· Close {formatClose(selectedClose)} {examples.BTC.unit}</span>}</div>
-        <blockquote>“{selected.quote}”</blockquote></div>
+      <div className="mf-person-excerpt" aria-live="polite">
+        {views.map(view => {
+          const close = bars?.find(bar => bar.date === view.date)?.close;
+          return <div key={view.date} className="mf-excerpt-reading" aria-hidden={view.date !== selected.date || undefined}>
+            <div className="mf-view-byline"><strong><VoiceLabel name={view.name} /></strong> ·
+              <StanceMarker stance={view.stance} /> {view.stance} · <time dateTime={view.date}>{formatDay(view.date)}</time>
+              {close !== undefined && <span className="mf-excerpt-close">· Close {formatClose(close)} {examples.BTC.unit}</span>}
+            </div>
+            <blockquote>“{view.quote}”</blockquote>
+          </div>;
+        })}
+      </div>
     </div>
   </section>;
 }
