@@ -17,7 +17,7 @@ for (const text of ["v2-light-text", "v2-light-text-body", "v2-light-muted"]) {
     assert.ok((values[0]+.05)/(values[1]+.05) >= 4.5, `${text} contrast on ${bg}`);
   }
 }
-for (const [foreground, minimum] of [["filing-blue-light", 3], ["filing-blue-ink-light", 4.5]]) {
+for (const [foreground, minimum] of [["filing-blue-light", 3], ["filing-blue-ink-light", 4.5], ["commentary-bullish", 4.5], ["commentary-bearish", 4.5]]) {
   for (const bg of ["v2-light-bg0", "v2-light-bg1", "v2-light-bg2"]) {
     const values = [luminance(defined.get(foreground)), luminance(defined.get(bg))].sort((a,b) => b-a);
     assert.ok((values[0]+.05)/(values[1]+.05) >= minimum, `${foreground} contrast on ${bg}`);
