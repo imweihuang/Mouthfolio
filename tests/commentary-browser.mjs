@@ -14,7 +14,12 @@ export async function checkCommentaryFeed(page, origin, supply) {
   value.receipts.forEach(receipt => { receipt.display_policy = "link_only"; receipt.excerpt = null; receipt.url = "https://example.com/fictional-source"; });
   supply(value);
   const company = origin + "/companies/aster-compute?asof=2026-10-26T12%3A00%3A00Z&window=all&section=commentary";
-  await page.goto(company);
+  const response = await page.goto(company);
+  assert.ok(response?.ok());
+  const pageBody = await response.text();
+  for (const receipt of value.receipts) {
+    assert.equal(pageBody.includes(receipt.content_sha256), false, "Opening the feed should send only displayed evidence");
+  }
   const feed = page.locator("#commentary");
   await feed.getByRole("heading", { name: "What people are saying" }).waitFor();
   assert.equal(await feed.locator("[data-commentary-card]").count(), 3);
