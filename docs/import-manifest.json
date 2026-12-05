@@ -139,6 +139,182 @@
       "mode": "unchanged",
       "source_sha256": "41ce560cb0827bc904f909b1d8cc79e40ecbddadd225bfa912745670670de078",
       "license": "MIT"
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/app-icon.svg",
+      "source_revision": "0c13bee8a1105a1180699aec93644e94cac78d28",
+      "destination": "public/brand/mouthfolio-mark.svg",
+      "mode": "unchanged",
+      "source_sha256": "53de5402a8c36751a55d139106777e84a8e056a259d52d678c09e395ea612ee2",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/blue-on-dark/emblem.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/blue-on-dark/emblem.svg",
+      "mode": "unchanged",
+      "source_sha256": "a20d08a623895c6140dff066688d1533d6278de45fa462325b8e3b87dcd77eb7",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/blue-on-dark/lockup.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/blue-on-dark/lockup.svg",
+      "mode": "unchanged",
+      "source_sha256": "291ae7bc2938fdd66da342a77d5106764730b7455a7d5b8f2a87c5072ff1c4f4",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/blue-on-dark/tile.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/blue-on-dark/tile.svg",
+      "mode": "unchanged",
+      "source_sha256": "1217befe227722e7ce35e26ffdcd1a0befbaf4f4705a84d0ce4ba626d0b1f7ca",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/blue-on-light/emblem.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/blue-on-light/emblem.svg",
+      "mode": "unchanged",
+      "source_sha256": "8e3b0fef395ffd74ffa2b372c06ec3de42b8bd3dadd2a885acfda4bcb1067f6f",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/blue-on-light/lockup.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/blue-on-light/lockup.svg",
+      "mode": "unchanged",
+      "source_sha256": "d16d60fa79a7c82f80b4e328932d43181cf9b7984327030ff435e2ffbb2da789",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/blue-on-light/tile.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/blue-on-light/tile.svg",
+      "mode": "unchanged",
+      "source_sha256": "48551dac51cb2e78b32e58eea4c983ccc6e49999fc311124eb146270af4aa3b0",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/on-dark/emblem.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/on-dark/emblem.svg",
+      "mode": "unchanged",
+      "source_sha256": "02aa31d3e9dbd32436f0a8bac63202275e7d4edfdaa39f334349fc869f1c4b3a",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/on-dark/lockup.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/on-dark/lockup.svg",
+      "mode": "unchanged",
+      "source_sha256": "d347ad508e93fee96ab34462bff8baece638424447d9e79b92ce2eea4649b6e0",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/on-dark/tile.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/on-dark/tile.svg",
+      "mode": "unchanged",
+      "source_sha256": "a4cbdbf80d9f213308769017070669cc3b048f324d3ff233ec95255da4273a6b",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/on-light/emblem.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/on-light/emblem.svg",
+      "mode": "unchanged",
+      "source_sha256": "994e85a94c788a5fa0e214b776b558121ff0e509139a9288de830586c35ddd1d",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/on-light/lockup.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/on-light/lockup.svg",
+      "mode": "unchanged",
+      "source_sha256": "15eed0b42778bd8feccfefc48f4ec091d83254b3fa6b378174a298f3f2fd43d3",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/on-light/tile.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/on-light/tile.svg",
+      "mode": "unchanged",
+      "source_sha256": "294c9368b9691e1710cbadae2f3c7806a4b11ff44ef3a2d29b3f67869f7efeaa",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/reverse-on-blue/emblem.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/reverse-on-blue/emblem.svg",
+      "mode": "unchanged",
+      "source_sha256": "baa1e88701c3d7f6ba1339fccf08d4e14d935f5db5731f4039344fc9afc843bb",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/reverse-on-blue/lockup.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/reverse-on-blue/lockup.svg",
+      "mode": "unchanged",
+      "source_sha256": "b92784ea6922525d9a76074c5dd0362a9f919a5beb0b7f1d4989cbf5d46d0d89",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/variants/reverse-on-blue/tile.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/variants/reverse-on-blue/tile.svg",
+      "mode": "unchanged",
+      "source_sha256": "ee8ea61f6f70e1121b51c44391d70bbb7f450e9ff8024fc7d161e3e4a8a71d48",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_path": "docs/brand/mouthfolio/marks/favicon.svg",
+      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "destination": "public/brand/favicon.svg",
+      "mode": "unchanged",
+      "source_sha256": "c133410e5ae286686edd4fd60622f6215c13d480d7d9c859303552a893f78d90",
+      "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
+    },
+    {
+      "source_repository": "Mouthfolio original artwork",
+      "source_path": "public/editorial/chatter-to-clarity.webp",
+      "source_revision": "ca6ab63311ead638f3f8d26ae783e16e4c45ba28",
+      "source_revision_kind": "Git blob of the original web asset",
+      "destination": "public/editorial/chatter-to-clarity.webp",
+      "mode": "unchanged",
+      "source_sha256": "f3978c4aa5f0229c5aa577d541c442281f4d4b1db00f161cffd966051fc305bc",
+      "license": "Original generated editorial artwork for use in Mouthfolio; see THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "source_repository": "X official brand toolkit",
+      "source_path": "logo.svg",
+      "source_revision": "3bb3c110d1f6fc7c759ea7fafa18c4d7e21f380c",
+      "source_revision_kind": "X logo archive content identifier",
+      "destination": "public/brand/x-logo.svg",
+      "mode": "unchanged",
+      "source_sha256": "dd46f96b6f47fcd33683b79ddfaf3daca1d4f8aeba3c0f2bde1584c69cc699d4",
+      "license": "X trademark and brand guidelines; see THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "source_repository": "Mouthfolio original artwork",
+      "source_path": "public/editorial/paper-aperture.mp4",
+      "source_revision": "0ffda2351448836346766032f133a1865c612839",
+      "source_revision_kind": "Git blob of the original web asset",
+      "destination": "public/editorial/paper-aperture.mp4",
+      "mode": "unchanged",
+      "source_sha256": "bc9563bc892cfb93e930cf16e04034193c4d03115ef5974d54b02d0696607919",
+      "license": "Original generated editorial artwork for use in Mouthfolio; see THIRD_PARTY_NOTICES.md."
+    },
+    {
+      "source_repository": "Mouthfolio original artwork",
+      "source_path": "public/editorial/paper-aperture.jpg",
+      "source_revision": "2f099517d0ddbab1ac464ff3fcf3ecb12dae9a17",
+      "source_revision_kind": "Git blob of the original web asset",
+      "destination": "public/editorial/paper-aperture.jpg",
+      "mode": "unchanged",
+      "source_sha256": "69c0db1ac40e7baadb4bd59cc2ad7c5ac50b0f5fd1f7c47937f8707e899061a6",
+      "license": "Original generated editorial artwork for use in Mouthfolio; see THIRD_PARTY_NOTICES.md."
     }
   ],
   "excluded": [

@@ -57,7 +57,20 @@ No environment file, account, backend, provider or
 credential is needed to run the demo. It includes an original edition, a later correction,
 a missing metric, and unavailable/revoked examples. Its fonts are local.
 
+## Desktop commentary preview
+
+Run `MOUTHFOLIO_DESKTOP_PREVIEW=1 npm run dev` and open
+[the local homepage](http://127.0.0.1:3210/). By asset compares one view each from Ellis and Maya on the SPY chart. By voice follows three dated Bitcoin views from Maya on a separate BTC chart. Maya, Ellis and their dated commentary are fictional. Both plots use historical prices for April 2025. The Bitcoin plot samples the last Binance BTC/USDT hourly close of each UTC day. Each example marker refers to the end of the indicated session or UTC day.
+
+For SPY, set the server-only `MOUTHFOLIO_SPY_BARS` to a local JSON snapshot with `symbol: "SPY"`, `source: "Alpaca"`, `feed: "iex"`, `timeframe: "1Day"`, `currency: "USD"` and a `bars` list of `{date, close}` pairs covering every April 2025 trading session in order. Use provider-supplied closes. Keep this file outside the repository. Missing or incomplete history displays an unavailable state while the example commentary remains readable.
+
+Visitors can request access using the homepage email form. Invitees receive dashboard links directly. Existing post links still open the two-post DonAlt reader. Production builds do not serve these preview routes.
+
+The black closing section contains the early-access email form. The hero link focuses the same field. To enable local submissions, point the server-only `MOUTHFOLIO_WAITLIST_ORIGIN` at a loopback HTTP instance of the waitlist service. The form submits the email and the source `mouthfolio_early_access` to `POST /api/waitlist/signups`. It confirms a request after that service acknowledges storage. New and repeat signups receive the same message. This preview uses a local list.
+
 ## Contributing
+
+The [Mouthfolio visual system](docs/VISUAL_SYSTEM.md) describes the shared post-history rows and their interaction states.
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). After setup, run:
 
