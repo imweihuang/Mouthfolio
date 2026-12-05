@@ -72,7 +72,7 @@ test("addition context uses the stored eligible summary, never future text or a 
   assert.deepEqual(additionContext(before, [source], [], "2026-01-02T00:00:00Z"), { measures: [] });
   const after = recentEvidence([source], [], "2026-01-03T00:00:00Z")[0];
   assert.equal(after.label, "Summary added");
-  assert.equal(additionContext(after, [source], [], "2026-01-03T00:00:00Z").summaryReceipt, source);
+  assert.equal(additionContext(after, [source], [], "2026-01-03T00:00:00Z").summary, source.summary);
   const absent: Receipt = { ...source, summary: null };
   assert.deepEqual(additionContext(after, [absent], [], "2026-01-03T00:00:00Z"), { measures: [] });
   const invalidCapture: Receipt = { ...source, summary: { ...source.summary!, capture_observed_at: "2026-01-04T00:00:00Z" } };

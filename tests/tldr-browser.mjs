@@ -10,6 +10,16 @@ export async function checkRecordTldr(page, origin, supply) {
   mentionReceipt.summary = { ...viewReceipt.summary, id: "summary-fictional-mention", version_id: "summary-fictional-mention", text: "Fictional record summary: Aster Compute is named without a stated stance.", framing: "summary_from_asof_capture" };
   supply(value);
   const company = origin + "/companies/aster-compute?asof=2026-10-26T12%3A00%3A00Z&window=all&section=commentary";
+  const sources = new URL(company);
+  sources.searchParams.set("section", "sources");
+  const response = await page.goto(sources.href);
+  assert.ok(response?.ok());
+  assert.equal((await response.text()).includes(viewReceipt.content_sha256), false, "The source list sends receipt details on selection");
+  await page.locator(`#sources a[data-receipt="${viewReceipt.id}"]`).click();
+  const fingerprint = page.locator(".source-inspector[open] .record-details code");
+  await fingerprint.waitFor({ state: "attached" });
+  assert.equal(await fingerprint.textContent(), viewReceipt.content_sha256);
+
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(company);
