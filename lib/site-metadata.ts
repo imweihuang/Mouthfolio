@@ -19,6 +19,7 @@ export function siteMetadata(origin?: string, basePath = ""): Metadata {
   return {
     title: siteTitle,
     description: siteDescription,
+    icons: { icon: { url: `${basePath}/brand/favicon.svg`, type: "image/svg+xml", sizes: "any" } },
     robots: { index: false, follow: false },
     ...(publicOrigin ? { metadataBase: publicOrigin } : {}),
     openGraph: { type: "website", siteName: "Mouthfolio", title: siteTitle, description: siteDescription,

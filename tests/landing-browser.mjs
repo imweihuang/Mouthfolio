@@ -5,10 +5,14 @@ export async function checkLanding(page, origin) {
   const heading = page.getByRole("heading", { level: 1, name: "Their words. Their Mouthfolio." });
   await page.goto(origin);
   await heading.waitFor();
+  const prefix = new URL(origin).pathname.replace(/\/$/, "");
+  const logo = page.locator("header").getByRole("link", { name: "Mouthfolio", exact: true }).getByRole("img");
+  assert.equal(await logo.getAttribute("src"), prefix + "/brand/variants/on-light/lockup.svg");
+  await logo.evaluate(image => image.decode());
+  assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), prefix + "/brand/favicon.svg");
   assert.equal(await page.locator('meta[name="robots"]').getAttribute("content"), "noindex, nofollow");
   const socialImage = page.locator('meta[property="og:image"]');
   if (process.env.MOUTHFOLIO_PUBLIC_ORIGIN) {
-    const prefix = new URL(origin).pathname.replace(/\/$/, "");
     assert.equal(await socialImage.getAttribute("content"), new URL(`${prefix}/social-preview`, process.env.MOUTHFOLIO_PUBLIC_ORIGIN).href);
   } else assert.equal(await socialImage.count(), 0, "Unconfigured metadata must not guess an absolute image origin");
   assert.equal(await page.locator(".metric-card, .source-context-pane, dialog").count(), 0, "Landing does not manufacture company evidence or open a reader pane");

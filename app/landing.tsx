@@ -1,3 +1,4 @@
+import { BrandLogo } from "./components/brand-logo";
 import Link from "next/link";
 import { definition, headline, supportingCopy } from "../lib/site-metadata";
 import "./landing.css";
@@ -8,7 +9,7 @@ export function Landing() {
   return <div className="landing">
     <a className="skip-link" href="#introduction">Skip to introduction</a>
     <header className="landing-header">
-      <Link href="/" className="landing-brand" prefetch={false}>Mouthfolio<span className="landing-brand-dot" aria-hidden="true">.</span></Link>
+      <Link href="/" className="landing-brand" prefetch={false}><BrandLogo /></Link>
       <nav aria-label="Main navigation"><a href="#how-it-works">The idea</a><a href={repository}>Open source <span aria-hidden="true">↗</span></a></nav>
     </header>
     <main id="introduction" tabIndex={-1} className="landing-main">
@@ -22,7 +23,7 @@ export function Landing() {
       <section id="how-it-works" className="landing-journey" aria-labelledby="journey-title">
         <div className="landing-section-heading"><div><p className="landing-kicker">The idea</p><h2 id="journey-title">Two ways to read the record.</h2></div><p>{definition}</p></div>
         <figure className="landing-preview" aria-labelledby="preview-caption">
-          <div className="preview-bar"><span>Mouthfolio</span><span>Company and commentary</span></div>
+          <div className="preview-bar"><BrandLogo width={112} /><span>Company and commentary</span></div>
           <div className="preview-workspace">
             <div className="preview-navigation"><p className="preview-eyebrow">Company</p><p className="preview-company">Anthropic</p><span className="preview-selected">Overview</span><span>Commentary</span><div className="preview-nav-bottom">Financials<br/>Sources</div></div>
             <div className="preview-reading"><p className="preview-eyebrow">Company</p><h3>What did the company report?</h3><p>Reported figures with their periods and sources. Missing evidence stays visible.</p><div className="preview-measures"><span>Revenue <span aria-hidden="true">↗</span></span><span>Cash flow <span aria-hidden="true">↗</span></span><span>Reporting period <span aria-hidden="true">↗</span></span></div><div className="preview-commentary"><p className="preview-eyebrow">Voice</p><h3>Who’s talking about it?</h3><p>Select an author in Commentary to see their dated remarks about this company.</p><span className="preview-source-label">Source &amp; context <span aria-hidden="true">↗</span></span></div></div>
@@ -33,6 +34,6 @@ export function Landing() {
       </section>
       <section id="reading" className="landing-reading" aria-labelledby="reading-title"><p className="landing-kicker">Reading the record</p><div><h2 id="reading-title">What did they actually say?</h2><p>A person can mention an investment without taking a position on it. When they do express a view, the source lets you read it in context. What someone says in public doesn’t tell you what they own.</p><a href={`${repository}#reading-a-company-page`}>How to read a company page <span aria-hidden="true">↗</span></a></div></section>
     </main>
-    <footer className="landing-footer"><div><Link href="/" className="landing-brand" prefetch={false}>Mouthfolio<span className="landing-brand-dot" aria-hidden="true">.</span></Link><p>Powered by ASOF Data</p></div><nav aria-label="Project information"><a href="#reading">Reading the record</a><a href={`${repository}/blob/main/LICENSE`}>Client license</a><a href={`${repository}/blob/main/SECURITY.md`}>Security</a><a href={`${repository}/blob/main/docs/SOURCE_BOUNDARY.md`}>Client &amp; data boundary</a></nav></footer>
+    <footer className="landing-footer"><div><Link href="/" className="landing-brand" prefetch={false}><BrandLogo width={132} /></Link><p>Powered by ASOF Data</p></div><nav aria-label="Project information"><a href="#reading">Reading the record</a><a href={`${repository}/blob/main/LICENSE`}>Client license</a><a href={`${repository}/blob/main/SECURITY.md`}>Security</a><a href={`${repository}/blob/main/docs/SOURCE_BOUNDARY.md`}>Client &amp; data boundary</a></nav></footer>
   </div>;
 }
