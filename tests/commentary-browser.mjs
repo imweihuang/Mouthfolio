@@ -5,6 +5,7 @@ import fixture from "../fixtures/v0.3-initial.json" with { type: "json" };
 export async function checkCommentaryFeed(page, origin, supply) {
   const value = { ...structuredClone(fixture), data_mode: "authorized" };
   const first = value.views[0];
+  first.id = "fictional-undisplayed-view-id";
   value.receipts.find(receipt => receipt.id === first.receipt_id).summary.text = "Aster Compute revenue is useful context, but does not show whether customers will stay.";
   const secondVoice = { id: "fictional-second-voice", name: "Fictional second voice" };
   value.voices.push(secondVoice);
@@ -122,8 +123,16 @@ export async function checkCommentaryFeed(page, origin, supply) {
   assert.equal(await feed.locator("[data-commentary-card]:visible").count(), 20);
   assert.equal(await more.getAttribute("open"), null);
   await more.locator(":scope > summary").click();
-  await feed.getByRole("navigation", { name: "Filter commentary by type" }).getByRole("link", { name: "Mentions", exact: true }).click();
+  const [filtered] = await Promise.all([
+    page.waitForResponse(response => new URL(response.url()).searchParams.get("kind") === "mentions" &&
+      response.headers()["content-type"]?.includes("text/x-component")),
+    feed.getByRole("navigation", { name: "Filter commentary by type" }).getByRole("link", { name: "Mentions", exact: true }).click(),
+  ]);
   await page.waitForURL(url => url.searchParams.get("kind") === "mentions");
+  const filteredBody = await filtered.text();
+  assert.ok(filteredBody.includes(first.statement), "A mixed card keeps its attributed evidence when filtering to mentions");
+  assert.ok(!filteredBody.includes(first.id), "The filter sends displayed evidence without the complete view row");
+  assert.ok(!filteredBody.includes("fictional-other-voice-view"), "The filter omits unrelated view records");
   assert.equal(await cards.count(), 24);
   assert.equal(await feed.locator("[data-commentary-card]:visible").count(), 20);
   assert.equal(await more.getAttribute("open"), null, "Type filtering resets the local disclosure");

@@ -40,7 +40,10 @@ export function companySummary(group: CommentaryGroup, companyName: string) {
 /** Exact contract text to lead with; a source summary is never converted into a view. */
 export function commentaryReading(group: CommentaryGroup, companyName: string) {
   const summary = companySummary(group, companyName);
-  if (summary) return { kind: "summary" as const, text: summary.text, summary };
+  if (summary) return {
+    kind: "summary" as const, text: summary.text, framing: summary.framing,
+    capturedAt: summary.capture_observed_at, availableAt: summary.available_at,
+  };
   const view = group.views.find(item => hasSubstantiveText(item.statement, companyName));
   if (view) return { kind: "view" as const, text: view.statement };
   const excerpt = group.receipt?.display_policy === "excerpt" ? group.receipt.excerpt : null;
