@@ -3,7 +3,7 @@ import { ResearchLink } from "./components/research-link";
 import { createDemoAdapter, DEMO_COMPANY, INITIAL_AS_OF, LATEST_AS_OF } from "../lib/demo-adapter";
 import { commentaryCoverage, headlineAmount } from "../lib/observations";
 import { overviewObservations } from "../lib/overview-observations";
-import { readerMeasure, readerPeriod } from "../lib/reader-context";
+import { readerDate, readerMeasure, readerPeriod } from "../lib/reader-context";
 import { formatAmount } from "../lib/contract";
 import { readServiceResearch } from "../lib/server-research";
 import { companySectionUrl, companyUrl, journeyUrl, latestUrl } from "../lib/navigation";
@@ -16,6 +16,7 @@ import { FinancialComparisons } from "./components/financial-comparisons";
 import "./components/financial-comparisons.css";
 import { EvidenceContext, SourceInspector } from "./components/source-inspector";
 import { ReloadPage } from "./components/reload-page";
+import { SourceLibrary } from "./components/source-library";
 
 const unavailableCopy = {
   no_record_found: "No eligible record was found for this cutoff. A source's publication date does not establish when it became available.",
@@ -112,7 +113,10 @@ export async function ResearchPage({ searchParams, companyId = process.env.MOUTH
               <FinancialComparisons receipts={ready.receipts} observations={ready.observations} companyName={companyName} context={context} compact={section === "overview"}/>
             </> : voiceId ? <section className="voice-context"><p className="eyebrow">Company context</p><ResearchLink prefetch={false} className="subject-link" href={companyUrl(context)}>{companyName} <span aria-hidden="true">↗</span></ResearchLink><p className="muted">Records about this company at the selected cutoff. Coverage is partial.</p></section> : null}
             {voiceId || section === "overview" || section === "commentary" ? <CommentaryFeed preview={!voiceId && section === "overview"} views={views} mentions={mentions} voices={ready.voices} receipts={ready.receipts} companyName={companyName} context={context} path={path} scopedVoiceId={voiceId}/> : null}
-            {voiceId || section === "sources" ? <section id="sources" aria-labelledby="sources-title"><div className="section-heading"><div><p className="eyebrow">Evidence library</p><h2 id="sources-title">Source receipts</h2></div></div><details className="source-library" open><summary>Browse {sourceReceipts.length} source receipts</summary>{sourceReceipts.map(receipt => <article className="source-row" key={receipt.id}><div><h3>{receipt.title}</h3><p>Published {dateLabel(receipt.published_at)} · available {dateLabel(receipt.available_at)}</p></div>{inspect(receipt.id,"Open receipt")}</article>)}</details></section> : null}
+            {voiceId || section === "sources" ? <SourceLibrary path={path} context={context}
+              receipts={sourceReceipts.map(({ id, title, published_at, available_at }) => ({
+                id, title, published: readerDate(published_at), available: readerDate(available_at),
+              }))}/> : null}
           </> : <section className="empty" role="status"><p className="eyebrow">Evidence status</p><h2>{ready && voiceId ? "Voice not found" : status === "no_record_found" ? "No record found" : status === "revoked" ? "Evidence revoked" : "Research unavailable"}</h2><p>{ready && voiceId ? "This voice has no eligible identity in the selected company context." : unavailableCopy[status]}</p>{!ready && status === "unavailable" ? <p><ReloadPage/></p> : null}{voiceId ? <ResearchLink prefetch={false} href={companyUrl(context)}>Return to company</ResearchLink> : null}</section>}
           <footer>{ready?.coverage.state === "partial" ? <p className="coverage-note">Partial coverage. This page does not include every source or reaction.</p> : null}{synthetic ? "Fictional research examples" : "ASOF Data research"} · evidence availability is distinct from publication time.<br/>Evidence available by {dateLabel(asOf)} · no holdings or investor scores are inferred.</footer>
         </main>
