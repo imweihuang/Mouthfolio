@@ -16,9 +16,13 @@ export async function checkVoiceReceiptScope(page, origin, base, setPayload) {
   const company = `${origin}/companies/aster-compute?asof=2026-10-26T12%3A00%3A00Z&window=all`;
   const sourceIds = () => page.locator("#sources [data-receipt]").evaluateAll(nodes => nodes.map(node => node.dataset.receipt));
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(company + "&section=sources");
+  const libraryResponse = await page.goto(company + "&section=sources");
   await page.getByRole("heading", { name: "Aster Compute", exact: true }).waitFor();
   assert.deepEqual(await sourceIds(), payload.receipts.map(receipt => receipt.id), "Company retains the full eligible source list");
+  const libraryHtml = await libraryResponse.text();
+  for (const receipt of payload.receipts) {
+    assert.ok(!libraryHtml.includes(receipt.content_sha256), "Unopened receipt fingerprints stay out of the library payload");
+  }
   await page.getByRole("navigation", { name: "Research navigation" }).getByRole("link", { name: "Commentary", exact: true }).click();
   await page.locator("#commentary .record-meta").getByRole("link", { name: "Demo researcher", exact: true }).first().click();
   await page.getByRole("heading", { name: "Demo researcher", exact: true }).waitFor();
@@ -37,6 +41,7 @@ export async function checkVoiceReceiptScope(page, origin, base, setPayload) {
   await page.goto(researcherUrl + "&receipt=receipt-mention");
   await page.getByRole("dialog").waitFor();
   assert.equal(await page.getByTestId("snapshot").textContent(), "snapshot-mention", "An eligible direct receipt link remains accessible");
+  assert.ok((await page.getByRole("dialog").textContent()).includes(mentionReceipt.content_sha256));
   assert.deepEqual(await sourceIds(), ["receipt-view"], "Inspecting another receipt does not expand the voice list");
   await page.getByRole("button", { name: "Close source" }).click();
   await page.locator("dialog").waitFor({ state: "detached" });
