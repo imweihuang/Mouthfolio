@@ -26,6 +26,11 @@ const unavailableCopy = {
 const dateLabel = (value: string) => new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 const single = (value: string | string[] | undefined, fallback: string) => value === undefined ? fallback : typeof value === "string" ? value : "invalid";
 
+function receiptsForRecords(receipts: MouthfolioResearch["receipts"], records: readonly { receipt_id: string }[]) {
+  const ids = new Set(records.map(record => record.receipt_id));
+  return receipts.filter(receipt => ids.has(receipt.id));
+}
+
 export async function ResearchPage({ searchParams, companyId = process.env.MOUTHFOLIO_SERVICE_ONLY === "1" ? "anthropic" : DEMO_COMPANY, voiceId }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>; companyId?: string; voiceId?: string;
 }) {
@@ -58,8 +63,8 @@ export async function ResearchPage({ searchParams, companyId = process.env.MOUTH
   const status = data && data.status !== "ready" ? data.status : "unavailable";
   const views = ready?.views.filter(item => !voiceId || item.voice_id === voiceId) ?? [];
   const mentions = ready?.mentions.filter(item => !voiceId || item.voice_id === voiceId) ?? [];
-  const voiceReceiptIds = new Set([...views, ...mentions].map(item => item.receipt_id));
-  const sourceReceipts = ready?.receipts.filter(item => !voiceId || voiceReceiptIds.has(item.id)) ?? [];
+  const receipts = ready?.receipts ?? [];
+  const sourceReceipts = voiceId ? receiptsForRecords(receipts, [...views, ...mentions]) : receipts;
   const summary = overviewObservations(ready?.observations ?? [], companyName);
   const sectionUrl = (target: CompanySection) => companySectionUrl(context, target);
   const selected = ready?.receipts.find(item => item.id === receiptId);
@@ -110,7 +115,7 @@ export async function ResearchPage({ searchParams, companyId = process.env.MOUTH
                 {ready.observations.length ? <><p className="summary-note">Periods shown per measure · latest available reported records</p><div className="metric-grid">{summary.map(row => { const headline = headlineAmount(row.amount, row.unit); return <article className="metric-card" key={row.version_id}><p className="metric-label" title={row.label}>{readerMeasure(row, companyName)}</p><p className="metric-value">{headline.text}</p><p className="metric-period" title={`${row.period.start} – ${row.period.end}`}>{readerPeriod(row)}</p>{headline.note ? <p className="summary-note">USD · rounded</p> : null}{row.missing_reason ? <small>{row.missing_reason}</small> : row.revision_kind === "correction" ? <small>Corrected in the later edition</small> : null}{inspect(row.receipt_id, "Source", `Inspect ${row.label.toLowerCase()}`)}</article>; })}</div>
                   {section === "financials" ? <details className="evidence-table" open><summary>Explore all {ready.observations.length} reported figures <span>Exact values, periods and sources</span></summary><div className="table-scroll" tabIndex={0} role="region" aria-label="Reported evidence table"><table><caption>Reporting periods and source receipts · available by {dateLabel(asOf)}</caption><thead><tr><th scope="col">Measure / basis</th><th scope="col">Reported value</th><th scope="col">Period</th><th scope="col">Source</th></tr></thead><tbody>{ready.observations.map(row => <tr key={row.version_id}><th scope="row">{row.label}<details className="basis-detail"><summary>Reporting basis</summary><small>{row.basis}</small></details></th><td className="amount">{formatAmount(row.amount,row.unit)}{row.missing_reason !== null ? <small>{row.missing_reason}</small> : null}{row.revision_kind === "correction" ? <small>Corrected</small> : null}</td><td>{row.period.label}<small>{row.period.start} – {row.period.end}</small></td><td>{inspect(row.receipt_id)}</td></tr>)}</tbody></table></div></details> : null}</> : <p className="empty-inline">No eligible financial observations are available. Missing evidence is not a zero value.</p>}
               </section>
-              <FinancialComparisons receipts={ready.receipts} observations={ready.observations} companyName={companyName} context={context} compact={section === "overview"}/>
+              <FinancialComparisons receipts={receiptsForRecords(receipts, ready.observations)} observations={ready.observations} companyName={companyName} context={context} compact={section === "overview"}/>
             </> : voiceId ? <section className="voice-context"><p className="eyebrow">Company context</p><ResearchLink prefetch={false} className="subject-link" href={companyUrl(context)}>{companyName} <span aria-hidden="true">↗</span></ResearchLink><p className="muted">Records about this company at the selected cutoff. Coverage is partial.</p></section> : null}
             {voiceId || section === "overview" || section === "commentary" ? <CommentaryFeed preview={!voiceId && section === "overview"} views={views} mentions={mentions} voices={ready.voices} receipts={ready.receipts} companyName={companyName} context={context} path={path} scopedVoiceId={voiceId}/> : null}
             {voiceId || section === "sources" ? <SourceLibrary path={path} context={context}
