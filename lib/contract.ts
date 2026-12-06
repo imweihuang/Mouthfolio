@@ -23,7 +23,7 @@ export class ResearchUnavailable extends Error {
 const fail = (): never => { throw new ResearchUnavailable(); };
 const ajv = new Ajv({ strict: true, allErrors: false });
 addFormats(ajv);
-const validators = { "v0.2": ajv.compile<ResearchV02>(schema), "v0.3": ajv.compile<ResearchV03>(schemaV03), "v0.4": ajv.compile<ResearchV04>(schemaV04) };
+const schemas = { "v0.2": schema, "v0.3": schemaV03, "v0.4": schemaV04 };
 
 // Adapted from AsOf's company API client. Preserve microsecond cutoff precision.
 export function instant(value: string): bigint {
@@ -41,11 +41,12 @@ export function validateQuery(query: ResearchQuery): void {
   instant(query.asOf);
 }
 
-export function decodeResearch(raw: unknown, query: ResearchQuery,
+export function decodeResearch(data: unknown, query: ResearchQuery,
   mode: MouthfolioResearch["data_mode"], version: ApiVersion = "v0.2"): MouthfolioResearch {
   validateQuery(query);
-  if (!validators[apiVersion(version)](raw)) return fail();
-  const data = raw as MouthfolioResearch;
+  // Ajv reuses the compiled validator for each schema object.
+  const validate = ajv.compile<MouthfolioResearch>(schemas[apiVersion(version)]);
+  if (!validate(data)) return fail();
   if (data.company.id !== query.companyId || data.window !== query.window ||
       data.data_mode !== mode || instant(data.as_of) !== instant(query.asOf)) return fail();
   const context = "context" in data.company ? data.company.context : undefined;
