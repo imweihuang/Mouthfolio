@@ -8,10 +8,13 @@ import type { MouthfolioResearch as ResearchV02, Receipt as ReceiptV02 } from ".
 import type { MouthfolioResearch as ResearchV03, Receipt as ReceiptV03 } from "../contracts/types.v0.3.ts";
 export type MouthfolioResearch = ResearchV02 | ResearchV03 | ResearchV04;
 export type Receipt = ReceiptV02 | ReceiptV03 | ReceiptV04;
-export type ApiVersion = "v0.2" | "v0.3" | "v0.4";
-export function apiVersion(value: string | undefined): ApiVersion {
-  if (value === undefined || value === "v0.2") return "v0.2";
-  if (value === "v0.3" || value === "v0.4") return value;
+const schemas = { "v0.2": schema, "v0.3": schemaV03, "v0.4": schemaV04 };
+export type ApiVersion = keyof typeof schemas;
+function isApiVersion(value: unknown): value is ApiVersion {
+  return typeof value === "string" && Object.hasOwn(schemas, value);
+}
+export function apiVersion(value = "v0.2"): ApiVersion {
+  if (isApiVersion(value)) return value;
   throw new ResearchUnavailable();
 }
 
@@ -23,7 +26,10 @@ export class ResearchUnavailable extends Error {
 const fail = (): never => { throw new ResearchUnavailable(); };
 const ajv = new Ajv({ strict: true, allErrors: false });
 addFormats(ajv);
-const schemas = { "v0.2": schema, "v0.3": schemaV03, "v0.4": schemaV04 };
+// Ajv caches the compiled function by schema identity.
+export function researchValidator(version = "v0.2") {
+  return isApiVersion(version) ? ajv.compile<MouthfolioResearch>(schemas[version]) : undefined;
+}
 
 // Adapted from AsOf's company API client. Preserve microsecond cutoff precision.
 export function instant(value: string): bigint {
@@ -44,9 +50,8 @@ export function validateQuery(query: ResearchQuery): void {
 export function decodeResearch(data: unknown, query: ResearchQuery,
   mode: MouthfolioResearch["data_mode"], version: ApiVersion = "v0.2"): MouthfolioResearch {
   validateQuery(query);
-  // Ajv reuses the compiled validator for each schema object.
-  const validate = ajv.compile<MouthfolioResearch>(schemas[apiVersion(version)]);
-  if (!validate(data)) return fail();
+  const validate = researchValidator(version);
+  if (!validate?.(data)) return fail();
   if (data.company.id !== query.companyId || data.window !== query.window ||
       data.data_mode !== mode || instant(data.as_of) !== instant(query.asOf)) return fail();
   const context = "context" in data.company ? data.company.context : undefined;

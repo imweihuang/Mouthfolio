@@ -1,6 +1,9 @@
 import { createServiceAdapter } from "./service-adapter.ts";
-import { apiVersion, ResearchUnavailable } from "./contract.ts";
+import { apiVersion, ResearchUnavailable, researchValidator } from "./contract.ts";
 import type { ResearchQuery } from "./contract.ts";
+
+// Prepare the configured service format before the first reader request.
+researchValidator(process.env.ASOF_DATA_API_VERSION);
 
 // Only imported by server components. Configuration never enters component props.
 // The hosting operator supplies an authorized origin; missing configuration fails closed.
