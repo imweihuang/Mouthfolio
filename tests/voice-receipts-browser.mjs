@@ -16,6 +16,12 @@ export async function checkVoiceReceiptScope(page, origin, base, setPayload) {
   const company = `${origin}/companies/aster-compute?asof=2026-10-26T12%3A00%3A00Z&window=all`;
   const sourceIds = () => page.locator("#sources [data-receipt]").evaluateAll(nodes => nodes.map(node => node.dataset.receipt));
   await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const section of ["overview", "financials"]) {
+    const response = await page.goto(company + "&section=" + section);
+    await page.getByRole("heading", { name: "Reported figures", exact: true }).waitFor();
+    assert.ok(!(await response.text()).includes(mentionReceipt.content_sha256),
+      `${section} excludes the full receipt for a commentary-only mention`);
+  }
   const libraryResponse = await page.goto(company + "&section=sources");
   await page.getByRole("heading", { name: "Aster Compute", exact: true }).waitFor();
   assert.deepEqual(await sourceIds(), payload.receipts.map(receipt => receipt.id), "Company retains the full eligible source list");
