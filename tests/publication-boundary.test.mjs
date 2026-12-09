@@ -184,6 +184,9 @@ test("both author and committer metadata are checked across outgoing history", t
 });
 test("trailers, annotated taggers and earlier commits cannot retain personal email", t => {
   assert.doesNotThrow(() => checkMessage("Co-authored-by: Fixture <1+fixture@users.noreply.github.com>"));
+  assert.doesNotThrow(() => checkMessage("deps: bump example\n\nSigned-off-by: dependabot[bot] <support@github.com>\n"));
+  assert.throws(() => checkMessage("Signed-off-by: Example <support@github.com>"), /non-noreply/);
+  assert.throws(() => checkMessage("Signed-off-by: dependabot[bot] <support@github.com> <person@example.invalid>"), /non-noreply/);
   assert.throws(() => checkMessage("Co-authored-by: Example <person@example.invalid>"), error => /non-noreply/.test(error.message) && !error.message.includes("person@example.invalid"));
   const root = fixture(t), p = policy(root);
   execFileSync("git", ["tag", "-a", "contact", "-m", "Synthetic tag"], { cwd: root, env: { ...env, GIT_COMMITTER_EMAIL: "person@example.invalid" }, stdio: "pipe" });

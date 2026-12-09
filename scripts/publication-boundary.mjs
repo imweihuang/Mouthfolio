@@ -71,9 +71,14 @@ export function checkIdentity(name, email, label = "Git identity") {
     throw new Error(`${label}: use an approved public name and GitHub noreply address; contact values are not printed.`);
   }
 }
+const dependabotSignedOffBy = /^Signed-off-by: dependabot\[bot\] <support@github\.com>$/i;
 export function checkMessage(text, label = "commit message") {
   const errors = inspectText(text, label);
-  for (const [email] of text.matchAll(emailPattern)) {
+  const scrubbed = text
+    .split(/\r?\n/)
+    .filter(line => !dependabotSignedOffBy.test(line))
+    .join("\n");
+  for (const [email] of scrubbed.matchAll(emailPattern)) {
     if (!noreply.test(email) && email !== "noreply@github.com") errors.push(`${label}: non-noreply contact address`);
   }
   if (errors.length) throw new Error([...new Set(errors)].join("\n"));
