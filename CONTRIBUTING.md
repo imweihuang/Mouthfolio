@@ -9,8 +9,24 @@ consistent across languages. A Mouthfolio is a portfolio of views, with dates an
 original sources. People lead to the companies they discuss; companies lead to
 the people discussing them. Public investment views do not establish actual
 holdings. Use a real example where it helps. Keep launch dates,
-coverage rosters and release status in dated project notes. See the
-[writing principles](AGENTS.md#writing-principles).
+coverage rosters and release status in dated project notes.
+
+## Writing principles
+
+1. **Aspire loudly. Stay honest and truth-seeking.** Be ambitious about what we
+   are building and accurate about what exists. Acknowledge meaningful uncertainty,
+   learn from evidence and correct mistakes.
+2. **Put the reader first. Write plainly, with personality and low ego.** Explain
+   why something matters. Be direct, engaging and specific. Prefer useful
+   information to self-congratulation; include qualifications when they change
+   understanding.
+3. **Preserve meaning across languages and surfaces.** Adapt wording naturally
+   to the audience and context. Keep facts, product identity and material
+   qualifications consistent.
+
+Lead with Mouthfolio. Explain ASOF Data where it helps readers understand the
+service. Copy can improve through normal review; these principles add no word
+blacklist, punctuation ban, fixed slogan test or separate copy-approval gate.
 
 Open a [GitHub issue](https://github.com/imweihuang/Mouthfolio/issues) for a bug or
 proposal. Include the revision, Node/npm versions and a minimal synthetic example.
