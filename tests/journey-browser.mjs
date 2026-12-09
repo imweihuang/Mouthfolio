@@ -8,6 +8,10 @@ export async function checkJourney(page, origin) {
   const company = `${origin}/companies/aster-compute?asof=2026-10-26T12%3A00%3A00Z&window=all`;
   await page.goto(company);
   await page.getByRole("heading", { name: "Aster Compute", exact: true }).waitFor();
+  assert.equal(
+    await page.locator("#commentary .record-meta").getByRole("link", { name: "Demo researcher", exact: true }).first().getAttribute("rel"),
+    "nofollow",
+  );
   await checkOnDemandPane(page);
   await page.locator("#commentary .record-meta").getByRole("link", { name: "Demo researcher", exact: true }).first().click();
   await page.getByRole("heading", { name: "Demo researcher", exact: true }).waitFor();

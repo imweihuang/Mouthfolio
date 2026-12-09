@@ -13,8 +13,9 @@ function NavigationStatus() {
 // Respond to a navigation immediately while the destination checks current
 // evidence eligibility. Keep prefetch disabled; a previous read is not authority
 // to display a new page's records after a revocation.
-export function ResearchLink({ children, href, ...props }: ComponentProps<typeof Link>) {
+export function ResearchLink({ children, href, rel, ...props }: ComponentProps<typeof Link>) {
   const { dismissedUrl } = useReceiptDismissal();
   const destination = typeof href === "string" && !("data-receipt" in props) ? receiptDismissalHref(href, dismissedUrl) : href;
-  return <Link {...props} href={destination} prefetch={false}>{children}<NavigationStatus/></Link>;
+  const resolvedRel = rel ?? (typeof destination === "string" && destination.includes("?") ? "nofollow" : undefined);
+  return <Link {...props} href={destination} rel={resolvedRel} prefetch={false}>{children}<NavigationStatus/></Link>;
 }
