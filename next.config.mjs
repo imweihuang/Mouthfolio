@@ -5,7 +5,6 @@ const config = {
   basePath,
   env: { MOUTHFOLIO_BASE_PATH: basePath, MOUTHFOLIO_PUBLIC_ORIGIN: process.env.MOUTHFOLIO_PUBLIC_ORIGIN ?? "" },
   poweredByHeader: false,
-  ...(process.env.MOUTHFOLIO_DESKTOP_PREVIEW === "1" ? { devIndicators: false } : {}),
   output: "standalone",
   experimental: { cpus: 2 },
   async headers() { return [{ source: "/:path*", headers: [

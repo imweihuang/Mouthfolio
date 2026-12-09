@@ -8,15 +8,18 @@ export const PUBLIC_ROOT = "1c904fb09824205ee5378089e946061857b69e89";
 export const UPSTREAM = "imweihuang/mouthfolio";
 export const UPSTREAM_ID = 1437778933;
 const LIMIT = 2 * 1024 * 1024;
-// Reviewed browser smoke deliberately requests these routes and requires 404.
-// Only these exact reviewed versions may contain route strings; other rules apply.
-// Retain published versions so complete-history scans continue to verify ancestors.
+// Reviewed browser smoke historically requested these routes directly and required 404.
+// Retain published hashes so complete-history scans continue to verify ancestors.
 const ROUTE_PROBE_SHA256 = new Set([
   "dc77ed9438c61591d5a97fad7f5146dcd6ee99a49f44317f64e1d993a965b0d7",
   "cba6dd38bd1d78d3657a8fa9cef36a953821571ed6517edcb0379a1ff0746afe",
   "c0d8fe6dd3b1447247a42da66e887372229f4db257ad210e0e1f02f8f4da3b42",
   "c5b6da5315a5b2534448688651f814b0d875f18eb8d948cf19c7f448cb269ad5",
   "1591649404ff44f7e97787dd1964591107d807a54300c4afa05cfdcb1dd6f020",
+]);
+// Dedicated denied-route probe list so ordinary browser-smoke edits need not touch policy.
+const DENIED_ROUTE_PROBES_SHA256 = new Set([
+  "35486cbced1c1d9f01460338aa722af90145454cb5744d7374f61aac792603e2",
 ]);
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const forbidden = /(^|\/)(?:\.env(?:\..*)?|\.netrc|\.pypirc|\.git-credentials|\.delegate|\.claude|\.codex|\.aws|id_rsa(?:\..*)?|id_ed25519(?:\..*)?|id_ecdsa(?:\..*)?|secrets?(?:\.[^/]*)?|credentials(?:\.[^/]*)?|service[-_]account(?:\.[^/]*)?|\.gitmodules|backend|deploy|private|operator|credentials|archives|backups|raw-data|output)(?:\/|$)|\.(?:pem|key|p12|pfx|sqlite3?|db|dump|zip|tar|gz|bundle)$/i;
@@ -110,7 +113,61 @@ export async function verifyRepositoryIdentity(policy) {
   checkRepositoryIdentity(observed, policy);
 }
 
-export function snapshot(root, kind, revision) {
+function preloadBlobs(root, oids, cache) {
+  const missing = [...new Set(oids)].filter(oid => oid && !cache.has(oid));
+  if (!missing.length) return;
+  const gitEnv = { ...process.env, GIT_NO_REPLACE_OBJECTS: "1" };
+  const check = spawnSync("git", ["cat-file", "--batch-check=%(objectname) %(objecttype) %(objectsize)"], {
+    cwd: root, input: missing.join("\n") + "\n", encoding: "utf8", maxBuffer: 32 * LIMIT, env: gitEnv, stdio: ["pipe", "pipe", "pipe"],
+  });
+  if (check.error || check.status !== 0) throw new Error("Git inspection failed (cat-file); publication check is incomplete.");
+  const batches = [];
+  let current = [], currentBytes = 0;
+  for (const line of check.stdout.split("\n")) {
+    if (!line) continue;
+    const parts = line.split(" ");
+    if (parts.length !== 3 || parts[1] !== "blob") {
+      cache.set(parts[0], { error: "missing or unsafe file" });
+      continue;
+    }
+    const [oid, , rawSize] = parts;
+    const size = Number(rawSize);
+    if (!Number.isFinite(size) || size < 0 || size > LIMIT) {
+      cache.set(oid, { error: "file exceeds review size limit" });
+      continue;
+    }
+    if (current.length && currentBytes + size > 12 * LIMIT) {
+      batches.push(current); current = []; currentBytes = 0;
+    }
+    current.push(oid); currentBytes += size;
+  }
+  if (current.length) batches.push(current);
+  for (const batch of batches) {
+    const res = spawnSync("git", ["cat-file", "--batch"], {
+      cwd: root, input: batch.join("\n") + "\n", encoding: null, maxBuffer: 32 * LIMIT, env: gitEnv, stdio: ["pipe", "pipe", "pipe"],
+    });
+    if (res.error || res.status !== 0) throw new Error("Git inspection failed (cat-file); publication check is incomplete.");
+    const buf = res.stdout;
+    let offset = 0;
+    for (const expectedOid of batch) {
+      const nl = buf.indexOf(0x0a, offset);
+      if (nl === -1) throw new Error("Git inspection failed (cat-file); publication check is incomplete.");
+      const header = buf.subarray(offset, nl).toString("utf8");
+      const match = /^([0-9a-f]{40,64}) blob ([0-9]+)$/.exec(header);
+      if (!match || match[1] !== expectedOid) throw new Error("Git inspection failed (cat-file); publication check is incomplete.");
+      const size = Number(match[2]);
+      const end = nl + 1 + size;
+      if (end >= buf.length || buf[end] !== 0x0a) throw new Error("Git inspection failed (cat-file); publication check is incomplete.");
+      cache.set(expectedOid, { bytes: Buffer.from(buf.subarray(nl + 1, end)) });
+      offset = end + 1;
+    }
+  }
+  for (const oid of missing) {
+    if (!cache.has(oid)) cache.set(oid, { error: "missing or unsafe file" });
+  }
+}
+
+export function snapshot(root, kind, revision, blobCache = null) {
   root = git(root, ["rev-parse", "--show-toplevel"]).trim();
   const entries = new Map();
   if (kind === "worktree") {
@@ -139,12 +196,25 @@ export function snapshot(root, kind, revision) {
       entries.set(row.slice(tab + 1), { mode, oid });
     }
   } else throw new Error("Unknown snapshot mode.");
+  const cache = kind === "worktree" ? null : (blobCache ?? new Map());
+  if (cache) {
+    const oids = [];
+    for (const [file, entry] of entries) {
+      if (!pathIssue(file) && ["100644", "100755"].includes(entry.mode)) oids.push(entry.oid);
+    }
+    preloadBlobs(root, oids, cache);
+  }
   const read = file => {
     const entry = entries.get(file);
     if (pathIssue(file) || !entry || !["100644", "100755"].includes(entry.mode)) throw new Error(`${file}: missing or unsafe file`);
-    const size = entry.size ?? Number(git(root, ["cat-file", "-s", entry.oid]).trim());
-    if (!Number.isFinite(size) || size > LIMIT) throw new Error(`${file}: file exceeds review size limit`);
-    return kind === "worktree" ? readFileSync(path.join(root, file)) : git(root, ["cat-file", "blob", entry.oid], null);
+    if (kind === "worktree") {
+      if (!Number.isFinite(entry.size) || entry.size > LIMIT) throw new Error(`${file}: file exceeds review size limit`);
+      return readFileSync(path.join(root, file));
+    }
+    if (!cache.has(entry.oid)) preloadBlobs(root, [entry.oid], cache);
+    const cached = cache.get(entry.oid);
+    if (cached.error) throw new Error(`${file}: ${cached.error}`);
+    return cached.bytes;
   };
   return { root, entries, read };
 }
@@ -189,7 +259,10 @@ export function scan(source, { requireMetadata = true } = {}) {
       continue;
     }
     const contentErrors = inspectText(text, file);
-    errors.push(...contentErrors.filter(error => !(file === "scripts/browser-smoke.mjs" && ROUTE_PROBE_SHA256.has(sha256(bytes)) && error === `${file}: private route`)));
+    const isReviewedRouteProbe =
+      (file === "scripts/denied-route-probes.mjs" && DENIED_ROUTE_PROBES_SHA256.has(sha256(bytes))) ||
+      (file === "scripts/browser-smoke.mjs" && ROUTE_PROBE_SHA256.has(sha256(bytes)));
+    errors.push(...contentErrors.filter(error => !(isReviewedRouteProbe && error === `${file}: private route`)));
     if (file.startsWith("fixtures/") && file.endsWith(".json")) {
       try { if (JSON.parse(text).data_mode !== "synthetic") errors.push(`${file}: non-synthetic fixture`); }
       catch { errors.push(`${file}: invalid fixture JSON`); }
@@ -231,6 +304,7 @@ export function checkPush(root, destination, input, { repository = UPSTREAM, roo
   const common = path.resolve(root, git(root, ["rev-parse", "--git-common-dir"]).trim());
   if (existsSync(path.join(common, "info/grafts"))) throw new Error("Grafts prevent a trustworthy history scan.");
   const checked = new Set();
+  const blobCache = new Map();
   for (const line of input.trim().split("\n").filter(Boolean)) {
     const fields = line.trim().split(/\s+/);
     if (fields.length !== 4 || !/^[0-9a-f]{40,64}$/.test(fields[1]) || !/^[0-9a-f]{40,64}$/.test(fields[3])) throw new Error("Malformed push update.");
@@ -262,7 +336,7 @@ export function checkPush(root, destination, input, { repository = UPSTREAM, roo
       checkIdentity(identity[0], identity[1], "author identity");
       checkIdentity(identity[2], identity[3], "committer identity");
       checkMessage(git(root, ["show", "-s", "--format=%B", commit]), `commit ${commit.slice(0, 12)}`);
-      try { scan(snapshot(root, "tree", commit), { requireMetadata: false }); }
+      try { scan(snapshot(root, "tree", commit, blobCache), { requireMetadata: false }); }
       catch (error) { throw new Error(`Outgoing commit ${commit.slice(0, 12)}:\n${error.message}`); }
       checked.add(commit);
     }

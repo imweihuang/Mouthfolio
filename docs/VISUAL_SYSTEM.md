@@ -17,7 +17,7 @@ A post history is an ordered list of dates and titles or excerpts. The whole row
 
 Align the dates in one column and let long titles wrap in the next. Use the action blue (`--commentary-action`), divider (`--v2-light-line`), hover surface (`--v2-light-bg1`) and semibold weight (`--weight-medium`) from the client palette.
 
-Use a native button with `aria-pressed` for an in-place choice. Use a link with a shareable URL and `aria-current="true"` for the current post in the reader. Both use the shared `.mf-post-row` rules in [the commentary stylesheet](../app/preview/commentary/preview.css).
+Use a native button with `aria-pressed` for an in-place choice. Use a link with a shareable URL and `aria-current="true"` for the current post in the reader. Both use shared `.mf-post-row` rules.
 
 ## Voice identity and market direction
 

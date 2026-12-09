@@ -1,10 +1,9 @@
-# Early-alpha source release
+# Source release & public-boundary checklist
 
-The first source release is the runnable synthetic client described in README.
-The full company/filing journey and a hosted ASOF Data connection can follow as
-separate work. A source release does not deploy a service or publish real research.
-
-This is a maintainer procedure, not a record that publication has occurred.
+`imweihuang/Mouthfolio` is the public MIT client repository (`mouthfolio.com`).
+This maintainer checklist governs ongoing source releases, upstream imports,
+and public-boundary audits. Merging code or passing CI does not by itself
+authorize new public data exposure or a production deployment.
 Keep any private audit evidence outside this repository.
 
 ## Prepare the candidate

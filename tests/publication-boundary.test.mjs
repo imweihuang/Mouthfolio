@@ -210,12 +210,14 @@ test("fork installation requires an explicit numeric identity and preserves it",
   assert.equal(JSON.parse(readFileSync(path.join(root, ".git/mouthfolio-guards", revision, "policy.json"))).repositoryId, 17);
 });
 
-test("browser route probes are accepted only at reviewed exact hashes", t => {
+test("denied route probes are isolated and accepted only at reviewed exact hashes", t => {
   const root = fixture(t);
-  const reviewed = readFileSync(path.join(scripts, "browser-smoke.mjs"), "utf8");
-  put(root, "scripts/browser-smoke.mjs", reviewed);
+  const probes = readFileSync(path.join(scripts, "denied-route-probes.mjs"), "utf8");
+  const smoke = readFileSync(path.join(scripts, "browser-smoke.mjs"), "utf8");
+  put(root, "scripts/denied-route-probes.mjs", probes);
+  put(root, "scripts/browser-smoke.mjs", smoke + "\n// Ordinary smoke edits no longer require hash repinning.\n");
   assert.doesNotThrow(() => scan(snapshot(root, "worktree")));
-  put(root, "scripts/browser-smoke.mjs", reviewed + "\n// Changed probe must be reviewed again.\n");
+  put(root, "scripts/denied-route-probes.mjs", probes + "\n// Changed probe must be reviewed again.\n");
   assert.throws(() => scan(snapshot(root, "worktree")), /private route/);
 });
 
