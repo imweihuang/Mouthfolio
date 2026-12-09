@@ -48,8 +48,11 @@ export async function readPost({ id, opening, handle, accountId }: typeof source
     const excerpt = words.length > 25 ? words.slice(0, 24).join(" ") + "…" : paragraph;
     const photo = card.photos?.[0]?.url || "";
     const chart = /^https:\/\/pbs\.twimg\.com\/media\/[\w-]+\.(png|jpg|jpeg)$/i.test(photo) ? photo : null;
-    return { id, url, published: new Date(card.created_at).toISOString(), excerpt: excerpt || null, chart };
-  } catch {
+    const createdAt = Date.parse(card.created_at);
+    if (!Number.isFinite(createdAt)) return fallback;
+    return { id, url, published: new Date(createdAt).toISOString(), excerpt: excerpt || null, chart };
+  } catch (error) {
+    console.warn("[mouthfolio] Preview post fetch failed:", id, error instanceof Error ? error.name : "Error");
     return fallback;
   }
 }

@@ -18,7 +18,10 @@ async function readSpyHistory(): Promise<DailyClose[] | null> {
     if (source.bars.length !== sessions.length || !source.bars.every((b: DailyClose, i: number) =>
       b && b.date === sessions[i] && Number.isFinite(b.close) && b.close > 0)) return null;
     return source.bars.map(({ date, close }: DailyClose) => ({ date, close }));
-  } catch { return null; }
+  } catch (error) {
+    console.warn("[mouthfolio] Preview SPY bars read failed:", error instanceof Error ? error.name : "Error");
+    return null;
+  }
 }
 
 export async function readExamplePrices(): Promise<ExamplePrices> {

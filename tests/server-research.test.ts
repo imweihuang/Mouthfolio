@@ -9,9 +9,9 @@ test("server origin configuration fails closed and is not request-controlled", a
   try {
     delete process.env.ASOF_DATA_ORIGIN;
     await assert.rejects(readServiceResearch(query));
-    for (const origin of ["http://example.test", "https://example.test/other", "https://user:pass@example.test", "https://example.test/?target=other", "https://example.test/#fragment"]) {
+    for (const origin of ["not-a-url", "http://example.test", "https://example.test/other", "https://user:pass@example.test", "https://example.test/?target=other", "https://example.test/#fragment"]) {
       process.env.ASOF_DATA_ORIGIN = origin;
-      await assert.rejects(readServiceResearch(query));
+      await assert.rejects(readServiceResearch(query), /Research unavailable/);
     }
   } finally { if (previous === undefined) delete process.env.ASOF_DATA_ORIGIN; else process.env.ASOF_DATA_ORIGIN = previous; }
 });

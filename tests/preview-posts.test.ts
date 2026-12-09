@@ -37,3 +37,16 @@ test("the second voice must match its own account and supply its own source line
   user.id_str = "another-account";
   assert.equal((await readComparisonPost()).excerpt, null);
 });
+
+test("network failures log a warning and return the permalink-only fallback", async t => {
+  const warnings: unknown[][] = [];
+  t.mock.method(console, "warn", (...args: unknown[]) => { warnings.push(args); });
+  t.mock.method(globalThis, "fetch", async () => { throw new TypeError("network down"); });
+  const post = await readComparisonPost();
+  assert.equal(post.excerpt, null);
+  assert.equal(post.chart, null);
+  assert.equal(new URL(post.url).pathname, "/PeterLBrandt/status/2061782035690385779");
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0][1], "2061782035690385779");
+  assert.equal(warnings[0][2], "TypeError");
+});

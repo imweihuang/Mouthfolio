@@ -8,7 +8,12 @@ export async function readServiceResearch(query: ResearchQuery) {
   if (typeof window !== "undefined") throw new ResearchUnavailable();
   const configured = process.env.ASOF_DATA_ORIGIN;
   if (!configured) throw new ResearchUnavailable();
-  const origin = new URL(configured);
+  let origin: URL;
+  try {
+    origin = new URL(configured);
+  } catch (error) {
+    throw new ResearchUnavailable({ cause: error });
+  }
   const loopback = origin.hostname === "127.0.0.1" || origin.hostname === "localhost" || origin.hostname === "[::1]";
   if ((origin.protocol !== "https:" && !(origin.protocol === "http:" && loopback)) ||
       origin.username || origin.password || origin.pathname !== "/" || origin.search || origin.hash) throw new ResearchUnavailable();

@@ -18,9 +18,13 @@ export function apiVersion(value: string | undefined): ApiVersion {
 export type ResearchQuery = { companyId: string; asOf: string; window: "all" };
 export type ResearchAdapter = { read(query: ResearchQuery): Promise<MouthfolioResearch> };
 export class ResearchUnavailable extends Error {
-  constructor() { super("Research unavailable"); }
+  constructor(options?: ErrorOptions) {
+    super("Research unavailable", options);
+  }
 }
-const fail = (): never => { throw new ResearchUnavailable(); };
+const fail = (cause?: unknown): never => {
+  throw new ResearchUnavailable(cause === undefined ? undefined : { cause });
+};
 const ajv = new Ajv({ strict: true, allErrors: false });
 addFormats(ajv);
 const validators = { "v0.2": ajv.compile<ResearchV02>(schema), "v0.3": ajv.compile<ResearchV03>(schemaV03), "v0.4": ajv.compile<ResearchV04>(schemaV04) };
@@ -76,7 +80,12 @@ export function decodeResearch(raw: unknown, query: ResearchQuery,
     if (receipt.display_policy === "link_only" && receipt.excerpt !== null) return fail();
     if (receipt.display_policy === "excerpt" && receipt.excerpt === null) return fail();
     if (receipt.url !== null) {
-      const url = new URL(receipt.url);
+      let url: URL;
+      try {
+        url = new URL(receipt.url);
+      } catch (error) {
+        return fail(error);
+      }
       if (url.protocol !== "https:" || url.username || url.password) return fail();
     }
   }

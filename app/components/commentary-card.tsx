@@ -24,13 +24,27 @@ export type CommentaryCardData = {
 function CardLead({ lead }: { lead: Lead }) {
   switch (lead.kind) {
     case "summary":
-      return <div className="commentary-summary" aria-label="Summary">
-        <p className="commentary-disclosure">Summary · AI-authored · AI-reviewed</p>
-        <p className="commentary-summary-text">{lead.text}</p>
-        <p className="commentary-capture">{lead.framing === "summary_from_asof_capture" ? "Based on an ASOF capture." : "Based on the source at capture time."} <span>Captured {readerDate(lead.capturedAt)} UTC · summary available {readerDate(lead.availableAt)} UTC.</span></p>
-      </div>;
+      return (
+        <div className="commentary-summary" aria-label="Summary">
+          <p className="commentary-disclosure">Summary · AI-authored · AI-reviewed</p>
+          <p className="commentary-summary-text">{lead.text}</p>
+          <p className="commentary-capture">
+            {lead.framing === "summary_from_asof_capture"
+              ? "Based on an ASOF capture."
+              : "Based on the source at capture time."}{" "}
+            <span>
+              Captured {readerDate(lead.capturedAt)} UTC · summary available {readerDate(lead.availableAt)} UTC.
+            </span>
+          </p>
+        </div>
+      );
     case "excerpt":
-      return <div className="commentary-excerpt"><p className="commentary-disclosure">Source excerpt</p><p className="commentary-summary-text">{lead.text}</p></div>;
+      return (
+        <div className="commentary-excerpt">
+          <p className="commentary-disclosure">Source excerpt</p>
+          <p className="commentary-summary-text">{lead.text}</p>
+        </div>
+      );
     case "mention":
       return <p className="commentary-mention"><span>Named {lead.text}</span>. No attributed view in this record.</p>;
     default:
@@ -53,7 +67,12 @@ export function CommentaryTimeline({ cards, path, context, start }: {
         </div>
         <div className="commentary-type-labels">
           {viewCount ? <span>{viewCount} attributed {viewCount === 1 ? "view" : "views"}</span> : null}
-          {mentionCount ? <span>{mentionCount} {mentionCount === 1 ? "mention" : "mentions"}{readable && !viewCount ? " · no attributed view in this record" : ""}</span> : null}
+          {mentionCount ? (
+            <span>
+              {mentionCount} {mentionCount === 1 ? "mention" : "mentions"}
+              {readable && !viewCount ? " · no attributed view in this record" : ""}
+            </span>
+          ) : null}
         </div>
         {title !== null ? <h3 className="commentary-source-title">{title}</h3> : null}
         <CardLead lead={lead}/>
@@ -67,8 +86,19 @@ export function CommentaryTimeline({ cards, path, context, start }: {
           </li>)}</ul>
         </details> : null}
         <div className="commentary-source-actions">
-          <ResearchLink prefetch={false} scroll={false} data-receipt={receiptId} href={journeyUrl(path, context, receiptId)}>{readable ? "Source & context" : "Available source"} <span aria-hidden="true">↗</span></ResearchLink>
-          {originalUrl ? <a href={originalUrl} target="_blank" rel="noreferrer noopener">Original source <span aria-hidden="true">↗</span></a> : null}
+          <ResearchLink
+            prefetch={false}
+            scroll={false}
+            data-receipt={receiptId}
+            href={journeyUrl(path, context, receiptId)}
+          >
+            {readable ? "Source & context" : "Available source"} <span aria-hidden="true">↗</span>
+          </ResearchLink>
+          {originalUrl ? (
+            <a href={originalUrl} target="_blank" rel="noreferrer noopener">
+              Original source <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
         </div>
       </article>
     </li>;
