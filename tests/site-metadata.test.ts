@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { siteMetadata } from "../lib/site-metadata.ts";
+import { intakeCopy, intakeHeading, resolveIntakeUrl, siteMetadata } from "../lib/site-metadata.ts";
 
 test("metadata keeps indexing disabled with or without a configured public origin", () => {
   for (const basePath of ["", "/mouthfolio"]) {
@@ -21,4 +21,37 @@ test("public metadata configuration rejects paths, credentials and unsafe origin
     assert.throws(() => siteMetadata(value));
   }
   assert.throws(() => siteMetadata("https://example.com", "/other"));
+});
+
+test("intake URL supports graceful unset fallback, HTTPS forms and safe mailto targets", () => {
+  assert.equal(resolveIntakeUrl(undefined), undefined);
+  assert.equal(resolveIntakeUrl(""), undefined);
+  assert.equal(resolveIntakeUrl("   "), undefined);
+  assert.equal(
+    resolveIntakeUrl("https://forms.example.com/early-access"),
+    "https://forms.example.com/early-access",
+  );
+  assert.equal(resolveIntakeUrl("mailto:intake@example.com"), "mailto:intake@example.com");
+  assert.equal(
+    resolveIntakeUrl("mailto:intake@example.com?subject=Mouthfolio%20early%20access"),
+    "mailto:intake@example.com?subject=Mouthfolio%20early%20access",
+  );
+  assert.equal(intakeHeading, "Request early access for your 5 voices.");
+  assert.doesNotMatch(intakeCopy, /\$1|checkout|pay|waitlist/i);
+});
+
+test("intake URL rejects unsafe schemes, credentials and mailto header injection", () => {
+  for (const unsafe of [
+    "http://forms.example.com/early-access",
+    "javascript:alert(1)",
+    "data:text/html,test",
+    "https://user:pass@forms.example.com/early-access",
+    "https://localhost/early-access",
+    "mailto:intake@example.com?bcc=other@example.com",
+    "mailto:invalid",
+    "https://forms.example.com/early\naccess",
+    "/relative-intake",
+  ]) {
+    assert.throws(() => resolveIntakeUrl(unsafe), `Expected rejection for ${unsafe}`);
+  }
 });

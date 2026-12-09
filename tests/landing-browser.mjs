@@ -1,5 +1,48 @@
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
+import { createServer } from "node:net";
+
+async function checkConfiguredIntake(intakeValue, expectedHref, expectNoopener) {
+  const probe = createServer();
+  await new Promise(resolve => probe.listen(0, "127.0.0.1", resolve));
+  const port = probe.address().port;
+  await new Promise(resolve => probe.close(resolve));
+  const basePath = process.env.MOUTHFOLIO_BASE_PATH ?? "";
+  const url = `http://127.0.0.1:${port}${basePath}`;
+  const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", String(port)], {
+    stdio: ["ignore", "pipe", "pipe"],
+    env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", NEXT_PUBLIC_MOUTHFOLIO_INTAKE_URL: intakeValue },
+  });
+  let log = "";
+  for (const pipe of [server.stdout, server.stderr]) pipe.on("data", chunk => { log = (log + chunk).slice(-4000); });
+  try {
+    let html = "";
+    for (let i = 0; i < 60; i++) {
+      if (server.exitCode !== null) throw new Error(`Intake preview exited: ${log}`);
+      try {
+        if (log.includes("Ready in")) {
+          const response = await fetch(url);
+          if (response.ok) { html = await response.text(); break; }
+        }
+      } catch { /* bounded startup */ }
+      await new Promise(resolve => setTimeout(resolve, 300));
+    }
+    assert.ok(html, `Intake preview timed out: ${log}`);
+    assert.ok(html.includes(`href="${expectedHref}"`), `Configured intake CTA href missing (${expectedHref})`);
+    assert.ok(html.includes("Request early access for your 5 voices."), "Configured intake heading missing");
+    if (expectNoopener) {
+      assert.ok(html.includes('rel="noopener noreferrer"'), "External HTTPS intake CTA must set rel=noopener noreferrer");
+    }
+  } finally {
+    if (server.exitCode === null) {
+      const exited = new Promise(resolve => server.once("exit", resolve));
+      server.kill("SIGTERM");
+      await Promise.race([exited, new Promise(resolve => setTimeout(resolve, 5000))]);
+      if (server.exitCode === null) server.kill("SIGKILL");
+    }
+  }
+}
 
 export async function checkLanding(page, origin) {
   const heading = page.getByRole("heading", { level: 1, name: "Their words. Their Mouthfolio." });
@@ -36,6 +79,15 @@ export async function checkLanding(page, origin) {
   await page.getByRole("link", { name: "The idea", exact: true }).click();
   assert.equal(new URL(page.url()).hash, "#how-it-works");
   assert.ok(await page.getByRole("heading", { name: "Two ways to read the record.", exact: true }).isVisible());
+  await page.locator("header nav").getByRole("link", { name: "Early access", exact: true }).click();
+  assert.equal(new URL(page.url()).hash, "#early-access");
+  assert.ok(await page.getByRole("heading", { name: "Request early access for your 5 voices.", exact: true }).isVisible());
+  const intakeSection = page.locator("#early-access");
+  assert.ok(await intakeSection.getByText("Invites open in small batches.", { exact: false }).isVisible());
+  assert.equal(
+    await intakeSection.getByRole("link", { name: "Follow project updates on GitHub" }).getAttribute("href"),
+    "https://github.com/imweihuang/Mouthfolio",
+  );
   await page.goto(origin + "/?utm_source=example");
   await heading.waitFor();
   for (const link of await page.locator("a").all()) {
@@ -61,6 +113,8 @@ export async function checkLanding(page, origin) {
   assert.equal(png.readUInt32BE(16), 1200);
   assert.equal(png.readUInt32BE(20), 630);
   await writeFile("artifacts/social-preview.png", png);
+  await checkConfiguredIntake("https://forms.example.com/early-access", "https://forms.example.com/early-access", true);
+  await checkConfiguredIntake("mailto:intake@example.com", "mailto:intake@example.com", false);
   await page.setViewportSize({ width: 1440, height: 1000 });
-  console.log("Landing passed: keyboard entry, company CTA, prefix-safe navigation, fictional demo, three widths, noindex and social PNG.");
+  console.log("Landing passed: keyboard entry, company CTA, generic intake CTA (unset + HTTPS + mailto), prefix-safe navigation, fictional demo, three widths, noindex and social PNG.");
 }
