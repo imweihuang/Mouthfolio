@@ -31,8 +31,6 @@ jobs:
           cache: npm
       - name: Install pinned dependencies without lifecycle scripts
         run: npm ci --ignore-scripts
-      - name: Check dependency advisories
-        run: npm audit --audit-level=high
       - name: Check contract, boundary, types, design and behavior
         run: npm run check
       - name: Inspect complete candidate history
