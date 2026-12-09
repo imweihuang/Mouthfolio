@@ -26,7 +26,7 @@
     "test:boundary": "node --test tests/publication-boundary.test.mjs"
   },
   "dependencies": {
-    "next": "15.5.29",
+    "next": "16.5.0",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "ajv": "8.20.0",
