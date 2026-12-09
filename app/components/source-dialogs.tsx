@@ -36,40 +36,145 @@ export function EvidenceNotebook({ additions, hasObservations, companyName, cont
     media.addEventListener("change", dismiss);
     return () => media.removeEventListener("change", dismiss);
   }, [open]);
-  return <><button ref={opener} type="button" className="quiet-button notebook-opener" aria-expanded={open} aria-controls="research-notebook" onClick={() => {
-    if (open) { close(); return; }
-    setOpen(true);
-  }}>What changed</button>
-  {open ? <dialog ref={pane} id="research-notebook" className="source-context-pane" aria-labelledby="evidence-context-heading" onCancel={event => { event.preventDefault(); close(); }} onKeyDown={event => { if (event.key === "Escape") { event.preventDefault(); close(); } }}>
-    <div className="inspector-top"><span className="eyebrow">Research notebook</span><button type="button" className="quiet-button" aria-label="Close notebook" onClick={close}>Close</button></div>
-    {synthetic ? <p className="eyebrow">Fictional evidence</p> : null}
-    <h2 id="evidence-context-heading">What changed</h2>
-    <p className="evidence-context-intro">Latest additions to this evidence archive, available by {readerDate(context.asOf)} UTC. These are archive updates, not changes since your last visit. Older sources can become available later.</p>
-    <ol className="evidence-additions">{additions.map(event => <li key={event.id}>
-        <p className="addition-kind">{event.label} · available <time dateTime={event.availableAt} title={event.availableAt}>{readerDate(event.availableAt)} UTC</time></p>
-        <h3 className="addition-title">{event.title}</h3>
-        <p className="addition-source-date">Source published <time dateTime={event.publishedAt} title={event.publishedAt}>{readerDate(event.publishedAt)} UTC</time></p>
-        <RecordTldr summary={event.summary}/>
-        {event.measures.map(row => <div className="addition-measure" key={row.version_id}>
-          <ResearchLink prefetch={false} scroll={false} data-receipt={row.receipt_id} href={journeyUrl(path, context, row.receipt_id)}>{row.label}</ResearchLink>
-          <p>{formatAmount(row.amount, row.unit)} · {readerPeriod(row)}{row.revision_kind === "correction" ? " · corrected" : ""}</p>
-          {row.missing_reason ? <p className="addition-source-date">{row.missing_reason}</p> : null}
-        </div>)}
-        <ResearchLink prefetch={false} scroll={false} data-receipt={event.id} href={journeyUrl(path, context, event.id)}>Open source &amp; context <span aria-hidden="true">↗</span></ResearchLink>
-      </li>)}</ol>
-    <section className="evidence-context-section"><h3>Questions to follow</h3>
-      <ul className="evidence-context-links">
-        {hasObservations ? <><li><ResearchLink href={companySectionUrl(context, "financials")}>How is reported revenue changing?</ResearchLink></li>
-        <li><ResearchLink href={companySectionUrl(context, "financials")}>What connects the result to cash flow?</ResearchLink></li></> : null}
-        <li><ResearchLink href={companySectionUrl(context, "commentary")}>What are sources saying about {companyName}?</ResearchLink></li>
-      </ul>
-    </section>
-    <details className="evidence-coverage"><summary>Sources and coverage</summary>
-      <p>{coverage.state === "partial" ? "Coverage is partial. This archive does not include every source or reaction." : "The available evidence covers the supplied research scope."}</p>
-      <p>Evidence available by <time dateTime={context.asOf}>{readerDate(context.asOf)} UTC</time>. This is the research cutoff, not a promise that sources were checked at that time.</p>
-      <p>Publication dates, reporting periods and the date evidence became available describe different things. Each source retains those dates.</p>
-    </details>
-  </dialog> : null}</>;
+  return (
+    <>
+      <button
+        ref={opener}
+        type="button"
+        className="quiet-button notebook-opener"
+        aria-expanded={open}
+        aria-controls="research-notebook"
+        onClick={() => {
+          if (open) {
+            close();
+            return;
+          }
+          setOpen(true);
+        }}
+      >
+        What changed
+      </button>
+      {open ? (
+        <dialog
+          ref={pane}
+          id="research-notebook"
+          className="source-context-pane"
+          aria-labelledby="evidence-context-heading"
+          onCancel={event => {
+            event.preventDefault();
+            close();
+          }}
+          onKeyDown={event => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              close();
+            }
+          }}
+        >
+          <div className="inspector-top">
+            <span className="eyebrow">Research notebook</span>
+            <button type="button" className="quiet-button" aria-label="Close notebook" onClick={close}>
+              Close
+            </button>
+          </div>
+          {synthetic ? <p className="eyebrow">Fictional evidence</p> : null}
+          <h2 id="evidence-context-heading">What changed</h2>
+          <p className="evidence-context-intro">
+            Latest additions to this evidence archive, available by {readerDate(context.asOf)} UTC.
+            These are archive updates, not changes since your last visit. Older sources can become
+            available later.
+          </p>
+          <ol className="evidence-additions">
+            {additions.map(event => (
+              <li key={event.id}>
+                <p className="addition-kind">
+                  {event.label} · available{" "}
+                  <time dateTime={event.availableAt} title={event.availableAt}>
+                    {readerDate(event.availableAt)} UTC
+                  </time>
+                </p>
+                <h3 className="addition-title">{event.title}</h3>
+                <p className="addition-source-date">
+                  Source published{" "}
+                  <time dateTime={event.publishedAt} title={event.publishedAt}>
+                    {readerDate(event.publishedAt)} UTC
+                  </time>
+                </p>
+                <RecordTldr summary={event.summary} />
+                {event.measures.map(row => (
+                  <div className="addition-measure" key={row.version_id}>
+                    <ResearchLink
+                      prefetch={false}
+                      scroll={false}
+                      data-receipt={row.receipt_id}
+                      href={journeyUrl(path, context, row.receipt_id)}
+                    >
+                      {row.label}
+                    </ResearchLink>
+                    <p>
+                      {formatAmount(row.amount, row.unit)} · {readerPeriod(row)}
+                      {row.revision_kind === "correction" ? " · corrected" : ""}
+                    </p>
+                    {row.missing_reason ? (
+                      <p className="addition-source-date">{row.missing_reason}</p>
+                    ) : null}
+                  </div>
+                ))}
+                <ResearchLink
+                  prefetch={false}
+                  scroll={false}
+                  data-receipt={event.id}
+                  href={journeyUrl(path, context, event.id)}
+                >
+                  Open source &amp; context <span aria-hidden="true">↗</span>
+                </ResearchLink>
+              </li>
+            ))}
+          </ol>
+          <section className="evidence-context-section">
+            <h3>Questions to follow</h3>
+            <ul className="evidence-context-links">
+              {hasObservations ? (
+                <>
+                  <li>
+                    <ResearchLink href={companySectionUrl(context, "financials")}>
+                      How is reported revenue changing?
+                    </ResearchLink>
+                  </li>
+                  <li>
+                    <ResearchLink href={companySectionUrl(context, "financials")}>
+                      What connects the result to cash flow?
+                    </ResearchLink>
+                  </li>
+                </>
+              ) : null}
+              <li>
+                <ResearchLink href={companySectionUrl(context, "commentary")}>
+                  What are sources saying about {companyName}?
+                </ResearchLink>
+              </li>
+            </ul>
+          </section>
+          <details className="evidence-coverage">
+            <summary>Sources and coverage</summary>
+            <p>
+              {coverage.state === "partial"
+                ? "Coverage is partial. This archive does not include every source or reaction."
+                : "The available evidence covers the supplied research scope."}
+            </p>
+            <p>
+              Evidence available by <time dateTime={context.asOf}>{readerDate(context.asOf)} UTC</time>.
+              This is the research cutoff, not a promise that sources were checked at that time.
+            </p>
+            <p>
+              Publication dates, reporting periods and the date evidence became available describe
+              different things. Each source retains those dates.
+            </p>
+          </details>
+        </dialog>
+      ) : null}
+    </>
+  );
 }
 
 // A receipt can live inside a collapsed evidence table after a reload.
@@ -197,27 +302,115 @@ export function SourceInspector({ receipt, requestedId, closeUrl, observations, 
         }
       }
     }}>
-    <div className="inspector-top"><span className="eyebrow">Source &amp; context{synthetic ? " · fictional" : ""}</span><button className="quiet-button" onClick={close} aria-label="Close source">Close</button></div>
+    <div className="inspector-top">
+      <span className="eyebrow">Source &amp; context{synthetic ? " · fictional" : ""}</span>
+      <button className="quiet-button" onClick={close} aria-label="Close source">Close</button>
+    </div>
     <h2 id="source-heading">{receipt?.title ?? "Source unavailable"}</h2>
-    {receipt ? <>
-      <p className="receipt-publication">Published <time dateTime={receipt.published_at} title={receipt.published_at}>{readerDate(receipt.published_at)} UTC</time></p>
-      <RecordTldr summary={summary} details/>
-      {receipt.excerpt ? <p className="source-excerpt">{receipt.excerpt}</p> : !summary && !observations.length && !facts.length ? <p className="source-excerpt">{receipt.url ? "Open the original source for full context." : "Source text is not displayed here."}</p> : null}
-      {facts.map(fact => <div className="receipt-measure" data-company-fact={fact.version_id} key={fact.version_id}>
-        <strong>{fact.kind === "product" ? "Product" : fact.kind === "delivery_channel" ? "Access" : "Listing application"}</strong>
-        <p>{companyFactText(fact)}</p>
-        <p>Disclosed <time dateTime={fact.disclosed_on}>{disclosureDate(fact.disclosed_on)}</time>.</p>
-        {fact.kind === "listing_application" ? <p>This does not establish current listing status.</p> : null}
-        <details><summary>Fact record</summary><small>Evidence version: {fact.version_id}{fact.supersedes ? ` · supersedes ${fact.supersedes}` : ""}</small></details>
-      </div>)}
-      {observations.map(row => <div className="receipt-measure" key={row.version_id}><strong>{row.label}</strong><p className="receipt-amount">Reported value: {formatAmount(row.amount, row.unit)}</p>{row.missing_reason !== null ? <p>{row.missing_reason}</p> : null}<p>{readerPeriod(row)}</p><details><summary>Definition and reporting basis</summary><p>{row.period.start} – {row.period.end}</p><p>Unit: {row.unit} · {row.basis}</p><small>Evidence version: {row.version_id}{row.supersedes ? ` · supersedes ${row.supersedes}` : ""}</small></details></div>)}
-      {receipt.url ? <a className="source-link" href={receipt.url} rel="noreferrer">Open original source</a> : <p className="muted">{synthetic ? "Original fictional text; there is no external source." : "The original source link is unavailable. Source text is not displayed."}</p>}
-      <details className="record-details"><summary>Record details</summary>
-      <dl className="receipt-details"><dt>Source location</dt><dd>{receipt.locator}</dd><dt>Published</dt><dd><time dateTime={receipt.published_at}>{receipt.published_at}</time></dd>
-        <dt>Ingested</dt><dd>{receipt.ingested_at}</dd><dt>Available</dt><dd>{receipt.available_at}</dd><dt>Receipt display</dt><dd>{receipt.display_policy === "excerpt" ? "Excerpt" : "Link only"}</dd>
-        <dt>Receipt identity</dt><dd>{receipt.id}</dd><dt>Source identity</dt><dd>{receipt.source_id}</dd><dt>Snapshot</dt><dd data-testid="snapshot">{receipt.snapshot_id}</dd></dl>
-      <p>Content fingerprint</p><code>{receipt.content_sha256}</code>
-      </details>
-    </> : <p>This exact receipt is absent or no longer eligible at the selected cutoff. Another version has not been substituted.</p>}
+    {receipt ? (
+      <>
+        <p className="receipt-publication">
+          Published{" "}
+          <time dateTime={receipt.published_at} title={receipt.published_at}>
+            {readerDate(receipt.published_at)} UTC
+          </time>
+        </p>
+        <RecordTldr summary={summary} details />
+        {receipt.excerpt ? (
+          <p className="source-excerpt">{receipt.excerpt}</p>
+        ) : !summary && !observations.length && !facts.length ? (
+          <p className="source-excerpt">
+            {receipt.url ? "Open the original source for full context." : "Source text is not displayed here."}
+          </p>
+        ) : null}
+        {facts.map(fact => (
+          <div className="receipt-measure" data-company-fact={fact.version_id} key={fact.version_id}>
+            <strong>
+              {fact.kind === "product"
+                ? "Product"
+                : fact.kind === "delivery_channel"
+                  ? "Access"
+                  : "Listing application"}
+            </strong>
+            <p>{companyFactText(fact)}</p>
+            <p>
+              Disclosed <time dateTime={fact.disclosed_on}>{disclosureDate(fact.disclosed_on)}</time>.
+            </p>
+            {fact.kind === "listing_application" ? (
+              <p>This does not establish current listing status.</p>
+            ) : null}
+            <details>
+              <summary>Fact record</summary>
+              <small>
+                Evidence version: {fact.version_id}
+                {fact.supersedes ? ` · supersedes ${fact.supersedes}` : ""}
+              </small>
+            </details>
+          </div>
+        ))}
+        {observations.map(row => (
+          <div className="receipt-measure" key={row.version_id}>
+            <strong>{row.label}</strong>
+            <p className="receipt-amount">Reported value: {formatAmount(row.amount, row.unit)}</p>
+            {row.missing_reason !== null ? <p>{row.missing_reason}</p> : null}
+            <p>{readerPeriod(row)}</p>
+            <details>
+              <summary>Definition and reporting basis</summary>
+              <p>
+                {row.period.start} – {row.period.end}
+              </p>
+              <p>
+                Unit: {row.unit} · {row.basis}
+              </p>
+              <small>
+                Evidence version: {row.version_id}
+                {row.supersedes ? ` · supersedes ${row.supersedes}` : ""}
+              </small>
+            </details>
+          </div>
+        ))}
+        {receipt.url ? (
+          <a className="source-link" href={receipt.url} rel="noreferrer">
+            Open original source
+          </a>
+        ) : (
+          <p className="muted">
+            {synthetic
+              ? "Original fictional text; there is no external source."
+              : "The original source link is unavailable. Source text is not displayed."}
+          </p>
+        )}
+        <details className="record-details">
+          <summary>Record details</summary>
+          <dl className="receipt-details">
+            <dt>Source location</dt>
+            <dd>{receipt.locator}</dd>
+            <dt>Published</dt>
+            <dd>
+              <time dateTime={receipt.published_at}>{receipt.published_at}</time>
+            </dd>
+            <dt>Ingested</dt>
+            <dd>{receipt.ingested_at}</dd>
+            <dt>Available</dt>
+            <dd>{receipt.available_at}</dd>
+            <dt>Receipt display</dt>
+            <dd>{receipt.display_policy === "excerpt" ? "Excerpt" : "Link only"}</dd>
+            <dt>Receipt identity</dt>
+            <dd>{receipt.id}</dd>
+            <dt>Source identity</dt>
+            <dd>{receipt.source_id}</dd>
+            <dt>Snapshot</dt>
+            <dd data-testid="snapshot">{receipt.snapshot_id}</dd>
+          </dl>
+          <p>Content fingerprint</p>
+          <code>{receipt.content_sha256}</code>
+        </details>
+      </>
+    ) : (
+      <p>
+        This exact receipt is absent or no longer eligible at the selected cutoff. Another version
+        has not been substituted.
+      </p>
+    )}
   </dialog>;
 }

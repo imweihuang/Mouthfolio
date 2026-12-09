@@ -17,7 +17,10 @@ export async function joinEarlyAccess(_previous: SignupState, data: FormData): P
     if (target.protocol !== "http:" || !["localhost", "127.0.0.1", "[::1]"].includes(target.hostname)
         || target.username || target.password || target.pathname !== "/" || target.search || target.hash) return "unavailable";
     endpoint = new URL("/api/waitlist/signups", target);
-  } catch { return "unavailable"; }
+  } catch (error) {
+    console.warn("[mouthfolio] Invalid MOUTHFOLIO_WAITLIST_ORIGIN configuration:", error instanceof Error ? error.name : "Error");
+    return "unavailable";
+  }
 
   try {
     const response = await fetch(endpoint, {
@@ -30,5 +33,8 @@ export async function joinEarlyAccess(_previous: SignupState, data: FormData): P
     if (!response.ok) return "unconfirmed";
     const result = await response.json();
     return result?.status === "recorded" && typeof result.already_joined === "boolean" ? "recorded" : "unconfirmed";
-  } catch { return "unconfirmed"; }
+  } catch (error) {
+    console.error("[mouthfolio] Waitlist signup request failed:", error instanceof Error ? error.name : "Error");
+    return "unconfirmed";
+  }
 }

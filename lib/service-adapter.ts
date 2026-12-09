@@ -34,6 +34,9 @@ export function createServiceAdapter(transport: ServiceTransport, version: ApiVe
         text += decoder.decode();
       } finally { await reader.cancel(); reader.releaseLock(); }
       return decodeResearch(JSON.parse(text), query, "authorized", version);
-    } catch { throw new ResearchUnavailable(); }
+    } catch (error) {
+      if (error instanceof ResearchUnavailable) throw error;
+      throw new ResearchUnavailable({ cause: error });
+    }
   } };
 }

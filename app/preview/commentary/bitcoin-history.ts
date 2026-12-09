@@ -25,7 +25,8 @@ export async function readBitcoinHistory(start = personStart, end = personEnd): 
       closes.push(close);
     }
     return { firstClose: start + hour - 1, closes };
-  } catch {
+  } catch (error) {
+    console.warn("[mouthfolio] Preview Bitcoin history fetch failed:", error instanceof Error ? error.name : "Error");
     return null;
   }
 }

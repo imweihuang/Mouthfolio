@@ -23,3 +23,12 @@ test("historical preview rejects a gap or malformed close instead of drawing acr
   bars.splice(240, 1);
   assert.equal(await readBitcoinHistory(), null);
 });
+
+test("historical preview logs a warning and returns null on network error", async t => {
+  const warnings: unknown[][] = [];
+  t.mock.method(console, "warn", (...args: unknown[]) => { warnings.push(args); });
+  t.mock.method(globalThis, "fetch", async () => { throw new DOMException("Timed out", "TimeoutError"); });
+  assert.equal(await readBitcoinHistory(), null);
+  assert.equal(warnings.length, 1);
+  assert.equal(warnings[0][1], "TimeoutError");
+});

@@ -109,7 +109,11 @@ for (const [name, response] of [
   });
 }
 test("transport errors become unavailable, never no-record", async () => {
-  await assert.rejects(createServiceAdapter(async () => { throw new Error("offline"); }).read(query), /Research unavailable/);
+  const cause = new Error("offline");
+  await assert.rejects(
+    createServiceAdapter(async () => { throw cause; }).read(query),
+    (error: unknown) => error instanceof Error && /Research unavailable/.test(error.message) && error.cause === cause,
+  );
 });
 test("request construction rejects path injection and an unsupported window", () => {
   assert.throws(() => researchPath({ ...query, companyId: "../../admin" }));

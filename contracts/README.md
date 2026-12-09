@@ -3,14 +3,14 @@
 `asof.mouthfolio.research.v0.2` remains the default development interface for the first
 company → voice → view or mention → receipt workflow. ASOF Data
 owns the canonical schema; `contract.lock.json` pins its source commit and the
-redistributable files. The additive v0.3 export is pinned separately in
-`contract.v0.3.lock.json` and the import manifest. These are consumer projections, not a copy of the private
+redistributable files. The additive v0.3 and v0.4 exports are pinned separately in
+`contract.v0.3.lock.json`, `contract.v0.4.lock.json` and the import manifest. These are consumer projections, not a copy of the private
 evidence graph or an announcement of a hosted API.
 
 `mouthfolio-research.v0.2.schema.json` describes the response. `types.ts` is
 generated with `npm run contracts:generate`; `contracts:check` rejects drift.
 The v0.3 and v0.4 schemas and versioned types use the same generator and drift check.
-Both schemas and their synthetic examples are original project material under MIT.
+These schemas and their synthetic examples are original project material under MIT.
 
 ## Meaning and compatibility
 
@@ -40,13 +40,14 @@ later correction. Revocation applies at read time, including earlier cutoffs.
 
 `lib/service-adapter.ts` validates the same response with `authorized` mode.
 The host application supplies a trusted server transport. Requests are GET,
-no-store, no-redirect, with a five-second signal and a 256 KiB response cap.
+no-store, no-redirect, with a fifteen-second signal (covering headers and body
+reading) and a 256 KiB response cap.
 The injected transport must honor cancellation and must not expose credentials
 to browser code. There is no configured origin or credential in this preparation.
 
 The default service path is `/api/mouthfolio/v0.2/companies/{id}/research`.
-Explicit server-only `ASOF_DATA_API_VERSION=v0.3` selects the v0.3 endpoint and
-validator together. Unsupported settings or mismatched responses fail closed;
+Explicit server-only `ASOF_DATA_API_VERSION=v0.3` or `v0.4` selects the matching
+endpoint and validator together. Unsupported settings or mismatched responses fail closed;
 there is no fallback to another version after an error. This client
 does not implement that endpoint. The server-only adapter can connect to an
 operator-configured origin; see [the journey guide](../docs/JOURNEY.md).
@@ -90,6 +91,7 @@ or revoked context never creates a substitute business description.
 
 Explicit server-only `ASOF_DATA_API_VERSION=v0.4` selects its endpoint and validator
 together. The development default remains v0.2. Earlier response versions remain
-unchanged and do not acquire company context. The v0.4 schema/types and two
-synthetic examples use a separate `contract.v0.4.lock.json`; the reviewed source
-commit and file hashes must be pinned before publication.
+unchanged and do not acquire company context. The v0.4 schema, generated types and
+synthetic examples are pinned in `contract.v0.4.lock.json`. Retiring v0.2 and v0.3
+(or switching the unconfigured default to v0.4) requires a coordinated change once
+ASOF Data and hosted deployments no longer depend on the earlier endpoints.
