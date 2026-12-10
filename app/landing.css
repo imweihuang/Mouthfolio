@@ -49,7 +49,15 @@
 .landing-reading h2 { margin-bottom: 20px; }
 .landing-reading p:not(.landing-kicker) { color: var(--v2-light-text-body); max-width: 66ch; line-height: 1.7; }
 .landing-reading a { display: inline-block; margin-top: 8px; font-size: var(--text-sm); }
-.landing-footer { padding: 36px 0 42px; align-items: flex-start; }
+.landing-intake { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding: 56px 0 64px; border-top: 1px solid var(--v2-light-line); }
+.landing-intake .landing-kicker { align-self: start; margin-top: 5px; }
+.landing-intake h2 { margin-bottom: 18px; }
+.landing-intake p:not(.landing-kicker) { color: var(--v2-light-text-body); max-width: 62ch; line-height: 1.7; margin-top: 0; }
+.landing-intake-action { display: inline-flex; gap: 24px; align-items: center; margin-top: 10px; padding: 11px 18px; border: 1px solid var(--filing-blue-ink-light); border-radius: var(--radius-v2-control); color: var(--filing-blue-ink-light); background: var(--v2-light-bg0); font-size: var(--text-sm); font-weight: var(--weight-medium); text-decoration: none; }
+.landing-intake-action:hover { background: var(--filing-blue-ink-light); color: var(--v2-light-bg0); }
+.landing-intake p.landing-intake-fallback { color: var(--v2-light-muted); font-size: var(--text-sm); margin: 12px 0 0; }
+.landing-intake-fallback a { font-size: var(--text-sm); }
+.landing-footer { padding: 36px 0 42px; align-items: flex-start; border-top: 1px solid var(--v2-light-line); }
 .landing-footer .landing-brand { font-size: 24px; color: var(--v2-light-text); }
 .landing-footer p { font-size: 12px; margin: 10px 0 0; }
 .landing-footer nav { gap: 12px 24px; padding-top: 5px; justify-content: flex-end; }
@@ -60,6 +68,7 @@
   .preview-evidence { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--v2-light-line); }
   .preview-evidence-fields { display: flex; flex-wrap: wrap; gap: 12px 28px; }
   .landing-reading { grid-template-columns: 1fr; gap: 0; }
+  .landing-intake { grid-template-columns: 1fr; gap: 0; }
   .landing-footer { flex-direction: column; }.landing-footer nav { justify-content: flex-start; }
 }
 @media (max-width: 540px) {
@@ -85,6 +94,7 @@
   .preview-bar > span:last-child { font-size: 11px; }
   .landing-preview figcaption { padding: 14px 20px; }
   .landing-reading { padding: 40px 0; }
+  .landing-intake { padding: 36px 0 44px; }
 }
 
 .landing-demo { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; margin: 24px 0 0; color: var(--v2-light-muted); }

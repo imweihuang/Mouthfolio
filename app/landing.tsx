@@ -1,10 +1,28 @@
 import Link from "next/link";
-import { definition, headline, supportingCopy } from "../lib/site-metadata";
+import {
+  definition,
+  headline,
+  intakeCopy,
+  intakeHeading,
+  resolveIntakeUrl,
+  supportingCopy,
+} from "../lib/site-metadata";
 import "./landing.css";
 
 const repository = "https://github.com/imweihuang/Mouthfolio";
 
-export function Landing() {
+export interface LandingProps {
+  intakeUrlOverride?: string;
+}
+
+export function Landing({ intakeUrlOverride }: LandingProps = {}) {
+  const rawIntakeUrl =
+    intakeUrlOverride !== undefined
+      ? intakeUrlOverride
+      : process.env.NEXT_PUBLIC_MOUTHFOLIO_INTAKE_URL ||
+        process.env["NEXT_PUBLIC_MOUTHFOLIO_INTAKE_URL"];
+  const intakeHref = resolveIntakeUrl(rawIntakeUrl);
+
   return (
     <div className="landing">
       <a className="skip-link" href="#introduction">Skip to introduction</a>
@@ -14,6 +32,7 @@ export function Landing() {
         </Link>
         <nav aria-label="Main navigation">
           <a href="#how-it-works">The idea</a>
+          <a href="#early-access">Early access</a>
           <a href={repository}>
             Open source <span aria-hidden="true">↗</span>
           </a>
@@ -126,6 +145,29 @@ export function Landing() {
             </a>
           </div>
         </section>
+        <section id="early-access" className="landing-intake" aria-labelledby="intake-title">
+          <p className="landing-kicker">Early access</p>
+          <div>
+            <h2 id="intake-title">{intakeHeading}</h2>
+            <p>{intakeCopy}</p>
+            {intakeHref ? (
+              <a
+                className="landing-intake-action"
+                href={intakeHref}
+                {...(intakeHref.startsWith("https:") ? { rel: "noopener noreferrer" } : {})}
+              >
+                Request early access <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <p className="landing-intake-fallback">
+                Invites open in small batches.{" "}
+                <a href={repository}>
+                  Follow project updates on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </p>
+            )}
+          </div>
+        </section>
       </main>
       <footer className="landing-footer">
         <div>
@@ -136,6 +178,7 @@ export function Landing() {
         </div>
         <nav aria-label="Project information">
           <a href="#reading">Reading the record</a>
+          <a href="#early-access">Early access</a>
           <a href={`${repository}/blob/main/LICENSE`}>Client license</a>
           <a href={`${repository}/blob/main/SECURITY.md`}>Security</a>
           <a href={`${repository}/blob/main/docs/SOURCE_BOUNDARY.md`}>Client &amp; data boundary</a>
