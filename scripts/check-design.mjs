@@ -6,6 +6,10 @@ const styles = (await Promise.all(sheets.map(path => readFile(`app/${path}`, "ut
 const defined = new Map([...tokens.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([,key,value]) => [key,value.trim()]));
 for (const [,name] of (tokens + styles).matchAll(/var\(--([\w-]+)\)/g)) assert.ok(defined.has(name), `Undefined token: ${name}`);
 assert.ok(!/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(styles), "Colors belong in tokens.css");
+// Focus and selection use the same neutral ink as body text.
+for (const key of ["v2-light-text", "v2-light-focus", "commentary-action"]) {
+  assert.equal(defined.get(key)?.toLowerCase(), "#16181d", key + " should use the client ink");
+}
 const luminance = hex => {
   const channels = hex.slice(1).match(/../g).map(value => parseInt(value,16)/255)
     .map(value => value <= .04045 ? value/12.92 : ((value+.055)/1.055)**2.4);

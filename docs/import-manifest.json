@@ -24,7 +24,7 @@
       "source_path": "frontend/app/globals.css",
       "source_revision": "816357d8dd0a8666f2f138d9f5d36b352a0af735",
       "destination": "app/tokens.css",
-      "mode": "named-token subset",
+      "mode": "named-token subset with client adaptations",
       "selected_tokens": [
         "v2-light-bg0",
         "v2-light-bg1",
@@ -56,7 +56,13 @@
         "leading-reading"
       ],
       "source_sha256": "11b2a23b86e85207fb16c0861e951a02b55bed34a8354d5dff2098900da10fb7",
-      "license": "MIT (selected original code)"
+      "license": "MIT (selected original code)",
+      "palette": {
+        "source_path": "docs/brand/mouthfolio/tokens.json",
+        "source_revision": "7baca1f9333df277c20f4a3d9561a15866783ae1",
+        "source_sha256": "09db29921f865e8c96a42c5bbd906b41e0fbf19f168c868ec5f2f079b11b7187",
+        "selection": "Selected light colours for surfaces, type, interaction, voices and stance. Client names and typography fallbacks adapted."
+      }
     },
     {
       "source_path": "frontend/lib/companyApi/client.ts",
@@ -141,27 +147,27 @@
       "license": "MIT"
     },
     {
-      "source_path": "docs/brand/mouthfolio/marks/app-icon.svg",
-      "source_revision": "0c13bee8a1105a1180699aec93644e94cac78d28",
+      "source_path": "docs/brand/mouthfolio/marks/v2-compass/app-icon-ink.svg",
+      "source_revision": "7baca1f9333df277c20f4a3d9561a15866783ae1",
       "destination": "public/brand/mouthfolio-mark.svg",
       "mode": "unchanged",
-      "source_sha256": "53de5402a8c36751a55d139106777e84a8e056a259d52d678c09e395ea612ee2",
+      "source_sha256": "78f2d7f648c6f93687f76a0afa12329255dba898a8f6bf6cc9dea8751764651b",
       "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
     },
     {
-      "source_path": "docs/brand/mouthfolio/marks/variants/on-light/lockup.svg",
-      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "source_path": "docs/brand/mouthfolio/marks/v2-compass/lockup-on-light.svg",
+      "source_revision": "7baca1f9333df277c20f4a3d9561a15866783ae1",
       "destination": "public/brand/variants/on-light/lockup.svg",
       "mode": "unchanged",
-      "source_sha256": "15eed0b42778bd8feccfefc48f4ec091d83254b3fa6b378174a298f3f2fd43d3",
+      "source_sha256": "ae35ff4ca8621a0c8d9e4f129edc5766930fed81c39f2556493ad2d61b72eba5",
       "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
     },
     {
-      "source_path": "docs/brand/mouthfolio/marks/favicon.svg",
-      "source_revision": "8efe309983d6f7c41d7828382420d82fa6a5ad4a",
+      "source_path": "docs/brand/mouthfolio/marks/v2-compass/favicon.svg",
+      "source_revision": "7baca1f9333df277c20f4a3d9561a15866783ae1",
       "destination": "public/brand/favicon.svg",
       "mode": "unchanged",
-      "source_sha256": "c133410e5ae286686edd4fd60622f6215c13d480d7d9c859303552a893f78d90",
+      "source_sha256": "8438764598994434d274e1c49c006d72053333bd803a66c74f85e13365e0f6b9",
       "license": "Mouthfolio brand asset for product identification. No trademark rights granted."
     },
     {

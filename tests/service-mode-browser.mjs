@@ -61,10 +61,11 @@ export async function checkServiceVersion(browser, basePath, version) {
     page.on("pageerror", error => errors.push(`${error.message}; page=${page.url()}`));
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     await page.goto(origin);
-    await page.getByRole("heading", { name: "Their words. Their Mouthfolio.", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Their words, on the chart.", exact: true }).waitFor();
     assert.equal(transportRequests, 0, "The landing must not fetch or prefetch research");
     assert.equal(await page.getByRole("link", { name: "Try the fictional demo" }).count(), 0, "Hosted service-only landing does not offer the local demo");
-    await page.getByRole("link", { name: "Explore Anthropic" }).click();
+    assert.equal(await page.locator('a[href*="/companies/"],a[href*="/voices/"]').count(), 0);
+    await page.goto(origin + "/companies/anthropic");
     await page.getByRole("heading", { name: "Anthropic", exact: true }).waitFor();
     await page.getByRole("heading", { name: "Research unavailable", exact: true }).waitFor();
     assert.equal(await page.locator(".sidebar a[href*='/voices/']").count(), 0, "Unavailable evidence must not expose author navigation");

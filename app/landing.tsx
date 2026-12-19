@@ -1,189 +1,82 @@
 import Link from "next/link";
-import {
-  definition,
-  headline,
-  intakeCopy,
-  intakeHeading,
-  resolveIntakeUrl,
-  supportingCopy,
-} from "../lib/site-metadata";
+import { headline, intakeCopy, intakeHeading, resolveIntakeUrl, supportingCopy, xProfileUrl } from "../lib/site-metadata";
+import { BrandLogo } from "./components/brand-logo";
+import { Example } from "./examples/asset-comparison";
+import { landingPrices } from "./examples/replay";
+import { WaitlistPreview } from "./waitlist-preview";
 import "./landing.css";
 
-const repository = "https://github.com/imweihuang/Mouthfolio";
+const prefix = process.env.MOUTHFOLIO_BASE_PATH ?? "";
+const key = [
+  [["Bullish", "Bearish"], "The investor expects the price to rise or fall."],
+  [["Conditional bearish"], "The investor says what would change their mind."],
+  [["Mixed"], "The investor sees both upside and downside."],
+  [["Mention only"], "The investor names the asset without taking a side."],
+] as const;
 
 export interface LandingProps {
   intakeUrlOverride?: string;
 }
 
 export function Landing({ intakeUrlOverride }: LandingProps = {}) {
-  const rawIntakeUrl =
-    intakeUrlOverride !== undefined
-      ? intakeUrlOverride
-      : process.env.NEXT_PUBLIC_MOUTHFOLIO_INTAKE_URL ||
-        process.env["NEXT_PUBLIC_MOUTHFOLIO_INTAKE_URL"];
-  const intakeHref = resolveIntakeUrl(rawIntakeUrl);
-
-  return (
-    <div className="landing">
-      <a className="skip-link" href="#introduction">Skip to introduction</a>
-      <header className="landing-header">
-        <Link href="/" className="landing-brand" prefetch={false}>
-          Mouthfolio<span className="landing-brand-dot" aria-hidden="true">.</span>
-        </Link>
-        <nav aria-label="Main navigation">
-          <a href="#how-it-works">The idea</a>
-          <a href="#early-access">Early access</a>
-          <a href={repository}>
-            Open source <span aria-hidden="true">↗</span>
-          </a>
-        </nav>
-      </header>
-      <main id="introduction" tabIndex={-1} className="landing-main">
-        <section className="landing-hero" aria-labelledby="landing-title">
+  const prices = landingPrices();
+  const emailHref = resolveIntakeUrl(intakeUrlOverride ?? process.env.NEXT_PUBLIC_MOUTHFOLIO_INTAKE_URL);
+  const emailLabel = emailHref?.startsWith("mailto:") ? "Email " + emailHref.slice(7).split("?")[0] : "Request access by email";
+  // Local interaction study only: the sample form never saves or sends anything.
+  const preview = !emailHref && process.env.MOUTHFOLIO_WAITLIST_PREVIEW === "1";
+  return <div className="mf-edition mf-home" id="top">
+    <a className="skip-link" href="#introduction">Skip to introduction</a>
+    <header className="mf-mast">
+      <Link href="/" prefetch={false}><BrandLogo width={176} /></Link>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="https://x.com/Mouthfolio" className="mf-x" aria-label="Mouthfolio on X" title="@Mouthfolio on X">
+          <img src={prefix + "/brand/x-logo.svg"} width="14" height="14" alt="" />
+        </a>
+      </nav>
+    </header>
+    <main id="introduction" tabIndex={-1} className="mf-main">
+      <section className="mf-editorial-hero" aria-labelledby="landing-title">
+        <div className="mf-hero-copy">
           <h1 id="landing-title">{headline}</h1>
-          <p className="landing-intro">{supportingCopy}</p>
-          <div className="landing-actions">
-            <Link className="landing-primary" href="/companies/anthropic" prefetch={false}>
-              Explore Anthropic <span aria-hidden="true">↗</span>
-            </Link>
-            <a className="landing-secondary" href={repository}>
-              View the open-source client <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <p className="landing-powered">Powered by ASOF Data</p>
-          {process.env.MOUTHFOLIO_SERVICE_ONLY !== "1" ? (
-            <p className="landing-demo">
-              <Link href="/companies/aster-compute" prefetch={false}>
-                Try the fictional demo <span aria-hidden="true">↗</span>
-              </Link>
-              <span>No service connection needed.</span>
-            </p>
-          ) : null}
-        </section>
-        <section id="how-it-works" className="landing-journey" aria-labelledby="journey-title">
-          <div className="landing-section-heading">
-            <div>
-              <p className="landing-kicker">The idea</p>
-              <h2 id="journey-title">Two ways to read the record.</h2>
-            </div>
-            <p>{definition}</p>
-          </div>
-          <figure className="landing-preview" aria-labelledby="preview-caption">
-            <div className="preview-bar">
-              <span>Mouthfolio</span>
-              <span>Company and commentary</span>
-            </div>
-            <div className="preview-workspace">
-              <div className="preview-navigation">
-                <p className="preview-eyebrow">Company</p>
-                <p className="preview-company">Anthropic</p>
-                <span className="preview-selected">Overview</span>
-                <span>Commentary</span>
-                <div className="preview-nav-bottom">
-                  Financials
-                  <br />
-                  Sources
-                </div>
-              </div>
-              <div className="preview-reading">
-                <p className="preview-eyebrow">Company</p>
-                <h3>What did the company report?</h3>
-                <p>Reported figures with their periods and sources. Missing evidence stays visible.</p>
-                <div className="preview-measures">
-                  <span>
-                    Revenue <span aria-hidden="true">↗</span>
-                  </span>
-                  <span>
-                    Cash flow <span aria-hidden="true">↗</span>
-                  </span>
-                  <span>
-                    Reporting period <span aria-hidden="true">↗</span>
-                  </span>
-                </div>
-                <div className="preview-commentary">
-                  <p className="preview-eyebrow">Voice</p>
-                  <h3>Who’s talking about it?</h3>
-                  <p>Select an author in Commentary to see their dated remarks about this company.</p>
-                  <span className="preview-source-label">
-                    Source &amp; context <span aria-hidden="true">↗</span>
-                  </span>
-                </div>
-              </div>
-              <div className="preview-evidence">
-                <p className="preview-eyebrow">Evidence</p>
-                <h3>Open the source.</h3>
-                <p>Check the original filing or commentary alongside what you’re reading.</p>
-                <div className="preview-evidence-fields">
-                  <span>Original source</span>
-                  <span>Publication date</span>
-                  <span>Evidence available by</span>
-                </div>
-                <p className="preview-evidence-note">
-                  Look for the date of the source and when it became available.
-                </p>
-              </div>
-            </div>
-            <figcaption id="preview-caption">
-              Illustration of a company page and its sources.{" "}
-              <Link href="/voices/jim-cramer?company=anthropic" prefetch={false}>
-                Read Jim Cramer’s remarks about Anthropic <span aria-hidden="true">↗</span>
-              </Link>
-            </figcaption>
-          </figure>
-        </section>
-        <section id="reading" className="landing-reading" aria-labelledby="reading-title">
-          <p className="landing-kicker">Reading the record</p>
-          <div>
-            <h2 id="reading-title">What did they actually say?</h2>
-            <p>
-              A person can mention an investment without taking a position on it. When they do express
-              a view, the source lets you read it in context. What someone says in public doesn’t tell
-              you what they own.
-            </p>
-            <a href={`${repository}#reading-a-company-page`}>
-              How to read a company page <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </section>
-        <section id="early-access" className="landing-intake" aria-labelledby="intake-title">
-          <p className="landing-kicker">Early access</p>
-          <div>
-            <h2 id="intake-title">{intakeHeading}</h2>
-            <p>{intakeCopy}</p>
-            {intakeHref ? (
-              <a
-                className="landing-intake-action"
-                href={intakeHref}
-                {...(intakeHref.startsWith("https:") ? { rel: "noopener noreferrer" } : {})}
-              >
-                Request early access <span aria-hidden="true">↗</span>
-              </a>
-            ) : (
-              <p className="landing-intake-fallback">
-                Invites open in small batches.{" "}
-                <a href={repository}>
-                  Follow project updates on GitHub <span aria-hidden="true">↗</span>
-                </a>
-              </p>
-            )}
-          </div>
-        </section>
-      </main>
-      <footer className="landing-footer">
-        <div>
-          <Link href="/" className="landing-brand" prefetch={false}>
-            Mouthfolio<span className="landing-brand-dot" aria-hidden="true">.</span>
-          </Link>
-          <p>Powered by ASOF Data</p>
+          <p>{supportingCopy}</p>
+          <a className="mf-home-cta" href="#early-access">Get early access</a>
         </div>
-        <nav aria-label="Project information">
-          <a href="#reading">Reading the record</a>
-          <a href="#early-access">Early access</a>
-          <a href={`${repository}/blob/main/LICENSE`}>Client license</a>
-          <a href={`${repository}/blob/main/SECURITY.md`}>Security</a>
-          <a href={`${repository}/blob/main/docs/SOURCE_BOUNDARY.md`}>Client &amp; data boundary</a>
-        </nav>
-      </footer>
-    </div>
-  );
+        <Example asset="ANT" prices={prices} />
+      </section>
+      <Example asset="BTC" prices={prices} />
+      <section className="mf-benefits" id="how-it-works" aria-labelledby="benefit-heading">
+        <div>
+          <h2 id="benefit-heading">How it works</h2>
+          <p>Each marker shows the last close before a post. Anthropic uses daily closes and Bitcoin uses hourly closes. Select a marker to read the quote. Open the full post for context.</p>
+        </div>
+        <dl className="mf-key">{key.map(([labels, explanation]) =>
+          <div key={labels[0]}>
+            <dt>{labels.map(label => <span key={label} data-kind={label}>
+              <i className="mf-symbol" aria-hidden="true" />
+              {label === "Conditional bearish" ? "Conditional" : label}
+            </span>)}</dt>
+            <dd>{explanation}</dd>
+          </div>)}
+        </dl>
+      </section>
+      <section className="mf-next" id="early-access" aria-labelledby="intake-title">
+        <div className="mf-invitation">
+          <h2 id="intake-title">{intakeHeading}</h2>
+          <p>{intakeCopy}</p>
+        </div>
+        <div className="mf-join">
+          {emailHref ? <a className="mf-join-button" href={emailHref}
+            rel={emailHref.startsWith("https:") ? "noopener noreferrer" : undefined}>{emailLabel}</a>
+            : preview && <WaitlistPreview />}
+          <p className="mf-join-x">{emailHref || preview ? "Prefer X? " : ""}<a href={xProfileUrl} rel="noopener noreferrer">DM @Mouthfolio</a>{emailHref || preview ? "" : " on X"} with the investors you follow.</p>
+        </div>
+      </section>
+    </main>
+    <footer className="mf-footer">
+      <a href="#top" aria-label="Mouthfolio home"><BrandLogo width={112} /></a>
+      <span>Fictional posts. Not investment advice.</span>
+      <a href={xProfileUrl}>Contact on X</a>
+    </footer>
+  </div>;
 }

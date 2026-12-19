@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
-export const headline = "Their words. Their Mouthfolio.";
+export const headline = "Their words, on the chart.";
 export const definition = "A portfolio of views, with dates and original sources.";
-export const supportingCopy = "Explore a person’s public investment views across companies and over time. Or start with a company and discover what people are saying about it.";
-export const intakeHeading = "Request early access for your 5 voices.";
-export const intakeCopy = "We’re inviting a small group of readers to follow five public voices with dated sources and full context. Share the five voices you track, and we’ll reach out when a spot opens.";
+export const supportingCopy = "See where investors disagree. Compare their public posts with stock and crypto prices at the time.";
+export const intakeHeading = "Get early access.";
+export const intakeCopy = "We’re opening Mouthfolio to a small group of readers.";
+export const xProfileUrl = "https://x.com/Mouthfolio";
 export const siteTitle = "Mouthfolio · A portfolio of views";
 export const siteDescription = supportingCopy + " " + definition;
 
@@ -36,7 +37,7 @@ export function resolveIntakeUrl(raw?: string): string | undefined {
   return parsed.href;
 }
 
-export function siteMetadata(origin?: string, basePath = ""): Metadata {
+export function siteMetadata(origin?: string, basePath = "", landing = false): Metadata {
   if (!["", "/mouthfolio"].includes(basePath)) throw new Error("Unsupported Mouthfolio base path");
   let publicOrigin: URL | undefined;
   if (origin) {
@@ -45,14 +46,15 @@ export function siteMetadata(origin?: string, basePath = ""): Metadata {
       throw new Error("MOUTHFOLIO_PUBLIC_ORIGIN must be an HTTPS origin without credentials, path, query or fragment");
     }
   }
-  const image = publicOrigin ? new URL(`${basePath}/social-preview`, publicOrigin).href : undefined;
+  const asset = landing ? "/landing-preview" : "/social-preview";
+  const image = publicOrigin ? new URL(basePath + asset, publicOrigin).href : undefined;
   return {
     title: siteTitle,
     description: siteDescription,
     robots: { index: false, follow: false },
     ...(publicOrigin ? { metadataBase: publicOrigin } : {}),
     openGraph: { type: "website", siteName: "Mouthfolio", title: siteTitle, description: siteDescription,
-      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: `Mouthfolio. ${siteDescription} Powered by ASOF Data.` }] } : {}) },
+      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: landing ? "Mouthfolio. " + headline + " " + definition : `Mouthfolio. ${siteDescription} Powered by ASOF Data.` }] } : {}) },
     twitter: { card: image ? "summary_large_image" : "summary", title: siteTitle, description: siteDescription,
       ...(image ? { images: [image] } : {}) },
   };

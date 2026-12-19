@@ -1,26 +1,27 @@
-/* Selected AsOf tokens; provenance: docs/import-manifest.json. */
+/* Client palette. See docs/import-manifest.json for the original design primitives. */
 :root {
   --v2-light-bg0: #ffffff;
-  --v2-light-bg1: #f7f7f7;
-  --v2-light-bg2: #eeeeee;
-  --v2-light-line: #dedede;
+  --v2-light-bg1: #f6f7f9;
+  --v2-light-bg2: #edeff2;
+  --v2-light-line: #e3e5e9;
   --v2-light-line-strong: #aeaeae;
-  --v2-light-text: #202020;
-  --v2-light-text-body: #454545;
-  --v2-light-muted: #656565;
-  --v2-light-focus: #202020;
+  --v2-light-text: #16181d;
+  --v2-light-text-body: #41454d;
+  --v2-light-muted: #646973;
+  --v2-light-focus: #16181d;
   --filing-blue-light: #3f7772;
   --filing-blue-ink-light: #315e5a;
-  --commentary-action: #0052ff;
-  --voice-iris: #b5a3d4;
-  --voice-ochre: #e1b478;
-  --voice-sea-glass: #87bcb1;
-  --voice-dusty-rose: #c8879b;
-  --voice-powder-blue: #97bbd8;
-  --commentary-bullish: #24734e;
-  --commentary-bearish: #ab423f;
+  --commentary-action: #16181d;
+  --ink-hover: #2c3038;
+  --voice-iris: #8e78c4;
+  --voice-ochre: #b9771e;
+  --voice-teal: #2a8a99;
+  --voice-magenta: #b0569a;
+  --voice-slate: #6e7c93;
+  --commentary-bullish: #1e7a50;
+  --commentary-bearish: #b3403a;
   --font-cjk-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC";
-  --font-sans: ui-sans-serif, system-ui, var(--font-cjk-sans), sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, var(--font-cjk-sans), sans-serif;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", "Songti SC", "SimSun", "Noto Serif SC", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, var(--font-cjk-sans), monospace;
   --unit: 4px;

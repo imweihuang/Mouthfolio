@@ -36,7 +36,8 @@ test("intake URL supports graceful unset fallback, HTTPS forms and safe mailto t
     resolveIntakeUrl("mailto:intake@example.com?subject=Mouthfolio%20early%20access"),
     "mailto:intake@example.com?subject=Mouthfolio%20early%20access",
   );
-  assert.equal(intakeHeading, "Request early access for your 5 voices.");
+  assert.equal(intakeHeading, "Get early access.");
+  assert.match(intakeCopy, /small group/);
   assert.doesNotMatch(intakeCopy, /\$1|checkout|pay|waitlist/i);
 });
 
@@ -53,5 +54,15 @@ test("intake URL rejects unsafe schemes, credentials and mailto header injection
     "/relative-intake",
   ]) {
     assert.throws(() => resolveIntakeUrl(unsafe), `Expected rejection for ${unsafe}`);
+  }
+});
+
+test("the home page has a Mouthfolio-only card and preserves reader attribution", () => {
+  for (const prefix of ["", "/mouthfolio"]) {
+    const home = siteMetadata("https://example.com", prefix, true);
+    assert.doesNotMatch(JSON.stringify(home), /asof/i);
+    assert.deepEqual(home.twitter?.images, [`https://example.com${prefix}/landing-preview`]);
+    assert.match(JSON.stringify(siteMetadata("https://example.com", prefix)), /Powered by ASOF Data/);
+    assert.equal(siteMetadata(undefined, prefix, true).openGraph?.images, undefined);
   }
 });
