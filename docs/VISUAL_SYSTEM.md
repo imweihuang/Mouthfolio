@@ -1,42 +1,33 @@
-# Mouthfolio visual system
+# Mouthfolio client design guide
 
-## Desktop landing-page spacing
+This documents the public client’s implementation of the 14 December 2026
+design standard. Use the ink and grey compass on white. Keep blue in reserve
+for an explicit brand purpose. Links, focus, selection and primary actions use
+ink. The [client tokens](../app/tokens.css) define the palette and the
+[import manifest](import-manifest.json) pins the artwork and palette sources.
+Update those files and the design checks together when the standard changes.
 
-The masthead opens directly into the hero artwork. Use one light horizontal rule between the two chart examples and another before Benefits. On either side of both rules, use the same responsive space, from 56 to 64 px. Align the bottom of each selected Bitcoin reading to the same edge so shorter quotes keep that space when visitors change dates. Chart gridlines and dividers between individual posts use their own tighter spacing.
+Use Source Serif 4 for the landing headline, section titles and quotations,
+system sans for controls and supporting text, and monospace for dates and
+prices. Keep the two fictional examples self-contained. Label the people,
+quotes and simulated prices next to each chart. Offer early access only
+when a valid request destination is configured. The opt-in local waitlist
+preview is clearly labelled and never submits or saves contact data.
 
-## Post history
+## The opening screen
 
-A post history is an ordered list of dates and titles or excerpts. The whole row selects a post. Use this pattern for the homepage’s By voice example and the full reader’s Post history.
+The first example doubles as the hero artwork. Place it next to the headline on desktop and directly below it on phones. The price line draws once and the investor markers appear along it. Show the complete chart immediately with reduced motion or on interaction. The headline stays still. Use a single hairline between sections. Define a Mouthfolio beside the example and link directly to the voice map.
 
-| State | Appearance | Behavior |
-| --- | --- | --- |
-| At rest | White, square-edged row with a thin gray horizontal divider. The date uses muted monospaced type and the title uses regular sans serif. | The date and title share one click target at least 46 px tall. |
-| Hover | A faint gray fill extends across the row. | Moving the pointer leaves the displayed post in place. |
-| Selected | A 2 px blue underline sits under the date. The title gains semibold weight. | One row identifies the displayed post. Its underline and weight remain visible during hover and keyboard focus. |
-| Keyboard focus | A 2 px blue outline sits inside the entire row. | Tab moves focus independently of selection. Enter activates a link or button. Space also activates a button. |
+## Fictional landing examples
 
-Align the dates in one column and let long titles wrap in the next. Use the action blue (`--commentary-action`), divider (`--v2-light-line`), hover surface (`--v2-light-bg1`) and semibold weight (`--weight-medium`) from the client palette.
+By asset shows only the two opposing direct views on Anthropic (ANT). Keep both dated quotes visible and say how many of the five Anthropic posts are shown. Selecting one moves the chart guide to the corresponding close. By voice opens with Maya’s Mouthfolio and follows all six Bitcoin posts. The December 12 post shows the two daily closes behind her change of mind. Previous and next controls step through the original words in order. Prices are simulated in USD for ANT and USDT for BTC. Use a linear UTC axis on both charts. Faint dotted connections bridge the breaks between ANT sessions. Inspecting a gap snaps to the nearest recorded close. BTC includes all hours. The daily Bitcoin close is the hourly endpoint at midnight UTC on the following day.
 
-Use a native button with `aria-pressed` for an in-place choice. Use a link with a shareable URL and `aria-current="true"` for the current post in the reader. Both use shared `.mf-post-row` rules.
+Draw a fine ink line. Upward green triangles below the close and downward red triangles above it indicate direct views. Use the words Bullish and Bearish alongside their shapes. Use a voice dot on the flat side of each triangle. Maya has an iris dot and Ellis an ochre one. Use a name alongside the colour on the shared chart and label the single voice on the Bitcoin lane. Keep the conditional view in the separate lane with a hollow ink ring. Reserve green and red for direct views with words and triangles. Direct views retain a solid dot even when selected. Mention-only entries use a grey square in the lane, map, legend and post list. Mentions stay off the price line.
 
-## Voice identity and market direction
+Keep the asset name visible during inspection. A marker tap brings the matching quote into view on phones. Use a grey wash for selection. Arrow keys step between views. Full post opens a dialog showing the exact excerpt, surrounding text and the last hourly close before the post. Escape closes the dialog and restores focus.
 
-Use a borderless pastel circle for each voice. Keep the same fill on the chart, in the legend and beside the name. Use two voices by default and up to five in a dashboard comparison. Pair every color with a readable name and reveal the name on marker focus or hover. Bright blue is for brand and interactive states.
+Lead By voice with the expanded treemap. Size tiles by the number of posts mentioning each asset. One post can mention multiple assets. Use a light grey field with a darker grey wash and an ink edge for the active tile. Explain that the map shows views, not holdings, above the tiles. Its December 16 cutoff stays fixed while reading earlier quotes. A triangle marks the most recent direct view. Label it with its date so earlier quotes can be inspected alongside it. Reconcile the ten posts with the fourteen mentions. Choosing BTC or ANT switches the chart and post reader to the selected asset. Use the archive for the complete list. Separate tightly spaced lane markers vertically on phones while preserving their horizontal timestamps. ETH and QQQ show only the relevant posts inline. Each post keeps its own stance and price. Mention-only assets never borrow a stance or price from a different asset. The first two topics span the map height and the smaller topics share the remaining column.
 
-| Voice color | Fill |
-| --- | --- |
-| Iris | `#B5A3D4` |
-| Ochre | `#E1B478` |
-| Sea glass | `#87BCB1` |
-| Dusty rose | `#C8879B` |
-| Powder blue | `#97BBD8` |
+## Homepage controls
 
-## Landing-page chart markers
-
-A solid, flat-based triangle marks a stated outlook. It points up in forest green (`--commentary-bullish`, `#24734E`) for a bullish view and down in brick red (`--commentary-bearish`, `#AB423F`) for a bearish view. Keep the horizontal position aligned with the post’s date. Place bullish triangles below the closing price and bearish triangles above it. Leave about 4 px between each tip and the line. Center a 5 px white circle with a 1 px ink outline on the plotted close for every post. Assign a direction only when the illustrative quote clearly expresses one.
-
-Place the 7 px voice dot on the flat side of its 14 px triangle. It sits below a bullish marker and above a bearish marker. Maya uses iris and Ellis uses ochre across both charts and both stances. Expanded labels use ink text on the pastel fill. Keep the dot and triangle in one 32 px button. Repeat each voice’s name and dot in the legend and quote bylines.
-
-Hover or keyboard focus reveals the same voice’s name at every matching marker across the landing charts. Labels expand outward from the flat edge in 150 ms. With reduced motion they open immediately. Other voices keep their dots. Moving away or pressing Escape dismisses the hover. A tap reveals that voice’s labels and selects only the tapped post. Each chart tracks its own selection. The selected post’s circle grows to 7 px with a 2 px outline. Its white center stays aligned with the same date and price. Keyboard focus adds a separate 2 px action-blue outline. Each button announces the voice, stance, date and closing price.
-
-On the SPY and BTC landing charts, moving across the plot snaps the active point to the nearest displayed session’s closing price. A single faint, solid 1 px vertical guide runs down from that point and ends 4 px above the date label. The bottom label gives the date and the right label gives the closing price in the chart’s quoted unit. Hovering a post marker or its expanded label keeps the guide on that post’s date. Inspection leaves the selected post in place. Keyboard users can focus the plot and step through closes with the arrow keys, or jump to either end with Home and End. Escape dismisses the readout.
+Use “Compare views” at all widths. In the optional local preview, lead with “Ask to join on X” and repeat the profile link near the footer. Keep the interactive signup demo secondary, using a filled grey button, with an editable sample address and a clear statement that no signup was made. For configured intake, repeat the primary access action at the hero and signup. Use the actual chart symbols in the reading guide. The header links to the explanation and the Mouthfolio X account. The footer uses the on-light lockup, ASOF Data attribution, and links for background and contact.

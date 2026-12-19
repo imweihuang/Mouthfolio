@@ -1,6 +1,6 @@
 # Mouthfolio
 
-**Their words. Their Mouthfolio.**
+**Make sense of market chatter.**
 
 Explore a person’s public investment views across companies and over time.
 Or start with a company and discover what people are saying about it.
@@ -59,7 +59,7 @@ a missing metric, and unavailable/revoked examples. Its fonts are local.
 
 ## Contributing
 
-The [Mouthfolio visual system](docs/VISUAL_SYSTEM.md) describes the shared post-history rows and their interaction states.
+The [client design guide](docs/VISUAL_SYSTEM.md) describes the landing examples, chart controls and post history.
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). After setup, run:
 
